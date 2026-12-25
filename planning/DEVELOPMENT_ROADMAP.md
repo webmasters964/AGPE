@@ -1,13 +1,13 @@
 # Development roadmap
 
-> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
+> AGPE | IR01-R02 | v0.7-documentation | 2026-12-25 | Targeted documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Delivery phases
 | Gate | Deliverable | Exit condition | Status |
 |---|---|---|---|
 | G00-01 | Foundation documents | 18 files published, PR #1 merged; no runtime acceptance | Completed publication |
 | G00-02 | Consolidated documentary qualification/remediation | PR #2 merged; owner documentary acceptance with limitations | Accepted (documentary only) |
-| G01 | Detailed contracts and threat model | Specification PR #3, semantic remediation PR #4, final Q02 documentary candidate and owner/independent disposition | G01 documentary closed with limitations via Issue #6; IR01-R01 candidate, independent pending |
+| G01 | Detailed contracts and threat model | Specification PR #3, semantic remediation PR #4, final Q02 documentary candidate and owner/independent disposition | G01 documentary closed with limitations via Issue #6; IR01-R01 merged with owner limitations; IR01-R02 targeted candidate; independent pending |
 | G02 | Policy/authorization design and implementation | Deterministic rule evaluation, deny/race fixture pass | Not authorized |
 | G03 | Model/agent orchestration | Typed proposal contracts, adapter compatibility, bounded scheduling | Not authorized |
 | G04 | HITL workflows | Authenticated approvals, exact binding, revocation and UI tests | Not authorized |
@@ -53,3 +53,6 @@ Stop after this documentation contribution. Next action is owner disposition and
 2. Owner disposition of remaining documentary risks/deferred empirical items by identity, reason, prerequisite gate and owner; never generic waiver of critical unresolved contract gaps. Independent acceptance is not substituted by owner or author review. No G02 activation by disposition.
 3. Only after separately scoped owner authorization: qualify parser/serialization and policy/transactions in G02/G05, adapter/source schemas, custody, external finality and completeness before any applicable adapter effect in G05/G06, then integrated applicable P0, security, performance and operational evidence in G09/G10. Without qualified source/horizon hold or deny effect; never mark absent evidence as passed. Concrete prerequisites remain NOT_RUN/OPEN and each gate retains its own approval. Documentation-only review does not require performing prohibited empirical tests.
 Stop at the consolidated PR; owner verification and merge are separate decisions. No new inventory audit.
+
+## IR01-R02 targeted handoff
+The original IR01-R01 acceptance with limitations and exact merge freeze remain historical. The authorized targeted candidate addresses four residual groups from the non-independent author re-review; it does not start another inventory cycle or stage. Review [targeted traceability](../docs/REQUIREMENT_TRACEABILITY.md#ir01-r02-targeted-remediation-traceability), explicitly preserve empirical deferrals, and await separate owner disposition of the PR and eligible independent reviewer. G02–G10 NOT_AUTHORIZED; runtime NOT_RUN. No implementation or automatic merge.
