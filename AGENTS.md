@@ -1,9 +1,9 @@
 # Agent operating instructions
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Mandatory scope
-Apply the current owner-approved task scope, project policies and tool permissions, with the most restrictive applicable rule winning. The owner authorized G00-02 review and remediation of the existing 18 Markdown files, following G00-01 publication. A documentation-only contribution to webmasters964/AGPE is permitted within this scope. No other repository changes, new files, software installation, implementation, deployment or financial execution tools are authorized. Do not infer future permission from a roadmap, prior success or a model's confidence.
+Apply the current owner-approved task scope, project policies and tool permissions, with the most restrictive applicable rule winning. The owner accepted G00-02 documentary work with limitations and authorized G01 contract specification in the same 18 Markdown files. A documentation-only contribution to webmasters964/AGPE is permitted within this scope. No other repository changes, new files, software installation, implementation, deployment or financial execution tools are authorized. Do not infer future permission from a roadmap, prior success or a model's confidence.
 
 ## Working contract
 - Read the charter, governance model, execution policy and owner authorization before proposing effects.
@@ -29,7 +29,10 @@ One proposed change should map to requirement IDs, acceptance cases and impacted
 See [governance](docs/GOVERNANCE_MODEL.md), [owner gates](planning/OWNER_AUTHORIZATION.md) and [acceptance](docs/ACCEPTANCE_CRITERIA.md).
 
 ## Stop and handoff rules
-- A stage authorization is not a runtime operation permit; owner disposition of G00-02 does not implicitly open G01.
+- A stage authorization is not a runtime operation permit; G01 was separately authorized, and its owner disposition does not implicitly open G02.
 - Distinguish suggested status, deterministic admission decision, dispatch claim, observed effect, verification result and task status. No agent or UI may translate one into another automatically.
 - On ambiguous remote effects, preserve original intent, consumption, reservation and evidence; hand off to reconciliation only. Never send a second request just to determine whether the first succeeded.
 - Record the exact reviewed baseline and distinguish author-assisted review from independent review. Do not self-certify acceptance or render verification.
+
+## G01 document review rules
+Use stable rule, schema, observation and fixture IDs. A new field requires source of authority, validation and ownership; a new effect requires admission and reconciliation policy. Validate all vectors as documentary data, not by running installed project code. A scenario is not a fixture pass; atomic predicates must use source-qualified observation profiles. Never imply these profiles are deployed. Keep G01 changes inside the existing 18 paths. Stop after contribution; wait for owner review and specific G02 authority before implementation.

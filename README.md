@@ -1,14 +1,14 @@
 # AI Governance Prompt Engine (AGPE)
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Purpose
 AGPE is a standalone, domain-neutral governance layer for autonomous AI work. It converts human objectives into bounded, evidence-backed operations, using structured decision summaries, tool use, critique and human oversight. It does not extract or store private model reasoning. The model proposes; deterministic controls authorize; an isolated executor acts; independent verification establishes outcomes.
 
 ## Foundation baseline
-- Release: G00-02 / v0.2-documentation; dated 2026-12-25.
-- State: G00-01 foundation published via merged PR #1; G00-02 documentary remediation candidate for owner review. Implementation, installation, deployment, live financial execution and runtime testing are not authorized.
-- All design choices are proposed unless identified as a binding foundation constraint. No claim of formal compliance, security certification or runtime success is made. G00-02 review does not authorize G01 or any implementation.
+- Release: G01 / v0.3-documentation; dated 2026-12-25.
+- State: G00-01 and G00-02 published via merged PRs #1 and #2; G00-02 owner documentary acceptance recorded with limitations; G01 contract specification candidate. Implementation, installation, deployment, live financial execution and runtime testing are not authorized.
+- All design choices are proposed unless identified as a binding foundation constraint. No claim of formal compliance, security certification or runtime success is made. Owner separately authorized G01 specification only; implementation remains unauthorized.
 
 ## Operating principles
 1. Deny by default. Unknown, stale or inconsistent authorization cannot permit effects.
@@ -46,4 +46,16 @@ flowchart LR
 No general-purpose model training, unattended unrestricted shell, trading strategy recommendations, broker integration, production deployment, or replacement of domain-specific legal and safety rules in G00. Integrations are future adapters, not dependencies of the foundation.
 
 ## G00-02 qualification summary
-All 18 existing documents are reviewed against the merged G00-01 baseline; the Apache-2.0 license is outside remediation scope. The revised baseline preserves the 22 requirement IDs and expands scenario contracts from 23 to 36. The [qualification register](docs/ACCEPTANCE_CRITERIA.md#g00-02-qualification-register) records material findings and limitations. G00-02 authorizes documentation and its GitHub contribution only. Independent semantic acceptance, diagram rendering, atomic fixture expansion and runtime acceptance remain pending. The owner must explicitly dispose of the candidate.
+All 18 existing documents are reviewed against the merged G00-01 baseline; the Apache-2.0 license is outside remediation scope. The revised baseline preserves the 22 requirement IDs and expands scenario contracts from 23 to 36. The [qualification register](docs/ACCEPTANCE_CRITERIA.md#g00-02-qualification-register) records material findings and limitations. G00-02 owner documentary acceptance is recorded, including pending independent semantic acceptance, diagram rendering and runtime qualification. G01 adds atomic candidate assertions and contract specifications but does not qualify them. Owner must separately dispose of the G01 candidate.
+
+## G01 contract navigation
+| Contract | Design authority |
+|---|---|
+| Transport, records, concurrency and errors | [Architecture](docs/ARCHITECTURE.md#g01-service-and-record-contract) |
+| Deterministic rules and reason precedence | [Governance](docs/GOVERNANCE_MODEL.md#g01-deterministic-rule-catalog) |
+| Canonical serialization, digest vectors, permit and reservation | [Execution](docs/EXECUTION_POLICY.md#g01-canonical-operation-contract) |
+| Approval aggregation and lifecycle predicates | [HITL](docs/HITL_PROTOCOL.md#g01-approval-record-and-predicates) |
+| Authoritative observation channels | [Evidence](docs/EVIDENCE_MODEL.md#g01-observation-profiles) |
+| Atomic fixture candidate assertions | [Acceptance](docs/ACCEPTANCE_CRITERIA.md#g01-atomic-candidate-register) |
+
+The G01 candidate is documentation, not an implemented protocol or proof of runtime correctness. All installation, coding, live tools, deployments and G02+ remain blocked. Proposed protocol values are subject to owner review.

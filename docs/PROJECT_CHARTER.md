@@ -1,6 +1,6 @@
 # Project charter
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Problem
 AI agents can produce plausible plans without proof, mistakes can propagate across tools, and unrestricted automation can cause unauthorized effects. Human approval alone is also insufficient when it is generic, stale or disconnected from the actual operation. AGPE establishes a control plane around AI-assisted execution.
@@ -35,3 +35,6 @@ Foundation closure requires owner review of all documents, resolved material con
 ## Qualification boundaries and measures
 Baseline counters are scenario-level, not statistical evidence of safety. Define denominators before execution: forbidden-effect fixtures with complete independently observed outcomes / applicable forbidden-effect fixtures; exact-approval executions / all approval-required executions; resolved unknown effects / all unknown effects; independently qualified completion / all reported completed tasks. Report numerator, denominator, exclusions, and INDETERMINATE counts separately. A missing result is not a pass, and 0 applicable cases does not imply 100% safety.
 The owner can accept a documentary foundation while leaving runtime controls unqualified; production readiness requires subsequent gates. New external publication beyond the approved documentation contribution, scope expansion and policy activation remain separate owner decisions.
+
+## G01 scope and assurance
+Owner acceptance of G00-02 is acceptance of the documentary baseline only, not independent semantic correctness, performance, security or executable controls. G01 defines logical interfaces, data constraints, authority rules, canonical inputs and acceptance fixtures. It does not select production credentials, install dependencies, commission any adapter or approve an actual effect. Design choices such as SHA-256, UTF-8 canonical profile, safe integer units and strict role aggregation are proposed protocol v1 choices. Exact cross-language compatibility, adapter semantics and independent fixture correctness require later qualification.

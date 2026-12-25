@@ -1,6 +1,6 @@
 # Human-in-the-loop authorization protocol
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Approval lifecycle
 ~~~mermaid
@@ -38,3 +38,15 @@ See [governance](GOVERNANCE_MODEL.md), [execution](EXECUTION_POLICY.md) and [own
 ## Reviewer aggregation and time
 Until every required distinct authenticated reviewer approves the same immutable approval request/digest, state remains Pending. Record each reviewer disposition separately with identity, role, decision version and timestamp; any required rejection terminates that request, rather than treating another reviewer's approval as an override. Eligibility and separation of duties are revalidated at claim, so revoked roles or superseded policy invalidate unused grants.
 Use trusted server time and strict deadline predicate current_time < expires_at; equality is expired, not valid. Untrusted client clocks never determine authority. A timed-out approval write is resolved by approval_id and decision version before retry. HOTL observe/pause and project stage authorization do not substitute for the required operation grant. See A25–A27 and A30 in the [acceptance register](ACCEPTANCE_CRITERIA.md).
+
+## G01 approval record and predicates
+Immutable request fields: tenant_id, task_id, scope_revision, operation_id, attempt_id, digest_version, operation_digest, policy_version, fence_epoch, evidence_snapshot_digest, risk_level, required_role_set, distinct_reviewers_required, budget, requested_at_ms, expires_at_ms, nonce, approval_id. Request state version is separate monotonic integer. Validity requires requested_at_ms <= server_now_ms < expires_at_ms; exactly expiry is invalid. Reviewer events include reviewer principal, verified role and role revision, decision APPROVE/REJECT, nonce/request digest, event time and expected state version; no reviewer can fill two required distinct roles.
+| Predicate | Pass condition |
+|---|---|
+| H01 | Request digest matches current attempt and all bound fields; no partial approvals across revisions. |
+| H02 | Current eligible role set fully covered by distinct authenticated principals; no conflicting rejection. |
+| H03 | Server time strictly before expiry; approval status Approved and not consumed/revoked. |
+| H04 | Current scope, evidence, policy, fence and role revisions equal reviewed bindings or policy explicitly deems evidence unchanged. |
+| H05 | At claim, atomic state revision matches and grant transitions Approved -> Consumed with same intent/permit ID. |
+| H06 | Revocation before claim commits -> no claim; claim before revocation -> affected intent reconciled. |
+Initial request Pending. Reviewer append and state aggregation commit atomically; rejected/expired/revoked/consumed requests are terminal for new claims. On request amendment generate a new approval ID; retain old disposition. L3 defaults to owner plus distinct eligible reviewer. No reviewer fallback without authorized policy change. Exact approval use on each attempt; grant consumed even if later proven unsent, fresh approval required for next applicable claim. Owner/documentary stage authorization is never H02 evidence.

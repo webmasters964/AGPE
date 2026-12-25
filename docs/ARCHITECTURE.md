@@ -1,6 +1,6 @@
 # System architecture
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Boundaries and trust
 ~~~mermaid
@@ -44,7 +44,7 @@ Proposed implementation: self-hosted MongoDB with a transaction-capable replica 
 Conceptual collections: tasks, scopes, policy_versions, prompts, approvals, permits, operation_intents, receipts, budget_reservations, evidence, verification_results, audit_events, outbox, memory_items. Each includes tenant, schema version and timestamps; enforce ownership and unique constraints.
 
 ## Protocol contracts
-Identifiers: task_id, scope_revision, operation_id, attempt_id, approval_id, permit_id, policy_version, prompt_version, fence_epoch, evidence_id. Operation envelope and lifecycle in [execution](EXECUTION_POLICY.md); approval and decision semantics in [HITL](HITL_PROTOCOL.md) and [governance](GOVERNANCE_MODEL.md). For inter-service APIs, define authenticated principal, typed schema, idempotency key and correlation ID at G01; unauthorized requests have no effect. Transport choice does not change policy meaning.
+Identifiers: task_id, scope_revision, operation_id, attempt_id, approval_id, permit_id, policy_version, prompt_version, fence_epoch, evidence_id. Operation envelope and lifecycle in [execution](EXECUTION_POLICY.md); approval and decision semantics in [HITL](HITL_PROTOCOL.md) and [governance](GOVERNANCE_MODEL.md). For inter-service APIs, use the G01 service and record contracts below; unauthorized requests have no effect. Transport choice does not change policy meaning.
 
 ## Initial deployment proposal
 Single self-hosted modular backend with isolated gateway process, MongoDB, browser UI; scalable worker services only after contract qualification. FastAPI/Python is a pragmatic initial option for agent orchestration, Angular for web UI, Strands/LangGraph as interchangeable candidates, Ollama/ChatGPT or other explicitly authorized model adapters. Rust gateway is an alternative for later evaluation, not a mandated second stack. No Redis. Use durable database queue/outbox and bounded workers. No dependencies are installed or selected irrevocably.
@@ -64,3 +64,34 @@ See [security](SECURITY_MODEL.md), [memory](MEMORY_MODEL.md) and [acceptance](AC
 ## Control-plane and remote boundary
 Model proposal, admission decision, permit issuance, dispatch claim, external send, external application, receipt and verification are distinct events. Claim is the local authorization linearization point, not proof the remote service has applied the action. A stop or policy change after claim but before send must prevent a not-yet-sent action when detectable; use resource-side conditional/fencing semantics for classes whose safety requires that guarantee. Without such support races after claim are possible and are reconciled as in-flight; do not advertise hard remote cancellation.
 For control-plane transaction ambiguity, recover by deterministic IDs and authoritative majority reads; do not allocate a fresh permit or retry external effects merely because the client saw a timeout. Worker claim and recovery owner are explicit, lease expiry alone is not proof of no send. See [execution policy](EXECUTION_POLICY.md).
+
+## G01 service and record contract
+Protocol version AGPE/1. Logical methods below are design identifiers, not implemented endpoints. Every authenticated request includes request_id, schema_version, correlation_id, authenticated tenant and principal derived from trusted transport, task_id where applicable, expected_revision for state transitions, and deadline_ms for time-bound requests. Client-supplied actor/tenant claims are ignored or rejected; no client may set authoritative status. Responses contain request_id, correlation_id, status, committed_revision if confirmed, typed result or stable error and retry disposition. Unknown response outcome is not proof of rollback.
+
+| Method | Owning service | Input payload | Authoritative result / constraint |
+|---|---|---|---|
+| task.create / task.amend | Coordinator | objective, resource scope, budget bounds, acceptance IDs; expected scope revision on amend | New task/scope revision; approval of amendment is separate authority; never mutate previous version |
+| proposal.submit | Validator | invocation_id, proposed summary, schema/prompt version | Immutable validated proposal or SCHEMA_INVALID; no permit |
+| policy.evaluate | Governance | resolved operation and authoritative input snapshot | rule decision and digest; not a grant |
+| approval.request / approval.decide / approval.revoke | Approval service | attempt digest/request version; authenticated review disposition | immutable decision event + revision; eligible roles and nonce enforced |
+| permit.issue | Gateway | decision_id, operation/attempt digest, approval ID when required | permit and reservation IDs; atomic issuance |
+| dispatch.claim | Gateway | permit ID, expected intent/fence, worker identity | committed claim or denial/UNKNOWN_COMMIT; no tool effect in transaction |
+| receipt.reconcile | Gateway/observer | external correlation, attempt, effect evidence | versioned receipt class; unresolved effects retained |
+| evidence.append / predicate.evaluate | Observation/verifier | profile ID, observation record; frozen predicate ID | immutable evidence or predicate result; no new scope |
+| control.pause / control.resume | Control service | authorized scope, expected fence, reason | fence revision; resume requires reconciliation and revalidation |
+| release.activate | Release authority | candidate version, evidence, approval, expected active revision | new pinned revision, stale permits blocked |
+
+## Record ownership and uniqueness
+| Record | Required unique scope/key | Transition guard |
+|---|---|---|
+| Task/scope | tenant_id + task_id + scope_revision | owner-approved amendment, monotonic revision |
+| Invocation/proposal | tenant_id + invocation_id; proposal_id | task/scope/fence/deadline and pinned versions |
+| Operation/attempt | tenant_id + operation_id + attempt_id | immutable canonical digest; one intent per attempt |
+| Approval/review | tenant_id + approval_id; approval_id + reviewer_id | immutable request + distinct reviewer, CAS revision |
+| Permit/reservation | tenant_id + permit_id; unique active permit/claim per attempt | checked capacity, expiry, fence, terminal consumption |
+| Receipt/evidence | tenant_id + receipt_id/evidence_id | immutable version and causal reference; conflict retained |
+| Audit/outbox | tenant_id + stream_id + sequence; event_id | append with committed transition, deduplicated consumer |
+
+Proposed integers: exact safe range up to 2^53-1, nonnegative for revisions/counters/date ms; signed money only where a typed settlement adjustment permits it. Currency/unit and budget window must be explicit. Unknown fields, duplicate keys and unsupported versions fail closed. Canonical wire operation in [execution](EXECUTION_POLICY.md#g01-canonical-operation-contract) is a subset of service envelope.
+## Transaction and retry contract
+Use compare-and-swap on expected revision/fence and majority authoritative recovery snapshots, not read-then-write alone. A multi-record transaction must check/update shared reservation and active-claim uniqueness; serialize conflicting claims at a common authoritative record. Persist deterministic request/intent IDs before dispatch. Error families: AUTH_INVALID or SCOPE_DENIED (never retry without changed authority), VERSION_CONFLICT (refresh, new decision), SCHEMA_INVALID (proposal repair only), EVIDENCE_MISSING (collect evidence), APPROVAL_REQUIRED (review), BUDGET_EXHAUSTED (hold), UNKNOWN_COMMIT (resolve same identity), UNCERTAIN_EFFECT (reconcile only). Retry does not imply re-send.

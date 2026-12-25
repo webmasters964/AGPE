@@ -1,6 +1,6 @@
 # Prompt engine and decision contracts
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Prompt design
 Use structured decision summaries (CoT-inspired decomposition), ART-style bounded tool selection and critique, not hidden reasoning. Model output is a proposal, not policy. Separate trusted instruction templates from untrusted user content, retrieved text, tool results and memory. Enforce schema and allowed tool list outside the model; an invalid response has no permissions.
@@ -50,3 +50,8 @@ Immutable template version + digest + schema contract; pin version for task. New
 ## Contract hardening
 A proposed operation is not a fully authoritative envelope; the server resolves resource identity/version, tenant, attempt, scope, risk and canonical digest. Suggested PROCEED may never be copied into an admission record. A model-supplied evidence ID must resolve in the task and authorized tenant; unresolvable or diagnostic-only evidence cannot establish an authoritative predicate.
 Model-generated tool syntax, links, commands and instructions remain inert data until schema validation and gateway admission. On invalid or injected output, regenerate only bounded proposals or hold; do not call a tool to repair the output without a separately authorized operation. Pin prompt and output schema version, provider/model identifier and input fingerprint. Unknown contract versions are rejected. Regression requirements A24, A29 and A34 in the [acceptance register](ACCEPTANCE_CRITERIA.md).
+
+## G01 proposal contract schema
+Logical schema proposal.v1: required fields task_id, scope_revision, proposal_id, invocation_id, objective, acceptance_ids, observations, assumptions, unknowns, alternatives, proposed_operations, risk_suggestion, rationale_summary, suggested_status, next_action. Unknown top-level fields denied. ID fields nonempty bounded ASCII identifiers; scope revision integer >= 0; strings UTF-8 NFC; observation records {claim,evidence_ids,classified_status}; alternatives {approach,tradeoff,reason_summary}; operations {tool_id,action,resource_hint,parameters,expected_effect,budget_estimate,recovery_summary}. No authority fields (approval, permit or actual receipt) accepted from model.
+Proposed caps: 64 observations, 32 alternatives, 32 operations, 64 IDs per list, 4,096 characters per prose field, 256 KiB serialized proposal. Caps are design defaults, not live measured limits; authenticated policy may lower them. Empty observations/alternatives permitted when explicitly labeled with unknowns; alternatives not required for trivial read, explain why. Operations must match an allowlisted typed adapter schema; estimates are advisory. Validator rejects unsupported status/risk enum, malformed JSON, duplicate keys, oversized payloads and evidence IDs not resolving in task tenancy before policy evaluation.
+Output validation order: size and parse, schema version, field constraints, invocation/task scope, reference authority, typed operation schema; invalid proposal cannot issue permits. Treat repaired model outputs as fresh proposal versions. Model adapters record provider/model, prompt digest/version, schema version, invocation identifiers and validated summary; no hidden reasoning.
