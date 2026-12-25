@@ -1,6 +1,6 @@
 # Persistent context, audit and controlled learning
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Memory tiers
 | Tier | Content | Authority |
@@ -47,3 +47,6 @@ Append-only logical audit records distinguish authoritative committed transition
 
 ## G01-Q02 audit and registry evidence contract
 An audit event must carry request correlation when operation/attempt IDs do not exist; issued IDs join later events, never fabricate them on denied proposals. Audit/registry observers compare pinned baseline version, active version and immutable candidate history; source_ref resolution and retention/expiry are separate checks (memory_id, source_ref/version, retention policy revision). A restore gap witness establishes the gap, not reconstructed truth; use independent checkpoints and actual external history before release. A missing authoritative audit segment or unavailable collector leaves integrity or effect predicates INDETERMINATE until reconciled. A qualification register is specification metadata, not an actual evidence ledger or runtime pass.
+
+## IR01-R01 replay and restore boundary
+Restore/replay preserves immutable logical key owners, exact guard generation high-water and dependency/verification/evidence revisions; unknown generation or potential late effects hold and reconcile. Follow [control serialization](ARCHITECTURE.md#ir01-r01-control-serialization) and [logical ownership](EXECUTION_POLICY.md#ir01-r01-dependencies-and-logical-ownership). Audit retains competing receipt and independent outcome evidence; stored summaries never replace authoritative manifest or cross-source truth. Restore tests and source qualification remain NOT_RUN.

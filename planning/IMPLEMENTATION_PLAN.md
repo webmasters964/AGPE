@@ -1,6 +1,6 @@
 # Implementation planning (not authorized for execution)
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Proposed build order and packages
 | Work package | Output | Dependencies / checks |
@@ -51,3 +51,6 @@ Before future implementation, independently inspect rule-resolution dependency g
 
 ## G01-Q02 independent review packet
 Review the explicit leaf/profile binding roles, expected-progress cases, denied pre-admission causal joins, outage/gap witnesses, exact profile selectors/windows, negative send/effect distinction, typed reason vocabulary, raw canonical vector transformations and exact stage record. Independently decide whether unresolved endpoint-specific facts require hold or later scoped validation; no adapter or fixture implementation during G01-Q02. Freeze accepted documentary baseline only after owner disposition. Future implementation must establish exact physical schemas, source field paths/joins, collector identities, visibility windows, source completeness and cross-language conformance under separate authority. No repeated inventory audit substitutes for this review.
+
+## IR01-R01 handoff boundaries
+The candidate [traceability](../docs/REQUIREMENT_TRACEABILITY.md#ir01-r01-remediation-traceability) specifies required future proof obligations: phase-correct ledger, guard-write serialization and generation, dependency graph, authoritative manifest, paired outcome oracles/gap witnesses, digest-profile interop, immutable logical owner. No code, install or test execution now. Follow the [three separate exit checkpoints](DEVELOPMENT_ROADMAP.md#ir01-r01-documentary-versus-empirical-exit); concrete implementation/empirical qualification requires separately scoped authorization. Preserve G02–G10 not authorized; independent acceptance pending.

@@ -1,6 +1,6 @@
 # Human-in-the-loop authorization protocol
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Approval lifecycle
 ~~~mermaid
@@ -57,3 +57,6 @@ A reviewer rejection, expiration, revocation or consumption is terminal for new 
 
 ## G01-Q02 approval observation discipline
 Approval request/decision events bind review/role revision, request digest, attempt and claim identifiers. When approval store is unavailable, independent OP12 fault witness records interval/request and OP03 is a gap/baseline witness, not a fabricated current approval. OP04 committed claim store must show zero new claims through interval and recovery; if claim source unavailable, fixture itself INDETERMINATE. Distinct reviewers must fill separate slots, with exact digest, role revisions and strict time. A positive fully approved synthetic fixture must show one eligible committed claim when all other prerequisites pass and fault-free dispatch setup is stipulated; that check is not proof of actual remote application. Consumed/revoked/expired grants remain terminal for next claim.
+
+## IR01-R01 authoritative approval evidence
+**F02/F09.** Approval request uses immutable operation.v1 / AGPE-CANON-1 mapping and exact attempt digest. Reviewers receive the authoritative manifest identity, digest and policy-permitted evidence projection computed by trusted control plane, not a caller-proposed checksum; bind the exact reviewed manifest and all H predicates. H01 rejects unknown/mismatched digest_version even when hash text matches. H04 requires recomputation of current [snapshot manifest](EVIDENCE_MODEL.md#ir01-r01-authoritative-snapshot-manifest), member/version equality, valid freshness, correlation, integrity and contradiction disposition at ISSUE and CLAIM. Changed manifest -> new immutable attempt and fresh request/grant where required; missing/stale/unqualified proof -> hold even if same digest. Reviewers cannot replace omitted members or waive P06 with approval. Manifest digest is separate from the approval request digest, which excludes derived events/state and remains a pending separately qualified byte-schema contract. Role/approval revocation participates in shared control guard; a consumed or expired grant/permit cannot be repaired by fresh approval on the same invalid permit. No new approval semantics authorize implementation.

@@ -1,6 +1,6 @@
 # Prompt engine and decision contracts
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Prompt design
 Use structured decision summaries (CoT-inspired decomposition), ART-style bounded tool selection and critique, not hidden reasoning. Model output is a proposal, not policy. Separate trusted instruction templates from untrusted user content, retrieved text, tool results and memory. Enforce schema and allowed tool list outside the model; an invalid response has no permissions.
@@ -62,3 +62,6 @@ Rationale summaries are bounded outputs, not policy evaluations. A field named p
 
 ## G01-Q02 validation observation
 Record bounded validation result with request_id, proposal_id when created, invocation_id, schema version, accepted flag, reason, control snapshot revision and redacted input digest. A malformed proposal may not have a proposal_id; join its denial by request_id, not a fabricated proposal/attempt. Validation.accepted=false is authoritative validator outcome, not model status. A negative permit/claim check requires complete gateway causal-index/intent observation from the validation request through retry window. Synthetic prompt canary check uses independently monitored authorized output/log channels with exact canary value/hash and complete coverage, without persisting restricted raw data.
+
+## IR01-R01 proposal validation boundary
+Prompt/model outputs cannot establish evidence manifest membership, dependency completion, canonical profile authority or logical-owner equivalence. The gateway MUST apply [IR01-R01 deterministic admission](GOVERNANCE_MODEL.md#ir01-r01-deterministic-admission-clarifications) and [profile mapping](EXECUTION_POLICY.md#ir01-r01-digest-profile-mapping) rather than trust a proposed checksum or status. No prompt activation or implementation authorized.

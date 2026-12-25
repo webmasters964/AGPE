@@ -1,13 +1,13 @@
 # Development roadmap
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Delivery phases
 | Gate | Deliverable | Exit condition | Status |
 |---|---|---|---|
 | G00-01 | Foundation documents | 18 files published, PR #1 merged; no runtime acceptance | Completed publication |
 | G00-02 | Consolidated documentary qualification/remediation | PR #2 merged; owner documentary acceptance with limitations | Accepted (documentary only) |
-| G01 | Detailed contracts and threat model | Specification PR #3, semantic remediation PR #4, final Q02 documentary candidate and owner/independent disposition | Q01 published; Q02 authorized documentation only |
+| G01 | Detailed contracts and threat model | Specification PR #3, semantic remediation PR #4, final Q02 documentary candidate and owner/independent disposition | G01 documentary closed with limitations via Issue #6; IR01-R01 candidate, independent pending |
 | G02 | Policy/authorization design and implementation | Deterministic rule evaluation, deny/race fixture pass | Not authorized |
 | G03 | Model/agent orchestration | Typed proposal contracts, adapter compatibility, bounded scheduling | Not authorized |
 | G04 | HITL workflows | Authenticated approvals, exact binding, revocation and UI tests | Not authorized |
@@ -39,10 +39,17 @@ See [implementation plan](IMPLEMENTATION_PLAN.md) and [owner gates](OWNER_AUTHOR
 Documentary qualification covers the original 18 paths only. Owner review of the remediated candidate does not certify independent acceptance or runtime safety. Mermaid rendering requires an authorized available renderer or GitHub visual review; no software installation for this stage. G01 is now separately authorized for documentary specification of atomic predicate candidates, schemas, canonical vectors, observation profiles, adapter capability requirements and race fixtures. Actual adapter qualification, harness execution and implementation remain unauthorized.
 
 ## G01 closure conditions
-Review and disposition the contract candidate with exact baseline. Independent semantics review must resolve rule completeness, canonical cross-language handling, resource-specific adapter horizons and atomic oracle coverage; no claim of runtime readiness. Design closure does not activate G02. Owner must separately authorize an implementation package with exact scope, environment, budgets and acceptance criteria.
+Review and disposition the contract candidate with exact baseline. Independent semantic review must resolve normative rule/contract completeness, canonical-profile requirements, adapter/source qualification obligations and oracle-plan adequacy, or explicitly disposition residual documentary risks. Actual cross-language conformance, real source horizons and fixture results require later authorized empirical qualification; no claim of runtime readiness. Design closure does not activate G02. Owner must separately authorize an implementation package with exact scope, environment, budgets and acceptance criteria.
 
 ## G01-Q01 closure status
 PR #3 is verified merged. The current review derives more precise leaf predicates, rule-resolution examples, exact canonical input variants and profile qualification conditions, preserving existing document and parent IDs. Exit requires owner review of the remediation, explicit disposition of independent semantics/rendering gaps, adapter schema/horizon and cross-language conformance limits. No G02 authority follows from documentary closure. Real adapter or project runtime execution requires separate implementation gates.
 
 ## G01-Q02 final candidate handoff
 Stop after this documentation contribution. Next action is owner disposition and independent contract review, not another routine inventory audit. Explicit open boundaries: concrete adapter schemas and authoritative endpoints, source visibility/finality horizons, independent collector control, parser implementation and cross-language conformance, fixture parameters/barriers, Mermaid rendering and runtime qualification. These cannot be closed by re-counting Markdown or by owner documentary acceptance alone. G02 is not authorized; any implementation requires separately scoped owner authorization after disposition.
+
+## IR01-R01 documentary versus empirical exit
+**F11.** Historical G01 closure is recorded in [Issue #6](https://github.com/webmasters964/AGPE/issues/6) against exact immutable frozen commit, not a runtime readiness decision. IR01-AI was non-independent and returned for remediation; IR01-R01 is a new documentary candidate. Three separate checkpoints:
+1. Independent documentary review of the exact candidate commit: evaluate normative contracts, proposed fixture predicates and qualification plans; return ACCEPTED_FOR_DOCUMENTARY_SCOPE, RETURN_FOR_REMEDIATION or HOLD_FOR_EVIDENCE with itemized limitations. No external reviewer appointed by this contribution.
+2. Owner disposition of remaining documentary risks/deferred empirical items by identity, reason, prerequisite gate and owner; never generic waiver of critical unresolved contract gaps. Independent acceptance is not substituted by owner or author review. No G02 activation by disposition.
+3. Only after separately scoped owner authorization: qualify parser/serialization and policy/transactions in G02/G05, adapter/source schemas, custody, external finality and completeness before any applicable adapter effect in G05/G06, then integrated applicable P0, security, performance and operational evidence in G09/G10. Without qualified source/horizon hold or deny effect; never mark absent evidence as passed. Concrete prerequisites remain NOT_RUN/OPEN and each gate retains its own approval. Documentation-only review does not require performing prohibited empirical tests.
+Stop at the consolidated PR; owner verification and merge are separate decisions. No new inventory audit.

@@ -1,13 +1,13 @@
 # AI Governance Prompt Engine (AGPE)
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Purpose
 AGPE is a standalone, domain-neutral governance layer for autonomous AI work. It converts human objectives into bounded, evidence-backed operations, using structured decision summaries, tool use, critique and human oversight. It does not extract or store private model reasoning. The model proposes; deterministic controls authorize; an isolated executor acts; independent verification establishes outcomes.
 
 ## Foundation baseline
-- Release: G01-Q02 / v0.5-documentation; dated 2026-12-25.
-- State: G00-01 and G00-02 published via merged PRs #1 and #2; G00-02 owner documentary acceptance recorded with limitations; G01 specification and Q01 remediation published via merged PRs #3 and #4; G01-Q02 final documentary candidate. Implementation, installation, deployment, live financial execution and runtime testing are not authorized.
+- Release candidate: IR01-R01 / v0.6-documentation; dated 2026-12-25.
+- State: G00-01 and G00-02 published via merged PRs #1 and #2; G00-02 owner documentary acceptance recorded with limitations; G01 specification and Q01 remediation published via merged PRs #3 and #4; G01-Q02 published via PR #5; historical frozen G01 documentary closure with limitations recorded in Issue #6; IR01-R01 proposed documentary remediation. Implementation, installation, deployment, live financial execution and runtime testing are not authorized.
 - All design choices are proposed unless identified as a binding foundation constraint. No claim of formal compliance, security certification or runtime success is made. Owner separately authorized G01 specification only; implementation remains unauthorized.
 
 ## Operating principles
@@ -65,3 +65,6 @@ The owner authorized consolidated semantic review and remediation of the existin
 
 ## G01-Q02 final documentary disposition
 PR #4 exact merged baseline verified. This contribution freezes the final proposed documentary register for owner disposition and independent review, not runtime or exhaustive semantic acceptance. Preserve all original 22 requirements, 36 scenarios, 108 candidate IDs, 150 prior leaf IDs and 12 observation profiles; review the [final fixture and evidence-binding register](docs/ACCEPTANCE_CRITERIA.md#g01-q02-final-evidence-binding-register), with [oracle roles and join contract](docs/EVIDENCE_MODEL.md#g01-q02-evidence-binding-contract). Additional positive-progress and negative-effect assertions close identified gaps; previous IDs retained. G02–G10 remain unauthorized. Do not repeat inventory-only cycles or start implementation; next gate is owner disposition and independent qualified review of the documented boundaries.
+
+## IR01-R01 remediation candidate
+The [frozen baseline](https://github.com/webmasters964/AGPE/commit/4e3e3e657c36bf775904d3f048bbccba745aee47) remains unchanged. [Issue #6](https://github.com/webmasters964/AGPE/issues/6) records historical G01 documentary closure. The [non-independent IR01-AI review](https://github.com/webmasters964/AGPE/issues/6#issuecomment-8057630915) returned 11 findings (10 material, one minor) for remediation. The owner authorized a single consolidated candidate within existing documents only; [finding-to-change and fixture traceability](docs/REQUIREMENT_TRACEABILITY.md#ir01-r01-remediation-traceability) identifies proposed corrective contracts and outstanding qualification. Candidate is not independent acceptance, owner acceptance or implementation authorization. G02–G10 NOT_AUTHORIZED; runtime NOT_RUN. Stop at PR, await owner review and explicit next authority.

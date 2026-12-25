@@ -1,6 +1,6 @@
 # Product requirements document
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Product users and journeys
 - Owner creates a task with allowed reads/writes, budgets and acceptance criteria; sees a plan, risks, evidence and the authority needed.
@@ -70,3 +70,6 @@ R02/ R03: a valid model proposal never creates a decision, permit or claim; depe
 
 ## G01-Q02 acceptance consistency
 R01/R03/R10 identity denial must not require resolving foreign resource metadata: a privileged independent fixture observer may verify negative target state without granting it to the actor. R04/R05/R06 positive eligibility fixtures need expected progress (one eligible claim/reservation where specified) as well as no duplicate effects. R07 negative claims, sends, mutations and leakage are distinct observables, with independent source-specific coverage; a no-claim assertion is not a no-effect assertion. R13 UI projections compare to authoritative matched revision. R14 release must hold on applicability/coverage gaps; a hold-behavior fixture can pass if independent gap witness establishes intended fault and state confirms hold, while the affected product predicate remains INDETERMINATE. Persistent record versions and status field semantics in G01-Q02 are proposed normative logical contracts, not implemented schemas.
+
+## IR01-R01 requirement interpretation
+No requirement identity is retired or added. The [finding-to-requirement and variant map](REQUIREMENT_TRACEABILITY.md#ir01-r01-remediation-traceability) refines admission, dependency/evidence, idempotency, stop and release obligations. Exact independent acceptance and measured outcomes remain unqualified; G02–G10 not authorized.

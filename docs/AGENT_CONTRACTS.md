@@ -1,6 +1,6 @@
 # Agent contracts
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Shared envelope
 Every agent invocation receives tenant_id, task_id, scope_revision, invocation_id, role, allowed capabilities, deadline, budget slice, prompt_version, input evidence IDs and schema version. Server derives principal and role; agent cannot alter them. Output contains invocation_id, structured proposal (or observation/assessment), referenced evidence, uncertainty, outcome classification and correlation IDs. Reject stale revisions, cross-tenant references and unknown schema.
@@ -42,3 +42,6 @@ Bind result to tenant, task, invocation_id, attempt_seq, scope_revision, fence_e
 
 ## G01-Q02 causal evidence
 Every invocation carries immutable request_id/invocation_id and pinned attempt_seq; denied proposals need not have operation IDs. Coordinator/validator records map invocation-to-proposal-to-operation only after each exists. For superseded invocation tests, use exact prior/current invocation revisions and gateway causal range through retries; no new claim linked to rejected request. A late result's diagnostic record cannot replace task state, and a separate observer's qualified control records (not agent's own output) determine negative claims. Record parent allocation before/after bounded child reservations and actual child transfers; demonstrate eligible child success at capacity boundary to avoid vacuous no-op pass.
+
+## IR01-R01 coordinator boundary
+Agents may propose a dependency graph, not assert trusted dependency completion. The gateway P04 checks [registered dependency ownership and verification](EXECUTION_POLICY.md#ir01-r01-dependencies-and-logical-ownership). Late replies, stale dependency/evidence revision or [effective fence generation](ARCHITECTURE.md#ir01-r01-control-serialization) cannot schedule a claim. Agent-provided evidence hashes/receipt labels remain diagnostic until authoritative snapshot and independent effect verification; same logical key in another task confers no replay authority.

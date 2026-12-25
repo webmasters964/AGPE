@@ -1,6 +1,6 @@
 # Project charter
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Problem
 AI agents can produce plausible plans without proof, mistakes can propagate across tools, and unrestricted automation can cause unauthorized effects. Human approval alone is also insufficient when it is generic, stale or disconnected from the actual operation. AGPE establishes a control plane around AI-assisted execution.
@@ -44,3 +44,6 @@ PR #3 publication establishes an exact design baseline, not owner acceptance of 
 
 ## G01-Q02 assurance boundary
 The final documentary candidate is intended for owner disposition and separate independent review. Publication of prior specification/remediation is not approval of runtime readiness. No actual credentials, observer endpoints, adapter visibility horizons, independent evidence custody or production performance measured. Report documentary binding counts as inventory, not safety denominators; only run applicable qualified fixtures after separate authorization. A test that requires one authorized claim must not pass merely because zero claims occurred. A negative effect or data-leak check needs independent complete coverage, not absence of logs. Explicitly expose unresolved preconditions rather than fabricate source availability.
+
+## IR01-R01 assurance boundary
+The original frozen G01 documentary closure remains historical, with limitations. The [remediation candidate](REQUIREMENT_TRACEABILITY.md#ir01-r01-remediation-traceability) addresses recorded non-independent findings only; corrections are proposed normative design, not observed efficacy. Independent documentary review, owner dispositions and empirical qualification remain separate; all implementation gates preserved.
