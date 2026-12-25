@@ -48,3 +48,7 @@ Use the [owner record](planning/OWNER_AUTHORIZATION.md#ir01-r01-owner-authorizat
 
 ## IR01-R02 operating scope
 Owner now authorizes RF01–RF04 and eight affected supplementary parent definitions only (existing Markdown, targeted linked contract/authorization/trace updates and one PR). See [owner record](planning/OWNER_AUTHORIZATION.md#ir01-r02-targeted-owner-authorization). Preserve both frozen histories; IR01-R02 is proposed documentary correction, not independently reviewed. No new inventory audit, implementation, tests, installation, merge or automatic stage advancement.
+
+## IR02-AI-R01 authorized scope addition
+
+Owner authorized a single consolidated NON_INDEPENDENT review and targeted documentary remediation PR for confirmed substantive defects against frozen v0.7, existing Markdown only. Preserve original freeze and previous historical review evidence. See [owner authorization](planning/OWNER_AUTHORIZATION.md#ir02-ai-r01-owner-authorized-targeted-documentary-candidate). No further inventory audit, coding, installation, runtime testing, merge, independent acceptance claim or implementation authority. Stop for owner disposition; no automatic continuation.
