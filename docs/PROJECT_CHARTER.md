@@ -1,0 +1,33 @@
+# Project charter
+
+> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+
+## Problem
+AI agents can produce plausible plans without proof, mistakes can propagate across tools, and unrestricted automation can cause unauthorized effects. Human approval alone is also insufficient when it is generic, stale or disconnected from the actual operation. AGPE establishes a control plane around AI-assisted execution.
+
+## Desired outcomes and proposed measures
+| Outcome | Qualification measure |
+|---|---|
+| Boundary enforcement | All specified unauthorized-action fixtures deny before effect |
+| Accountable human control | Every approval-required executed operation has an active, exact-scope approval and permit |
+| Reliable completion | Every completed task has authoritative evidence of all acceptance predicates |
+| Recoverable execution | Uncertain outcomes remain held until reconciled; no blind repeat |
+| Reduced supervision burden | Measure approval frequency and human review time by risk category; no target until pilot baseline |
+| Controlled improvement | Every activated policy/prompt change has owner approval, provenance and regression evidence |
+
+These are design acceptance goals, not observed outcomes. No runtime baselines exist.
+
+## Stakeholders
+Owner: defines scope, risk tolerance and authorizes stages. Operator: monitors tasks, pauses and investigates. Approver: grants or rejects exact operations within delegated authority. Policy administrator: proposes policy revisions, cannot approve own conflicting changes. Independent reviewer: qualifies controls and evidence. Agents: propose or verify within limited identities. Executor: operates only under valid permits.
+
+## Scope and exclusions
+In scope: task envelope, prompt registry, model routing boundaries, planning, evidence, deterministic policy, approval lifecycle, execution gateway, audit, persistence, recovery and change governance. Out of scope: production application features, automatic unrestricted financial execution, collection of private reasoning, mandatory external services, guarantees of agent correctness or compliance.
+
+## Decision ownership
+Owner authorizes stages and appoints approvers. Deterministic policy cannot be overridden by model recommendations or a routine approval. Changes to hard-deny rules require an explicitly approved new policy baseline, never an operation-level exception. Risk classification can be escalated but not downgraded by a model.
+
+## Constraints
+Standalone, multi-domain, self-hostable, no Redis requirement, provider-neutral. Prefer existing subscription-based tools subject to applicable terms and actual capabilities; no promise of unlimited or unattended usage.
+
+## Closure rule
+Foundation closure requires owner review of all documents, resolved material contradictions, and recorded disposition. Runtime qualification requires later authorized implementation with tests. See [PRD](PRD.md) and [owner gates](../planning/OWNER_AUTHORIZATION.md).
