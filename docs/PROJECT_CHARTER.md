@@ -1,6 +1,6 @@
 # Project charter
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Problem
 AI agents can produce plausible plans without proof, mistakes can propagate across tools, and unrestricted automation can cause unauthorized effects. Human approval alone is also insufficient when it is generic, stale or disconnected from the actual operation. AGPE establishes a control plane around AI-assisted execution.
@@ -31,3 +31,7 @@ Standalone, multi-domain, self-hostable, no Redis requirement, provider-neutral.
 
 ## Closure rule
 Foundation closure requires owner review of all documents, resolved material contradictions, and recorded disposition. Runtime qualification requires later authorized implementation with tests. See [PRD](PRD.md) and [owner gates](../planning/OWNER_AUTHORIZATION.md).
+
+## Qualification boundaries and measures
+Baseline counters are scenario-level, not statistical evidence of safety. Define denominators before execution: forbidden-effect fixtures with complete independently observed outcomes / applicable forbidden-effect fixtures; exact-approval executions / all approval-required executions; resolved unknown effects / all unknown effects; independently qualified completion / all reported completed tasks. Report numerator, denominator, exclusions, and INDETERMINATE counts separately. A missing result is not a pass, and 0 applicable cases does not imply 100% safety.
+The owner can accept a documentary foundation while leaving runtime controls unqualified; production readiness requires subsequent gates. New external publication beyond the approved documentation contribution, scope expansion and policy activation remain separate owner decisions.

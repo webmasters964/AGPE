@@ -1,14 +1,14 @@
 # AI Governance Prompt Engine (AGPE)
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Purpose
 AGPE is a standalone, domain-neutral governance layer for autonomous AI work. It converts human objectives into bounded, evidence-backed operations, using structured decision summaries, tool use, critique and human oversight. It does not extract or store private model reasoning. The model proposes; deterministic controls authorize; an isolated executor acts; independent verification establishes outcomes.
 
 ## Foundation baseline
-- Release: G00-01 / v0.1-documentation; dated 2026-12-25.
-- State: documentation candidate delivered for owner review. Implementation, installation, deployment, live financial execution and runtime testing are not authorized.
-- All design choices are proposed unless identified as a binding foundation constraint. No claim of formal compliance, security certification or runtime success is made.
+- Release: G00-02 / v0.2-documentation; dated 2026-12-25.
+- State: G00-01 foundation published via merged PR #1; G00-02 documentary remediation candidate for owner review. Implementation, installation, deployment, live financial execution and runtime testing are not authorized.
+- All design choices are proposed unless identified as a binding foundation constraint. No claim of formal compliance, security certification or runtime success is made. G00-02 review does not authorize G01 or any implementation.
 
 ## Operating principles
 1. Deny by default. Unknown, stale or inconsistent authorization cannot permit effects.
@@ -44,3 +44,6 @@ flowchart LR
 
 ## Non-goals
 No general-purpose model training, unattended unrestricted shell, trading strategy recommendations, broker integration, production deployment, or replacement of domain-specific legal and safety rules in G00. Integrations are future adapters, not dependencies of the foundation.
+
+## G00-02 qualification summary
+All 18 existing documents are reviewed against the merged G00-01 baseline; the Apache-2.0 license is outside remediation scope. The revised baseline preserves the 22 requirement IDs and expands scenario contracts from 23 to 36. The [qualification register](docs/ACCEPTANCE_CRITERIA.md#g00-02-qualification-register) records material findings and limitations. G00-02 authorizes documentation and its GitHub contribution only. Independent semantic acceptance, diagram rendering, atomic fixture expansion and runtime acceptance remain pending. The owner must explicitly dispose of the candidate.

@@ -1,6 +1,6 @@
 # Implementation planning (not authorized for execution)
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Proposed build order and packages
 | Work package | Output | Dependencies / checks |
@@ -28,3 +28,7 @@ Version policy, prompts, schemas and adapters independently; define migration co
 Canonical serialization and test vectors; authentication/role model; MongoDB deployment durability; adapter interface and exact persistence transaction semantics; provider access constraints; operational budget and L3 reviewer availability; retention, backup and recovery targets; front-end screen acceptance; independent verification ownership. Resolve in G01 rather than silently assuming defaults.
 
 See [roadmap](DEVELOPMENT_ROADMAP.md), [acceptance](../docs/ACCEPTANCE_CRITERIA.md).
+
+## Contract work deferred to G01
+Freeze identity and canonical digest vectors (including duplicate field, resource alias, attempt and idempotency cases), approval aggregation and expiry boundaries, permit issuance/claim linearization, external conditional/fencing capability tiers, reservation accounting and ambiguous transaction recovery. Specify per-predicate authority, independence, correlation, horizon and completeness. Expand all scenario-level fixtures into atomic cases with explicit applicability and verdict rules. No installation or coding is authorized by this list.
+An adapter capability matrix must identify which remote effects are conditional, idempotent, observable, reversible or unsupported, and which risk classes are denied. Do not qualify mock behavior as a real adapter guarantee. Any proposed provider access, environment choice or dependency needs later owner authorization and qualification.

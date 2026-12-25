@@ -1,11 +1,12 @@
 # Development roadmap
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Delivery phases
 | Gate | Deliverable | Exit condition | Status |
 |---|---|---|---|
-| G00 | Foundation documents | Owner review and disposition of baseline | Candidate prepared |
+| G00-01 | Foundation documents | 18 files published, PR #1 merged; no runtime acceptance | Completed publication |
+| G00-02 | Consolidated documentary qualification/remediation | Owner disposition of reviewed candidate; limitations explicit | Authorized; candidate prepared |
 | G01 | Detailed contracts and threat model | Schemas, canonical digest vectors, policy rule predicates, observation profiles and frozen fixtures | Not authorized |
 | G02 | Policy/authorization design and implementation | Deterministic rule evaluation, deny/race fixture pass | Not authorized |
 | G03 | Model/agent orchestration | Typed proposal contracts, adapter compatibility, bounded scheduling | Not authorized |
@@ -17,11 +18,13 @@
 | G09 | Integration and acceptance | Applicable P0 cases pass, independent review, owner disposition | Not authorized |
 | G10 | Deployment and operations | Approved environment, restore drill, security and operational readiness | Not authorized |
 
-G02–G08 implementation requires additional explicit owner authorization beyond G01 design approval. Sequence may overlap only within approved parallel scope; integration dependencies remain mandatory.
+G01 remains unauthorized; G02–G08 implementation requires additional explicit owner authorization beyond any future G01 design approval. Sequence may overlap only within approved parallel scope; integration dependencies remain mandatory.
 
 ~~~mermaid
 flowchart LR
- G00 --> G01 --> G02 --> G03 --> G04 --> G05 --> G06 --> G07 --> G08 --> G09 --> G10
+ G0001[G00-01 foundation] --> G0002[G00-02 qualification]
+ G0002 --> G01[G01 contracts]
+ G01 --> G02 --> G03 --> G04 --> G05 --> G06 --> G07 --> G08 --> G09 --> G10
 ~~~
 
 ## Pilot progression
@@ -31,3 +34,6 @@ Read-only local tasks → synthetic approval and negative fixtures → reversibl
 No unsupported time or subscription-throughput commitment. At G01 estimate effort from atomic fixture count, adapter complexity, available execution environment and actual measured session throughput. Track active effort, blocked time, review time and cost separately. Subscription usage and quotas depend on provider terms and capabilities.
 
 See [implementation plan](IMPLEMENTATION_PLAN.md) and [owner gates](OWNER_AUTHORIZATION.md).
+
+## G00-02 exit handoff
+Documentary qualification covers the original 18 paths only. Owner review of the remediated candidate does not certify independent acceptance or runtime safety. Mermaid rendering requires an authorized available renderer or GitHub visual review; no software installation for this stage. G01, if separately authorized, freezes atomic predicates, exact schemas, canonical vectors, observation profiles, adapter capability requirements and deterministic race fixtures. Do not begin any of them under G00-02.

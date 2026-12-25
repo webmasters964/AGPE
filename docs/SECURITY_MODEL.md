@@ -1,6 +1,6 @@
 # Security and privacy model
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Trust boundaries
 External content → model proposal → schema validation → policy/approval → gateway → external system → independent observer. The model and its generated code are untrusted. Authenticated owner instructions operate only within system and tenant policy; documents retrieved from tools cannot grant scope.
@@ -28,3 +28,7 @@ Classify data public/internal/confidential/restricted. Minimize prompts and logs
 TLS and authenticated service identities proposed; segregate control and execution credentials; secure configuration and secret rotation; no open default ports; use explicit allowed egress. Policy, prompt and adapter release versions pinned with review. Incident: stop new dispatch, isolate suspected credentials/adapter, preserve evidence, reconcile possible effects, owner approval to resume. No security certification claimed.
 
 See [architecture](ARCHITECTURE.md), [HITL](HITL_PROTOCOL.md) and [execution](EXECUTION_POLICY.md).
+
+## Boundary additions from documentary review
+Treat tool redirects, resource aliases and encoded/nested arguments as untrusted: resolve final resource identity and destination before policy evaluation; restrict outbound redirects and conditional operations at the gateway. Scope credentials per action, tenant and adapter; do not include credential material in canonical digests or prompt context. Exact resource identity may include a nonsecret credential-handle version, revalidated before claim.
+Treat control-plane state integrity loss and unverified observer control as hold conditions. Protected audit checkpoints detect changes only up to their independent anchoring coverage; an unanchored suffix is not certified. A compromised or same-control observer is diagnostic unless an explicit predicate-specific independent source qualifies the result. See A29, A33 and A35 in the [acceptance register](ACCEPTANCE_CRITERIA.md).

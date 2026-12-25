@@ -1,6 +1,6 @@
 # System architecture
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Boundaries and trust
 ~~~mermaid
@@ -39,7 +39,7 @@ Agents have no direct effect credentials; model responses and external content a
 | UI | Task/approval/incident projections | Enforcement |
 
 ## Storage and transaction boundary
-Proposed implementation: self-hosted MongoDB with a transaction-capable replica set, using unique tenant-scoped operation and idempotency keys. One atomic transaction reserves budget, records intent, consumes a valid permit and checks current fence/policy revision, with majority durability appropriate to deployment. External side effects are outside that transaction: adapter fencing/idempotency or reconciliation is required; no universal exactly-once guarantee. Durable outbox records help dispatch/recover. Critical permission checks are authoritative reads, not cached projections.
+Proposed implementation: self-hosted MongoDB with a transaction-capable replica set, using unique tenant-scoped operation and idempotency keys. Two control-plane transactions are proposed: issuance reserves capacity and persists a permit; dispatch claim checks the current fence/policy/scope, resource conditions, expiry and approval, atomically consumes permit and any exact approval, and records a durable dispatch intent/outbox. Use majority durability appropriate to deployment; unknown commit outcome must be resolved by authoritative read before any retry or send. Neither transaction makes an external call atomic with the database. External side effects are outside that transaction: adapter fencing/idempotency or reconciliation is required; no universal exactly-once guarantee. Durable outbox records help dispatch/recover but do not themselves ensure exactly-once delivery. An outbox worker must respect claim ownership, deadlines and fence rules; unqualified adapters must fail closed for effects requiring enforceable remote fencing. Critical permission checks are authoritative reads, not cached projections.
 
 Conceptual collections: tasks, scopes, policy_versions, prompts, approvals, permits, operation_intents, receipts, budget_reservations, evidence, verification_results, audit_events, outbox, memory_items. Each includes tenant, schema version and timestamps; enforce ownership and unique constraints.
 
@@ -60,3 +60,7 @@ Single self-hosted modular backend with isolated gateway process, MongoDB, brows
 | Observer unavailable | Verification INDETERMINATE; no completion |
 
 See [security](SECURITY_MODEL.md), [memory](MEMORY_MODEL.md) and [acceptance](ACCEPTANCE_CRITERIA.md).
+
+## Control-plane and remote boundary
+Model proposal, admission decision, permit issuance, dispatch claim, external send, external application, receipt and verification are distinct events. Claim is the local authorization linearization point, not proof the remote service has applied the action. A stop or policy change after claim but before send must prevent a not-yet-sent action when detectable; use resource-side conditional/fencing semantics for classes whose safety requires that guarantee. Without such support races after claim are possible and are reconciled as in-flight; do not advertise hard remote cancellation.
+For control-plane transaction ambiguity, recover by deterministic IDs and authoritative majority reads; do not allocate a fresh permit or retry external effects merely because the client saw a timeout. Worker claim and recovery owner are explicit, lease expiry alone is not proof of no send. See [execution policy](EXECUTION_POLICY.md).
