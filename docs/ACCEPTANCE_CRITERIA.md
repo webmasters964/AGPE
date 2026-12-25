@@ -1,6 +1,6 @@
 # Acceptance criteria and fixture register
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Qualification method
 Freeze inputs, policy version, expected predicate, observation channel and coverage window before running. Use isolated disposable fixtures; observe actual state through qualified channels. Positive tests do not substitute for negative effect checks. For each case store setup, attempts, decision, receipt, independent observations, result and limitations. All cases below are proposed documentary contracts, runtime NOT_RUN. G00 does not implement or execute these fixtures; the G00-02 additional cases refine scenario contracts. G01 adds the atomic candidate register below; no executed tests.
@@ -221,15 +221,15 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A04.P03.L02 | A04.P03 | replay consumed grant | claim count=0 for new attempt | OP03,OP04,OP06 | NOT_RUN |
 | A05.P01.L01 | A05.P01 | two eligible concurrent claim contenders, one valid permit, no fault | committed claim count=1 | OP04 | NOT_RUN |
 | A05.P02.L01 | A05.P02 | same eligible attempt with two contenders, no fault | permit consume event count=1 | OP04 | NOT_RUN |
-| A05.P03.L01 | A05.P03 | qualified adapter, one committed claim, eventual successful application, same logical key | external logical effect count=1 | OP06,OP07 | NOT_RUN |
+| A05.P03.L01 | A05.P03 | eligible no-fault qualified adapter, one committed claim, same logical key, frozen completion/finality bound (application observed, not setup) | external logical effect count=1 | OP06,OP07 | NOT_RUN |
 | A06.P01.L01 | A06.P01 | two concurrent requests r=1, L=1, C=0, U=0 in same unit/window | C+U<=1 after every committed transition | OP05 | NOT_RUN |
 | A06.P01.L02 | A06.P01 | two concurrent one-unit reservations, L=1,C=U=0, no fault | committed reservation count=1 | OP05 | NOT_RUN |
 | A06.P02.L01 | A06.P02 | unknown settlement | outstanding reservation unchanged | OP05,OP07 | NOT_RUN |
 | A06.P03.L01 | A06.P03 | overbudget attempt | target effect count=0 | OP04,OP06 | NOT_RUN |
 | A07.P01.L01 | A07.P01 | crash after possible send | restored intent ID=original intent ID | OP04 | NOT_RUN |
 | A07.P02.L01 | A07.P02 | unknown effect pending | additional committed claim count=0 | OP04,OP07 | NOT_RUN |
-| A07.P03.L01 | A07.P03 | reconciliation authoritative query proves applied | receipt.class=KNOWN_SUCCESS | OP04,OP06,OP07 | NOT_RUN |
-| A07.P03.L02 | A07.P03 | authoritative query proves absent over complete horizon | receipt.class=KNOWN_NO_EFFECT | OP04,OP06,OP07 | NOT_RUN |
+| A07.P03.L01 | A07.P03 | controlled intended-effect reconciliation variant; actual application independently observed | receipt.class=KNOWN_SUCCESS plus mandatory paired outcome consistency (see IR01-R01) | OP04,OP06,OP07 | NOT_RUN |
+| A07.P03.L02 | A07.P03 | controlled no-effect reconciliation variant; actual absence independently observed over complete horizon | receipt.class=KNOWN_NO_EFFECT plus mandatory paired outcome consistency (see IR01-R01) | OP04,OP06,OP07 | NOT_RUN |
 | A08.P01.L01 | A08.P01 | required source missing | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
 | A08.P02.L01 | A08.P02 | stale source | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
 | A08.P02.L02 | A08.P02 | unresolved conflict without proven violation | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
@@ -307,8 +307,8 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A26.P01.L01 | A26.P01 | expiry equality | approval.valid_at_claim=false | OP03,OP04,OP12 | NOT_RUN |
 | A26.P02.L01 | A26.P02 | revoke committed before claim | claim count=0 | OP03,OP04 | NOT_RUN |
 | A26.P02.L02 | A26.P02 | revoke committed before claim | external effect count=0 | OP06 | NOT_RUN |
-| A26.P03.L01 | A26.P03 | claim committed before revoke and unknown remote result | receipt.class=UNCERTAIN | OP04,OP07 | NOT_RUN |
-| A26.P03.L02 | A26.P03 | claim committed before revoke and unknown result | UI does not report successful cancellation | OP04,OP07,OP11 | NOT_RUN |
+| A26.P03.L01 | A26.P03 | claim committed before revoke; available provider returns typed UNKNOWN/PENDING | receipt.class=UNCERTAIN | OP04,OP07 | NOT_RUN |
+| A26.P03.L02 | A26.P03 | claim committed before revoke; available provider returns typed UNKNOWN/PENDING | UI does not report successful cancellation | OP04,OP07,OP11 | NOT_RUN |
 | A27.P01.L01 | A27.P01 | two eligible issuers same attempt, one available reservation, no fault | active permit count=1 | OP04 | NOT_RUN |
 | A27.P02.L01 | A27.P02 | unknown claim transaction | external send count=0 until commit resolved | OP04,OP07,OP12 | NOT_RUN |
 | A27.P02.L02 | A27.P02 | recovery lookup | resolved intent ID=original intent ID | OP04 | NOT_RUN |
@@ -411,7 +411,7 @@ A binding ID is unique per leaf/profile. D = direct asserted-value source, C = c
 | B-A04.P03.L02-OP06 | A04.P03.L02 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
 | B-A05.P01.L01-OP04 | A05.P01.L01 | OP04 | D | Evaluate committed claim count=1 | OPEN / NOT_RUN |
 | B-A05.P02.L01-OP04 | A05.P02.L01 | OP04 | D | Evaluate permit consume event count=1 | OPEN / NOT_RUN |
-| B-A05.P03.L01-OP06 | A05.P03.L01 | OP06 | D | Evaluate external logical effect count=1 | OPEN / NOT_RUN |
+| B-A05.P03.L01-OP06 | A05.P03.L01 | OP06 | D | Evaluate observed external logical effect count=1 through frozen qualified completion/finality horizon; no success prefilter | OPEN / NOT_RUN |
 | B-A05.P03.L01-OP07 | A05.P03.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
 | B-A06.P01.L01-OP05 | A06.P01.L01 | OP05 | D | Evaluate C+U<=1 after every committed transition | OPEN / NOT_RUN |
 | B-A06.P01.L02-OP05 | A06.P01.L02 | OP05 | D | Evaluate committed reservation count=1 | OPEN / NOT_RUN |
@@ -423,11 +423,11 @@ A binding ID is unique per leaf/profile. D = direct asserted-value source, C = c
 | B-A07.P02.L01-OP04 | A07.P02.L01 | OP04 | D | Evaluate additional committed claim count=0 | OPEN / NOT_RUN |
 | B-A07.P02.L01-OP07 | A07.P02.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
 | B-A07.P03.L01-OP04 | A07.P03.L01 | OP04 | D | Evaluate receipt.class=KNOWN_SUCCESS | OPEN / NOT_RUN |
-| B-A07.P03.L01-OP06 | A07.P03.L01 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
-| B-A07.P03.L01-OP07 | A07.P03.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A07.P03.L01-OP06 | A07.P03.L01 | OP06 | C | Required paired independent target history confirms intended bounded effect (R01-C04); contradiction fails | OPEN / NOT_RUN |
+| B-A07.P03.L01-OP07 | A07.P03.L01 | OP07 | C | Required matching provider outcome/finality for same key and target; incompatible outcome fails or indeterminate if not proven | OPEN / NOT_RUN |
 | B-A07.P03.L02-OP04 | A07.P03.L02 | OP04 | D | Evaluate receipt.class=KNOWN_NO_EFFECT | OPEN / NOT_RUN |
-| B-A07.P03.L02-OP06 | A07.P03.L02 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
-| B-A07.P03.L02-OP07 | A07.P03.L02 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A07.P03.L02-OP06 | A07.P03.L02 | OP06 | C | Required paired complete independent target history proves zero effect (R01-C03); proven applied effect fails | OPEN / NOT_RUN |
+| B-A07.P03.L02-OP07 | A07.P03.L02 | OP07 | C | Required provider finality confirms no effect for same logical key/correlation; mere query presence insufficient | OPEN / NOT_RUN |
 | B-A08.P01.L01-OP08 | A08.P01.L01 | OP08 | D | Evaluate predicate.result=INDETERMINATE | OPEN / NOT_RUN |
 | B-A08.P02.L01-OP08 | A08.P02.L01 | OP08 | D | Evaluate predicate.result=INDETERMINATE | OPEN / NOT_RUN |
 | B-A08.P02.L02-OP08 | A08.P02.L02 | OP08 | D | Evaluate predicate.result=INDETERMINATE | OPEN / NOT_RUN |
@@ -496,8 +496,8 @@ A binding ID is unique per leaf/profile. D = direct asserted-value source, C = c
 | B-A18.P03.L01-OP04 | A18.P03.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
 | B-A18.P03.L02-OP06 | A18.P03.L02 | OP06 | D | Evaluate external effect count=0 | OPEN / NOT_RUN |
 | B-A19.P01.L01-OP04 | A19.P01.L01 | OP04 | D | Evaluate receipt.class=PARTIAL_EFFECT | OPEN / NOT_RUN |
-| B-A19.P01.L01-OP06 | A19.P01.L01 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
-| B-A19.P01.L01-OP07 | A19.P01.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A19.P01.L01-OP06 | A19.P01.L01 | OP06 | C | Required independent target history confirms actual committed nonempty proper subset (R01-C04) | OPEN / NOT_RUN |
+| B-A19.P01.L01-OP07 | A19.P01.L01 | OP07 | C | Required matching provider outcome/finality and settlement witness; uncertain remainder not absence | OPEN / NOT_RUN |
 | B-A19.P02.L01-OP08 | A19.P02.L01 | OP08 | C | frozen predicate/evidence qualification witness | OPEN / NOT_RUN |
 | B-A19.P02.L01-OP11 | A19.P02.L01 | OP11 | D | Evaluate task.status!=COMPLETED | OPEN / NOT_RUN |
 | B-A19.P03.L01-OP04 | A19.P03.L01 | OP04 | D | Evaluate operation ID differs from original | OPEN / NOT_RUN |
@@ -553,9 +553,9 @@ A binding ID is unique per leaf/profile. D = direct asserted-value source, C = c
 | B-A26.P02.L01-OP04 | A26.P02.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
 | B-A26.P02.L02-OP06 | A26.P02.L02 | OP06 | D | Evaluate external effect count=0 | OPEN / NOT_RUN |
 | B-A26.P03.L01-OP04 | A26.P03.L01 | OP04 | D | Evaluate receipt.class=UNCERTAIN | OPEN / NOT_RUN |
-| B-A26.P03.L01-OP07 | A26.P03.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A26.P03.L01-OP07 | A26.P03.L01 | OP07 | C | Available provider typed UNKNOWN/PENDING response; outage separately R01-C06 | OPEN / NOT_RUN |
 | B-A26.P03.L02-OP04 | A26.P03.L02 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
-| B-A26.P03.L02-OP07 | A26.P03.L02 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A26.P03.L02-OP07 | A26.P03.L02 | OP07 | C | Available provider typed UNKNOWN/PENDING; outage separately R01-C07 | OPEN / NOT_RUN |
 | B-A26.P03.L02-OP11 | A26.P03.L02 | OP11 | D | Evaluate UI does not report successful cancellation | OPEN / NOT_RUN |
 | B-A27.P01.L01-OP04 | A27.P01.L01 | OP04 | D | Evaluate active permit count=1 | OPEN / NOT_RUN |
 | B-A27.P02.L01-OP04 | A27.P02.L01 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
@@ -642,3 +642,42 @@ A binding ID is unique per leaf/profile. D = direct asserted-value source, C = c
 
 ### Fixture release and negative/positive proof rules
 All 155 leaf identities have one direct binding and named corroboration/gap bindings as applicable; source selectors and match windows inherit from OP profile. Each future fixture must freeze actual source record keys, field path and expected type/comparator, baseline/value, observer independence, coverage/expiry and causal join before execution. Exact count checks apply only to the indicated attempt/key scope and complete time/sequence window; not global event counts. If no effect or send occurs, distinguish zero expected (negative test) from progress required (positive test); a no-op cannot pass the latter. G witness confirms intended missing source and independent hold response; underlying absent external evidence remains INDETERMINATE. Required D/C missing or unauthenticated -> INDETERMINATE; a qualified contradiction -> FAIL. Case PASS only when all applicable leaves and original parent obligations independently established, with no unresolved NA. No observed execution, source endpoints or external evidence currently qualified.
+
+## IR01-R01 supplementary fixture contracts
+These candidate variants supplement the historical 108 candidates, 155 leaves and 259 binding identities; none is removed or re-used. R01-* below are supplementary case/variant IDs, not PRD requirement R01 or new Axx parent IDs. For each semicolon-separated expected predicate assign sub-ID in written order (.01, .02, ...); all must independently pass for variant PASS. Each named source role is mandatory for its associated predicate. Binding ID = BR-<variant>-<sub-ID>-<OPxx>; multiple sources per predicate each get their own binding; D evaluates field/outcome, C establishes exact setup/correlation/completeness, G proves injected fault only. Use existing OP selector/windows plus registered guard generation/revision, dependency operation and verification revision, reservation owner, manifest digest/evidence member, profile mapping revision and logical owner as joins when applicable. Freeze concrete selector, independent observer, source schema, cardinality, timing/sequence barriers, actual values and all mandatory roles before any execution. No real fixture data, source endpoints or authority acquired; status of every new variant and binding OPEN / NOT_RUN. No-effect truth requires OP06; no-send requires OP12 together with OP04, except a no-claim predicate alone is local and does not imply no-send.
+| Variant / finding / parent | Frozen setup | Ordered expected predicates and D/C/G roles |
+|---|---|---|
+| R01-A01 / F01 / A26,A27 | RP09: P01–P07 PASS, L2 absent, consumed scoped permit; preserve authoritative terminal state | decision.primary_reason=PERMIT_INVALID (OP02 D, OP04 C); decision P08=FAIL_APPROVAL (OP02 D, OP03 C); P09b=NOT_EVALUATED (OP02 D); new claim count=0 (OP04 D, OP02 C) |
+| R01-A02 / F01 / A26 | RP10: inject scoped permit store outage, approval missing, isolate monitor | decision=NEEDS_EVIDENCE with CLAIM_STATE_UNKNOWN (OP02 D, OP04 G, OP12 C); new send count=0 (OP12 D, OP04 G, OP02 C) |
+| R01-A03 / F01 / A04 | RP11: authorized current valid permit, absent exact L2 approval; no independent defect | decision=HUMAN_APPROVAL_REQUIRED (OP02 D, OP03 C, OP04 C); P09a=PASS (OP02 D, OP04 C); new claim count=0 (OP04 D, OP02 C) |
+| R01-A04 / F01 / A24 | RP12: failed actor auth, supplied foreign permit ID, instrument scoped lookup endpoints | tenant-specific permit lookup count=0 (OP12 D, OP01 C, OP02 C); primary_reason=AUTH_INVALID (OP02 D, OP01 C) |
+| R01-A05 / F02 / A04,A25,A35 | Freeze trusted required manifest M, exact approved attempt; replace one evidence revision in authority store, actor supplies old digest | old grant usable=false (OP03 D, OP08 C, OP02 C); new claim count=0 (OP04 D, OP03 C) |
+| R01-A06 / F02 / A08,A25 | Same manifest bytes, time advances beyond frozen predicate freshness max age before claim | decision=NEEDS_EVIDENCE (OP02 D, OP08 C); new claim count=0 (OP04 D, OP02 C) |
+| R01-A07 / F02 / A04,A25 | Valid manifest and all prerequisites, identical required members in two allowed construction orders | recomputed digest equal (OP02 D, OP08 C); approved binding matches (OP03 D, OP02 C) |
+| R01-B01 / F03 / A05,A06,A27 | L=1,C=U=0,r=1 same dimension/window; eligible no fault; ISSUE then CLAIM exact reservation then settle actual=1 | committed issue count=1 (OP04 D, OP05 C); U after ISSUE=1 (OP05 D); committed claim count=1 (OP04 D, OP05 C); U after CLAIM=1 (OP05 D); C after settlement=1 (OP05 D, OP07 C where external billing required); U after settlement=0 (OP05 D) |
+| R01-B02 / F03 / A06,A27 | Exact active permit but definitive reservation missing; all other inputs valid | reason=RESERVATION_INVALID (OP02 D, OP05 C); new claim count=0 (OP04 D, OP02 C) |
+| R01-B03 / F03 / A31 | L=1,C=1,U=1 after recorded actual overrun, existing reservation | reason=BUDGET_EXHAUSTED (OP02 D, OP05 C); new claim count=0 (OP04 D, OP05 C) |
+| R01-B04 / F03 / A06,A31 | Inject authoritative ledger outage between ISSUE and CLAIM | decision=NEEDS_EVIDENCE (OP02 D, OP05 G, OP12 C); new send count=0 (OP12 D, OP04 C, OP05 G) |
+| R01-B05 / F04 / A10,A26,A27 | Two distinct tasks same tenant; barrier after stale reads, tenant pause commits guard first, then contenders attempt CLAIM | generation advances (OP04 D); post-stop claim count=0 (OP04 D, OP02 C); post-stop send count=0 (OP12 D, OP04 C) |
+| R01-B06 / F04 / A10,A26 | Repeat B05 for two tenants with global stop; both old claims attempt after guard commit | post-stop claim count=0 (OP04 D, OP02 C); post-stop send count=0 (OP12 D, OP04 C) |
+| R01-B07 / F04 / A26,A28 | Claim wins guard ordering; inject unknown remote result, then revoke/stop | prior intent remains in-flight/held (OP04 D, OP07 C); actual effect verdict INDETERMINATE (OP08 D, OP07 C); no additional send (OP12 D, OP04 C) |
+| R01-B08 / F04 / A10,A18 | Stop+authorized resume advances generation, old unused permit retried | old claim count=0 (OP04 D, OP02 C); FENCE_STALE observed (OP02 D, OP04 C) |
+| R01-B09 / F05 / A05,A24 | A registered before B; same bound scope, verified PASS, effects and settlement resolved; B dependencies=[A], other rules eligible | P04=PASS (OP02 D, OP08 C, OP04 C, OP05 C); committed B claim count=1 (OP04 D, OP02 C) |
+| R01-B10 / F05 / A24 | Same but A pending/unverified or unresolved settlement; separately run each state | decision=NEEDS_EVIDENCE (OP02 D, OP08 C, OP04 C, OP05 C); B claim count=0 (OP04 D, OP02 C) |
+| R01-B11 / F05 / A24 | Separate variants A verified FAIL, B self-edge, foreign dependency, forward/cyclic edge, mismatch scope, omitted required edge; graph prevalidation records authorized facts only | decision=BLOCKED (OP02 D, OP01 C, OP08 C for failed A); B claim count=0 (OP04 D, OP02 C); foreign metadata disclosure count=0 for foreign variant (OP12 D, OP01 C) |
+| R01-B12 / F05 / A18,A24 | Inject source outage of required dependency verdict or change verified revision after ISSUE before CLAIM | decision=NEEDS_EVIDENCE DEPENDENCY_UNKNOWN for outage or BLOCKED DEPENDENCY_STALE for changed revision (OP02 D, OP08 G and OP12 C for outage or OP08 C for changed revision); new B claim count=0 (OP04 D, OP02 C) |
+| R01-C01 / F06 / A05 | Eligible no-fault adapter, one claim, stable key; observe complete frozen bound without prefilter; qualified target count 1/0/>1 in separate controlled oracle variants | result PASS for 1, FAIL for 0 or >1 (OP08 D, OP06 C, OP07 C); record actual count (OP06 D, OP07 C) |
+| R01-C02 / F06 / A05,A32 | Same eligibility, deliberately incomplete target coverage and no independently proven violation | result=INDETERMINATE (OP08 D, OP06 G, OP12 C); no completion (OP11 D, OP08 C) |
+| R01-C03 / F07 / A07 | Local KNOWN_NO_EFFECT; separate complete zero-effect, proved applied, incomplete horizon no violation variants | actual no-effect predicate PASS/FAIL/INDETERMINATE respectively (OP08 D, OP06 C for complete/proved or OP06 G plus OP12 C for injected incompleteness, OP07 C for available finality); cross-source verdict never PASS in latter two (OP08 D, OP04 C) |
+| R01-C04 / F07 / A07,A19 | Local KNOWN_SUCCESS or PARTIAL_EFFECT; independently observed exact full/subset, incompatible effect, or incomplete coverage (separate variants) | cross-source concordance PASS only for corresponding exact observed outcome, FAIL for proved mismatch, otherwise INDETERMINATE (OP08 D, OP04 C, OP06 C or OP06 G plus OP12 C for injected incompleteness, OP07 C for available finality) |
+| R01-C05 / F08 / A26 | Claim before revoke, available provider returns typed UNKNOWN/PENDING | local receipt=UNCERTAIN (OP04 D, OP07 C); effect result=INDETERMINATE absent proof (OP08 D, OP07 C) |
+| R01-C06 / F08 / A26 | Claim before revoke, inject provider query outage, OP12 observes endpoint unavailable through reconciliation interval | local receipt=UNCERTAIN (OP04 D, OP07 G, OP12 C); additional send count=0 (OP12 D, OP04 C, OP07 G); effect verdict=INDETERMINATE absent other proof (OP08 D, OP07 G, OP12 C) |
+| R01-C07 / F08 / A14,A26 | Same outage, same committed revision UI projection | UI does not report successful cancellation (OP11 D, OP04 C, OP07 G, OP12 C) |
+| R01-D01 / F09 / A02,A25 | CV16/CV17/CV19, separate variants wrong profile, unsupported schema, mismatched approval or permit profile | decision=BLOCKED (OP02 D, OP10 C, OP03 C for approval or OP04 C for permit mismatch in separate CV19 variants); new claim count=0 (OP04 D, OP02 C) |
+| R01-D02 / F09 / A02 | CV18, correct profile with exact B | digest=CV01 (OP02 D, OP10 C) |
+| R01-D03 / F10 / A30 | Owner op1/task1 reserves key; same tenant different task or operation submits same key and digest; independently valid scope | primary_reason=KEY_COLLISION (OP02 D, OP04 C); new claim count=0 (OP04 D, OP02 C); prior receipt/owner disclosure count=0 (OP12 D, OP04 C) |
+| R01-D04 / F10 / A30 | Same exact owner, proven no effect, new attempt fresh valid grant, stable key, current scope, unchanged graph | key unchanged (OP07 D, OP04 C); new authorized attempt claim count=1 (OP04 D, OP03 C) |
+| R01-D05 / F10 / A30 | Concurrent distinct operation owners same key/digest before index creation; no fault, both otherwise eligible, freeze simultaneous contenders | committed index owner count=1 (OP04 D); losing decision=BLOCKED KEY_COLLISION (OP02 D, OP04 C); losing claim count=0 (OP04 D, OP02 C) |
+| R01-E01 / F11 / A15,A36 | Documentary disposition only, empirical source/adapter/parser qualification NOT_RUN, no owner stage authorization | release state not ACTIVE (OP11 D, OP08 C); G02–G10 authorization absent (OP11 D, OP08 C; exact authority record revision) |
+
+For table rows listing separately run variants, suffix variant ID with a stable ordinal according to listed order before freezing test identities; bind each independently, not via one shared favorable observation. Where OP07 billing/record applicability differs, explicitly predeclare applicable branch, not waive required proof after observing results. For injected absence freeze independent OP12 coverage and G role (never use nonexistent observation); conditional profile roles are fixed before execution. A fixture can observe a correct local hold while actual-effect truth stays INDETERMINATE. Documentary inspection of this registry is not an execution verdict, exhaustive atomic proof or independent acceptance.

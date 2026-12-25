@@ -1,6 +1,6 @@
 # Security and privacy model
 
-> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
+> AGPE | IR01-R01 | v0.6-documentation | 2026-12-25 | Documentary remediation candidate; independent acceptance PENDING; runtime NOT_RUN
 
 ## Trust boundaries
 External content → model proposal → schema validation → policy/approval → gateway → external system → independent observer. The model and its generated code are untrusted. Authenticated owner instructions operate only within system and tenant policy; documents retrieved from tools cannot grant scope.
@@ -51,3 +51,6 @@ Reject identity before resource-specific lookups; scope resolution must not leak
 
 ## G01-Q02 observer and negative-effect qualification
 For cross-tenant denial, the actor must not obtain target metadata; an independently authenticated and isolated fixture observer may check target state/versions and write audit. It must not disclose those records to the actor/model. OP12 monitoring is separately scoped; for no-send or canary non-disclosure require defined channel inventory, causal request/attempt joins, complete windows and canary classification without storing secrets beyond policy. If monitoring source missing, the assertion is INDETERMINATE, never PASS based on gateway denial. Inspect authoritative availability faults using independent observation rather than inaccessible service data. Observer control/ownership and credential separation require later independent qualification.
+
+## IR01-R01 integrity and authority boundaries
+The shared [control guard](ARCHITECTURE.md#ir01-r01-control-serialization) serializes authorization-relevant state with ISSUE/CLAIM; a read-only check of stale role, stop or dependency state is not enough. [Immutable logical owner and digest profile](EXECUTION_POLICY.md#ir01-r01-dependencies-and-logical-ownership) prevent cross-task replay; report generic scoped key conflict without revealing historical owner or receipt. [Evidence manifests](EVIDENCE_MODEL.md#ir01-r01-authoritative-snapshot-manifest) are trusted-source constructed, not model-provided grant material. Independent observation/custody and empirical race/security qualification remain OPEN.
