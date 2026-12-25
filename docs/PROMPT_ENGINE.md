@@ -1,6 +1,6 @@
 # Prompt engine and decision contracts
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Prompt design
 Use structured decision summaries (CoT-inspired decomposition), ART-style bounded tool selection and critique, not hidden reasoning. Model output is a proposal, not policy. Separate trusted instruction templates from untrusted user content, retrieved text, tool results and memory. Enforce schema and allowed tool list outside the model; an invalid response has no permissions.
@@ -59,3 +59,6 @@ Output validation order: size and parse, schema version, field constraints, invo
 ## G01-Q01 validator boundary
 For schema version proposal.v1, parse bounded raw bytes with duplicate-key detection before schema rules; reject unknown fields, disallowed enum, wrong type, malformed UTF-8 and resource/reference outside the authenticated invocation. Never normalize duplicate keys or unknown input to create an authorization candidate. Evidence references resolve to a qualified task scope; diagnostic labels supplied by model cannot upgrade authority. If prerequisites unavailable, return typed HOLD/invalid proposal, not synthetic proof.
 Rationale summaries are bounded outputs, not policy evaluations. A field named permit, approval, receipt, decision or authority is rejected if injected into the proposal schema; a legitimate textual mention is inert and cannot mark task state. Late outputs retain diagnostic provenance only if retention policy permits. These controls are documentary; runtime parser and output-bound enforcement remain NOT_RUN.
+
+## G01-Q02 validation observation
+Record bounded validation result with request_id, proposal_id when created, invocation_id, schema version, accepted flag, reason, control snapshot revision and redacted input digest. A malformed proposal may not have a proposal_id; join its denial by request_id, not a fabricated proposal/attempt. Validation.accepted=false is authoritative validator outcome, not model status. A negative permit/claim check requires complete gateway causal-index/intent observation from the validation request through retry window. Synthetic prompt canary check uses independently monitored authorized output/log channels with exact canary value/hash and complete coverage, without persisting restricted raw data.

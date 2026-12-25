@@ -1,6 +1,6 @@
 # Requirement traceability
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Baseline mapping
 All requirement identities originate in the [PRD](PRD.md). Design references identify intended coverage, not proof of implementation. Cases refer to the [acceptance fixture register](ACCEPTANCE_CRITERIA.md). Every case is NOT_RUN; independent semantic acceptance is pending.
@@ -56,3 +56,6 @@ No independent semantic acceptance, renderer qualification or runtime result. G0
 
 ## G01-Q01 assertion qualification mapping
 Original 22 requirement IDs, 36 scenario IDs, 83 requirement-to-scenario links, 108 original Axx.Pnn candidates and 12 OP profiles retained. Each original candidate maps to the Lnn leaves in the [qualification register](ACCEPTANCE_CRITERIA.md#g01-q01-assertion-qualification-register): 150 leaf identities, 150 leaf-to-candidate links and 237 leaf-to-observation-profile links. 39 original candidates have two or more leaves. These are identity-level candidate associations, not per-requirement independent semantic proof. Existing inherited 249 requirement-to-candidate links remain unchanged; no claim of leaf-level requirement coverage certification. Rule precedence RP01–RP08 and raw vector CV01–CV15 (including CV05/CV06 named variants) are supplementary documentary cases, not new parent scenario IDs. Real adapter profile qualification, exact horizons, concrete observation record joins, cross-language serializer correctness, independent acceptance, Mermaid rendering and runtime testing remain open.
+
+## G01-Q02 final documentary binding map
+Preserve 22 requirement IDs, 36 parent cases, 83 requirement-parent links, 108 original candidates, 150 prior leaf IDs and 237 prior leaf-profile associations. Add five leaf IDs; current leaf count 155, current explicit binding count 259. Each leaf retains its original parent candidate; each binding uses B-leaf-profile ID in the [final evidence-binding register](ACCEPTANCE_CRITERIA.md#g01-q02-final-evidence-binding-register), with [logical selector and window catalog](EVIDENCE_MODEL.md#g01-q02-evidence-binding-contract). Binding roles: 155 direct, 96 corroborating, 8 gap witnesses. Source profiles and previous IDs not retired. No actual record or receipt is joined; concrete field paths/values, fixture execution identity, real adapter horizons, collector independence and qualified evidence remain pending. Do not misrepresent inherited requirement links or leaf bindings as exhaustive semantic coverage. Owner and independent review next; implementation gates closed.

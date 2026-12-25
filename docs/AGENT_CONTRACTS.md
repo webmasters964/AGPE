@@ -1,6 +1,6 @@
 # Agent contracts
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Shared envelope
 Every agent invocation receives tenant_id, task_id, scope_revision, invocation_id, role, allowed capabilities, deadline, budget slice, prompt_version, input evidence IDs and schema version. Server derives principal and role; agent cannot alter them. Output contains invocation_id, structured proposal (or observation/assessment), referenced evidence, uncertainty, outcome classification and correlation IDs. Reject stale revisions, cross-tenant references and unknown schema.
@@ -39,3 +39,6 @@ Role capability matrix: planner/critic/risk/governance-assist/learning may propo
 
 ## G01-Q01 agent result and evidence binding
 Bind result to tenant, task, invocation_id, attempt_seq, scope_revision, fence_epoch, prompt/schema revision and deadline via authoritative invocation record. Unknown/nonmatching bindings cannot advance scheduling. A late result can remain diagnostic only; it cannot overwrite active proposal or permit. Record candidate evidence separately from authoritative observer records. Agent-generated receipt summaries are not independent source events. Shared observer profiles are permitted only when each leaf's resource/attempt/window matches, and no executor-controlled source is substituted. Role names, model differences and multiple agents are not independence proof.
+
+## G01-Q02 causal evidence
+Every invocation carries immutable request_id/invocation_id and pinned attempt_seq; denied proposals need not have operation IDs. Coordinator/validator records map invocation-to-proposal-to-operation only after each exists. For superseded invocation tests, use exact prior/current invocation revisions and gateway causal range through retries; no new claim linked to rejected request. A late result's diagnostic record cannot replace task state, and a separate observer's qualified control records (not agent's own output) determine negative claims. Record parent allocation before/after bounded child reservations and actual child transfers; demonstrate eligible child success at capacity boundary to avoid vacuous no-op pass.

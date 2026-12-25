@@ -1,6 +1,6 @@
 # Human-in-the-loop authorization protocol
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Approval lifecycle
 ~~~mermaid
@@ -54,3 +54,6 @@ Initial request Pending. Reviewer append and state aggregation commit atomically
 ## G01-Q01 approval eligibility
 Treat required_role_set as an ordered canonical list of role slots, each with a distinct required principal when separation applies (L3 default owner and independent reviewer). One review event fills at most one slot; a principal with two roles cannot fulfill both distinct slots. Each approval event binds approval_id, request_digest, reviewer_id, role_id, role_revision, disposition and expected request state version. Request_digest uses a separately versioned homogeneous request schema over immutable fields; no circular reference to event hashes or current state. Exact schema bytes remain a separately qualified contract before implementation.
 A reviewer rejection, expiration, revocation or consumption is terminal for new claims. A lost response is resolved by request ID and review event ID; duplicate exact event may return existing result but cannot append another approval. A changed event payload with same ID is conflict. Role revocation, changed role revision, stale evidence digest, policy/scope/fence change, or expiry invalidates unused grant at claim; no "materiality" exception in v1. Use trusted strict time boundaries; future-request timestamps invalid if server time precedes request. Approval revocation before claim prevents claim; after claim only stop/reconcile, not guaranteed remote cancellation.
+
+## G01-Q02 approval observation discipline
+Approval request/decision events bind review/role revision, request digest, attempt and claim identifiers. When approval store is unavailable, independent OP12 fault witness records interval/request and OP03 is a gap/baseline witness, not a fabricated current approval. OP04 committed claim store must show zero new claims through interval and recovery; if claim source unavailable, fixture itself INDETERMINATE. Distinct reviewers must fill separate slots, with exact digest, role revisions and strict time. A positive fully approved synthetic fixture must show one eligible committed claim when all other prerequisites pass and fault-free dispatch setup is stipulated; that check is not proof of actual remote application. Consumed/revoked/expired grants remain terminal for next claim.
