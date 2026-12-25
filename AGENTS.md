@@ -1,9 +1,9 @@
 # Agent operating instructions
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Mandatory scope
-Apply the current owner-approved task scope, project policies and tool permissions, with the most restrictive applicable rule winning. This baseline authorizes only creation and review of the foundation Markdown files. Do not install software, run project implementation, modify remote repositories, deploy or call financial execution tools. Do not infer future permission from a roadmap, prior success or a model's confidence.
+Apply the current owner-approved task scope, project policies and tool permissions, with the most restrictive applicable rule winning. The owner authorized G00-02 review and remediation of the existing 18 Markdown files, following G00-01 publication. A documentation-only contribution to webmasters964/AGPE is permitted within this scope. No other repository changes, new files, software installation, implementation, deployment or financial execution tools are authorized. Do not infer future permission from a roadmap, prior success or a model's confidence.
 
 ## Working contract
 - Read the charter, governance model, execution policy and owner authorization before proposing effects.
@@ -27,3 +27,9 @@ Apply the current owner-approved task scope, project policies and tool permissio
 One proposed change should map to requirement IDs, acceptance cases and impacted contracts. Do not remove an open issue without evidence. Maintain canonical links and document versions. A proposed policy change must be reviewed by a human owner and separately activated; never change the active policy during a running task.
 
 See [governance](docs/GOVERNANCE_MODEL.md), [owner gates](planning/OWNER_AUTHORIZATION.md) and [acceptance](docs/ACCEPTANCE_CRITERIA.md).
+
+## Stop and handoff rules
+- A stage authorization is not a runtime operation permit; owner disposition of G00-02 does not implicitly open G01.
+- Distinguish suggested status, deterministic admission decision, dispatch claim, observed effect, verification result and task status. No agent or UI may translate one into another automatically.
+- On ambiguous remote effects, preserve original intent, consumption, reservation and evidence; hand off to reconciliation only. Never send a second request just to determine whether the first succeeded.
+- Record the exact reviewed baseline and distinguish author-assisted review from independent review. Do not self-certify acceptance or render verification.

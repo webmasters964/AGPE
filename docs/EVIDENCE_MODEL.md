@@ -1,6 +1,6 @@
 # Evidence and verification model
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Observation versus assertion
 An observation records what an identified source actually returned. An assertion applies a predefined predicate to qualified observations. Agent explanation, generated code, tool status and self-reported success are diagnostic unless qualified as authoritative for that specific predicate. Preserve original references, contradictory evidence and uncertainty.
@@ -27,3 +27,7 @@ For a denied write: observe gateway denial decision correlated by operation ID; 
 All task acceptance predicates PASS; no unresolved partial or uncertain effect relevant to task; audit/receipt integrity intact; required review complete. Verification failure goes to remediation proposal, not automatic retry. Completion is an authoritative control-plane transition, not a model claim.
 
 See [acceptance](ACCEPTANCE_CRITERIA.md), [execution](EXECUTION_POLICY.md), [memory](MEMORY_MODEL.md).
+
+## Evidence timing and post-effect hold
+Capture expected observation window, resource version, authority and correlation before dispatch. For negative predicates, the window begins before the first possible claim and extends through attempted sends, retries, delayed/partial effects and the adapter-specific visibility horizon; if completeness or finality cannot be established, keep INDETERMINATE instead of truncating the window. Prefer authoritative sequence/version to timestamp-only correlation; preserve clock source and uncertainty. Exact tolerances and channel completeness rules are G01 contracts.
+Qualified proof of violation establishes FAIL even when other evidence is incomplete; record missing coverage and contradictory records, and do not overwrite a proven violation simply because a later diagnostic inference says success. Conflicting authoritative observations without a qualified proof remain INDETERMINATE. Reverification updates the predicate result by new version and evidence references; it never restarts an operation. Preserve prior results and observer independence disposition.

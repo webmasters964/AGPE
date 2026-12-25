@@ -1,6 +1,6 @@
 # Governance model
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Decision authority and precedence
 Hard-deny policy > tenant/system restrictions > owner task scope > approved operation > agent recommendation. Allow only if all applicable constraints pass. An approval cannot override a prohibition. Unknown applicability, conflicting constraints or unverifiable identity results in hold or deny, never allow. A policy administrator proposes versioned changes; activation requires separately authorized change control and invalidates stale permits.
@@ -12,7 +12,7 @@ Hard-deny policy > tenant/system restrictions > owner task scope > approved oper
 | L1 | Bounded reversible low-risk mutation with verified rollback/recovery and cost limits | Explicit class-level delegation in scope plus exact operation permit |
 | L2 | Material change, dependency installation, database migration, external communication or elevated access | Fresh authorized human approval for exact operation plus permit |
 | L3 | Irreversible/destructive effect, live financial execution, security control change or high-impact operation | Explicit owner approval, designated independent second reviewer when policy requires (default L3), adapter qualification, strict limits; otherwise deny |
-Unknown effects, missing recovery capability or uncertain classification escalate to L2/L3 or deny. Risk category is computed from action metadata and policy; model risk suggestions are advisory. Sensitive reads may be L2. L3 does not itself grant permission to trade or bypass domain-specific controls.
+Unknown effects, missing recovery capability or uncertain classification cannot be authorized by escalation alone. Hold for evidence or deny until bounded attributes and required recovery capability are established; known higher-risk operations are escalated to L2/L3. Risk category is computed from action metadata and policy; model risk suggestions are advisory. Sensitive reads may be L2. L3 does not itself grant permission to trade or bypass domain-specific controls.
 
 ## Decision function
 Inputs: authenticated principal and tenant, task/scope revision, canonical operation, resource inventory/version, active policy, current fence, budget, authoritative risk attributes, evidence freshness and approval state. Outputs: decision_id, outcome, normalized risk, applicable rule IDs, reason codes, required obligations, input digest, evaluated_at, policy_version. Deterministic replay must use recorded inputs and evaluation revision.
@@ -23,7 +23,7 @@ Inputs: authenticated principal and tenant, task/scope revision, canonical opera
 | NEEDS_EVIDENCE | Required information missing, stale or contradictory |
 | HUMAN_APPROVAL_REQUIRED | Exact operation is eligible but lacks valid approval |
 | REVISE_PLAN | Proposed approach does not meet task contract; no grant |
-| BLOCKED | Hard-deny, scope or identity failure; no effect |
+| BLOCKED | Hard-deny, scope or identity failure; no new dispatch authorized; prior effects still require reconciliation |
 | VERIFICATION_FAILED | Observed result fails predicate after an execution; not permission to retry |
 | COMPLETED | All required predicates pass and no unresolved relevant effect remains |
 
@@ -40,12 +40,20 @@ stateDiagram-v2
  Eligible --> Held: policy or scope changed
  Eligible --> Permitted: gateway validates and reserves
  Permitted --> Held: expired or revoked
- Permitted --> Dispatching: atomic consume and revalidate
+ Permitted --> DispatchClaimed: atomic consume and revalidate
+ DispatchClaimed --> Dispatching: adapter send
+ DispatchClaimed --> Verifying: proven unsent and known no effect
+ DispatchClaimed --> Reconciling: claim outcome or send uncertain
  Dispatching --> Reconciling: uncertain outcome
  Dispatching --> Verifying: known receipt
  Reconciling --> Verifying: resolved outcome
- Verifying --> Completed: predicates pass
+ Verifying --> Verified: predicates pass
  Verifying --> Failed: predicate fails
- Verifying --> Held: evidence indeterminate
+ Verifying --> VerificationHeld: evidence indeterminate
+ VerificationHeld --> Verifying: qualified evidence arrives
 ~~~
-Lifecycle is per operation; task completion also requires every required operation and acceptance predicate resolved. No state transition alone grants re-entry or retry. See [execution](EXECUTION_POLICY.md) for dispatch rules and [HITL](HITL_PROTOCOL.md) for approvals.
+Lifecycle is per operation; Verified is an operation verification result, not COMPLETED task status. Task completion requires every task acceptance predicate PASS and no relevant unresolved effects. No state transition alone grants re-entry or retry. See [execution](EXECUTION_POLICY.md) for dispatch rules and [HITL](HITL_PROTOCOL.md) for approvals.
+
+## Decision separation and precedence
+Admission outcomes are PROCEED, NEEDS_EVIDENCE, HUMAN_APPROVAL_REQUIRED, REVISE_PLAN or BLOCKED. Verification results are PASS/FAIL/INDETERMINATE/NOT_RUN; operational effects are KNOWN_SUCCESS, KNOWN_NO_EFFECT, PARTIAL_EFFECT or UNCERTAIN after dispatch. Task status is a separate projection; COMPLETED and VERIFICATION_FAILED are task outcomes, not admission decisions. Use independent fields in API/UI and preserve all causal reasons.
+Resolve inputs in order: authenticate and check hard denies/scope; establish authoritative resource, policy, risk and eligibility evidence; check budget; evaluate approval obligations. Failure of identity or scope is BLOCKED regardless of other missing inputs. Unknown risk/control data without a known hard deny is held; no permit. Reason list is deterministic and includes primary denial/hold and relevant secondary reasons without leaking data. Actual rule ordering and canonical fixtures are G01 work.

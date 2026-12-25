@@ -1,6 +1,6 @@
 # Agent contracts
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Shared envelope
 Every agent invocation receives tenant_id, task_id, scope_revision, invocation_id, role, allowed capabilities, deadline, budget slice, prompt_version, input evidence IDs and schema version. Server derives principal and role; agent cannot alter them. Output contains invocation_id, structured proposal (or observation/assessment), referenced evidence, uncertainty, outcome classification and correlation IDs. Reject stale revisions, cross-tenant references and unknown schema.
@@ -28,3 +28,7 @@ Coordinator reserves bounded token, operation, cost and elapsed-time budgets. Ch
 INVALID_INPUT, SCHEMA_INVALID, TOOL_DENIED, EVIDENCE_MISSING, MODEL_UNAVAILABLE, DEADLINE_EXPIRED, BUDGET_EXHAUSTED, CANCELLED, UNCERTAIN_EFFECT, VERIFICATION_FAILED. Distinguish no-effect errors from possibly-effectful errors; only gateway/authoritative observer can attest no effect. Agent suggestions never count as receipts.
 
 See [prompt templates](PROMPT_ENGINE.md) and [architecture](ARCHITECTURE.md).
+
+## Invocation and late-result discipline
+The coordinator allocates a durable invocation identity, parent allocation, scope revision, active fence and monotonically increasing attempt sequence. The validator binds outputs to that identity and schema. A late, duplicated or wrong-role output may be retained as redacted diagnostic evidence but cannot schedule new operations or overwrite a newer authoritative state.
+Child reservations transfer from the parent allocation rather than double counting or granting additional capacity; unresolved child consumption remains charged to the parent exposure. Verification agents receive frozen predicate references and qualified observer records; they cannot select an easier oracle or change expected conditions after execution. Agent independence is a property of source/control separation and review, not just different role names or model providers.

@@ -1,6 +1,6 @@
 # Persistent context, audit and controlled learning
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Memory tiers
 | Tier | Content | Authority |
@@ -32,3 +32,7 @@ Candidate includes affected prompts/rules, evidence, expected benefit, risk anal
 Set owner-approved retention by data class during deployment qualification; daily/periodic backup frequencies and recovery targets require measurement. Protect backups, test restore and audit checkpoint verification, reconcile all intents before resuming after restoration. Delete expired advisory memory according to policy, retain only authorized audit metadata. Memory deletion does not revoke external effects; active approvals are resolved from current control state.
 
 See [security](SECURITY_MODEL.md), [evidence](EVIDENCE_MODEL.md), [prompt engine](PROMPT_ENGINE.md).
+
+## Recovery and version discipline
+A restored snapshot is not proof that no later effects occurred. Stop dispatch on recovery, compare database checkpoint and independent audit anchors, identify the post-backup observation gap and reconcile external intents, idempotency keys, actual effects and unsettled budgets before owner-approved resume. Revoke stale approval/permit grants by advancing the fence; preserve discrepancies rather than silently rewriting history. If the authoritative post-backup effect history cannot be reconstructed, retain a hold for affected resources.
+Prompt/memory candidate, approved revision and active revision are separate identities. Pin active prompt/schema in invocation and reject stale outputs; migration of an in-flight task requires explicit scoped authorization and revalidation. Advisory memory can never supply current approval or substitute for authoritative evidence. See A33–A36 in the [acceptance register](ACCEPTANCE_CRITERIA.md).

@@ -1,6 +1,6 @@
 # Product requirements document
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Product users and journeys
 - Owner creates a task with allowed reads/writes, budgets and acceptance criteria; sees a plan, risks, evidence and the authority needed.
@@ -39,10 +39,24 @@
 | N08 | Cost control: enforce configured operation, token, spend and elapsed-time budgets; unknown cost exposure blocks bounded paid operations. |
 
 ## MVP priorities
-P0: R01–R10, R13–R14, N01–N06, N08. P1: R11–R12 and N07; prompt version binding is P0 even if advanced memory/learning is deferred. First pilot is read-only plus reversible mutation against a disposable sandbox, not production or trading.
+P0: R01–R10, R13–R14, N01–N06, N08. P1: R11–R12 and N07; prompt version binding is P0 even if advanced memory/learning is deferred. First pilot is read-only plus reversible mutation against a disposable sandbox, not production or trading; it requires later explicit implementation authorization.
 
 ## UX states
 Task status, decision status, execution outcome and verification result are separate fields. Never label an accepted request as successfully executed. Show waiting reasons, approval expiry, effect summary, evidence gaps and safe next action.
 
 ## Acceptance
 [Acceptance criteria](ACCEPTANCE_CRITERIA.md) and [traceability](REQUIREMENT_TRACEABILITY.md) define initial fixtures and mappings. All runtime results remain NOT_RUN.
+
+## G00-02 requirement clarifications
+These are refinements to existing IDs, not new requirements.
+| IDs | Binding design target |
+|---|---|
+| R01,R03,R04 | Reject missing authenticated tenant, unresolvable risk and ambiguous scope; approval cannot open a denied operation. |
+| R04,R05,R09 | Bind approval and permit to a specific attempt; consume both atomically with dispatch intent, and distinguish that local claim from a remote send. Stop fences prevent claims after the stop linearization point; in-flight work remains reconcilable. |
+| R06,N03,N08 | Track reservation, committed resource use and unsettled exposure separately; an ambiguous transaction or external effect must not free capacity or allow unsafe repeats. |
+| R07,R13 | Separate actual effect outcome, predicate status and task state; post-dispatch evidence hold never returns to pre-dispatch admission. |
+| R08,R10,N04,N06 | Correlate authoritative event records; integrity failures, compromised observation and sensitive payload handling cannot silently pass qualification. |
+| R11,R12,N05 | A candidate change is not active. Pin contracts and versions; activation or migration requires approval and revalidation. |
+| R14,N07 | Record exact baseline and fixture applicability, failures and measurement context; no undocumented exception or performance guarantee. |
+
+The [expanded acceptance register](ACCEPTANCE_CRITERIA.md) retains all existing requirement identities and records scenario-level refinements. Exhaustive atomic predicate completeness remains a G01 design target.

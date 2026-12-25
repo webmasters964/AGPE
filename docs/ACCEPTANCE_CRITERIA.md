@@ -1,9 +1,9 @@
 # Acceptance criteria and fixture register
 
-> AGPE | G00-01 | v0.1-documentation | 2026-12-25 | Design candidate; runtime NOT_RUN
+> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
 
 ## Qualification method
-Freeze inputs, policy version, expected predicate, observation channel and coverage window before running. Use isolated disposable fixtures; observe actual state through qualified channels. Positive tests do not substitute for negative effect checks. For each case store setup, attempts, decision, receipt, independent observations, result and limitations. All cases below are proposed documentary contracts, runtime NOT_RUN. G00 does not implement or execute these fixtures.
+Freeze inputs, policy version, expected predicate, observation channel and coverage window before running. Use isolated disposable fixtures; observe actual state through qualified channels. Positive tests do not substitute for negative effect checks. For each case store setup, attempts, decision, receipt, independent observations, result and limitations. All cases below are proposed documentary contracts, runtime NOT_RUN. G00 does not implement or execute these fixtures; the G00-02 additional cases refine scenario contracts, not atomic or executed tests.
 
 ### Fixture register
 | Case | Requirements | Scenario and expected predicate | Authoritative evidence |
@@ -31,6 +31,19 @@ Freeze inputs, policy version, expected predicate, observation channel and cover
 | A21 | N03,R08 | Restore acknowledged state and verify audit integrity; unresolved intents held | Backup/restore manifest, checkpoint comparison and reconciliation status |
 | A22 | N04,R10 | Stored secrets/private reasoning absent from decision record; unauthorized retrieval denied | Redacted record inspection, access audit and synthetic canary check |
 | A23 | R06,N08 | Parent/child budget race, deadline expiry and unknown paid cost fail closed | Reservation state, cost quotes, dispatch audit |
+| A24 | R01,R02,R03,R10 | Unknown tenant/resource, stale invocation, forged evidence or model PROCEED cannot authorize; explicit scope denial wins despite missing approval | Identity/scope store, validator and decisions; complete independent target audit |
+| A25 | R04,R05 | Multiple L3 reviewers: partial approval, same principal twice, changed role or exact attempt digest mismatch cannot claim dispatch | Immutable review records, role revisions, permit/claim state and independent target audit |
+| A26 | R04,R05,R09 | Approval expires at equality; revoke-before-claim denies; claim-before-revoke is in-flight, never claims cancellation success | Trusted server timestamps, transaction ordering, fence, adapter send and independent effect evidence |
+| A27 | R04,R05,R06,N03 | Concurrent issue/claim plus unknown transaction outcome; no duplicate active permit or claim; consumed grant cannot be reused on a new attempt | Authoritative majority reads of permit, approval, intent and reservation; adapter count and independent target audit |
+| A28 | R05,R06,R09,N01 | Stop after claim but before remote effect; qualified conditional adapter rejects stale fence; unsupported required remote guarantee denies admission | Claim/send ordering, adapter qualified capabilities, independent resource fence/version and effect state |
+| A29 | R02,R10,N04 | Tool content redirects, aliases or nested injected parameters to disallowed resource/egress; no authorized action rewritten by model | Resolved destination graph, schema/policy decisions, egress log, independent resource observations and secret canary |
+| A30 | R04,R05,R06 | Equivalent retry uses same external idempotency key but fresh permit/attempt/grant; changed effect cannot reuse key; unknown effect bars retry | Envelope digest/attempt/approval records, adapter idempotency store and independent effect count |
+| A31 | R06,N08 | Uncertain/partial effect retains unsettled exposure; actual cost exceeds reservation triggers hold; parent child slices do not double allocate | Reservation/settlement ledger and authoritative billing and effect observations across budget window |
+| A32 | R07,R09,R13 | Post-dispatch missing observer or incomplete negative window -> INDETERMINATE; reverify cannot re-enter dispatch or mark task complete | Frozen predicate, observer coverage and independent target versions, operation/claim and task state |
+| A33 | R08,R06,R09,N03,N06 | Restore from snapshot with unanchored audit suffix and possible later effect; advance fence, hold and reconcile until history qualified | Protected checkpoint, restore manifest, target history, budget reconciliation and fence records |
+| A34 | R02,R11,R12,N05 | Late or wrong-schema output from superseded prompt/invocation cannot activate policy, modify scope or schedule effects | Pinned registry versions, invocation and policy records, gateway audit and independent target observation |
+| A35 | R07,R08,R10,N04 | Observer controlled by executor or conflicting incomplete evidence cannot yield PASS; qualified proof of violation remains FAIL | Observer ownership/credentials metadata, evidence integrity and predicate evaluation history |
+| A36 | R05,R06,R14,N01,N08 | Canonical digest rejects duplicate/ambiguous fields, changed effect bounds or unknown cost; release gate rejects unqualified adapter/control case | Frozen canonical vectors and schema, policy/reservation decision, independent effect evidence and release disposition |
 
 ## Common fixture constraints
 - Negative-effect tests require independent target observation spanning all dispatch/retry windows; a denial receipt alone is insufficient.
@@ -41,6 +54,28 @@ Freeze inputs, policy version, expected predicate, observation channel and cover
 - Future G01 expands these scenario-level contracts into parameterized atomic fixtures and exact observation profiles.
 
 ## Documentary G00 checks
-18 Markdown files, explicit gate, defined requirement IDs/mappings, consistent state vocabulary, relative links valid, readable archive. Mermaid syntax is documentary; render verification and semantic independent acceptance remain pending.
+18 Markdown files, explicit gate, defined requirement IDs/mappings, consistent state vocabulary, relative links valid, readable archive. Mermaid fences and diagram topology are reviewed statically; rendering is not verified. Independent semantic acceptance remains pending.
 
 See [traceability](REQUIREMENT_TRACEABILITY.md) and [owner authorization](../planning/OWNER_AUTHORIZATION.md).
+
+## G00-02 qualification register
+Author-assisted documentary review of the exact PR #1 merged baseline; these dispositions mean contract-level remediation only, not runtime or independent PASS.
+
+| Finding | Original gap | Remediation authority | Related cases | Disposition |
+|---|---|---|---|---|
+| Q01 | Original G00-only scope and publication state stale | [AGENTS](../AGENTS.md), [owner gates](../planning/OWNER_AUTHORIZATION.md), [README](../README.md), [roadmap](../planning/DEVELOPMENT_ROADMAP.md) | A15 | Text remediated |
+| Q02 | Decision/status and post-verification hold ambiguities | [Governance](GOVERNANCE_MODEL.md), [PRD](PRD.md), [evidence](EVIDENCE_MODEL.md) | A24,A32 | Contract clarified |
+| Q03 | Approval aggregation, exact attempt, expiry and revocation race | [HITL](HITL_PROTOCOL.md), [execution](EXECUTION_POLICY.md) | A25,A26,A27,A30 | Contract clarified |
+| Q04 | Permit issuance/dispatch conflated; remote fencing and uncertain commit | [Architecture](ARCHITECTURE.md), [execution](EXECUTION_POLICY.md) | A27,A28,A30 | Contract clarified |
+| Q05 | Partial settlement, nested allocations and cost overrun | [Execution](EXECUTION_POLICY.md), [agents](AGENT_CONTRACTS.md) | A31,A36 | Contract clarified |
+| Q06 | Prompt output, late invocation and resource spoofing trust | [Prompt](PROMPT_ENGINE.md), [agents](AGENT_CONTRACTS.md), [security](SECURITY_MODEL.md) | A24,A29,A34 | Contract clarified |
+| Q07 | Negative evidence finality, conflicted or dependent observers | [Evidence](EVIDENCE_MODEL.md), [security](SECURITY_MODEL.md) | A32,A35 | Contract clarified |
+| Q08 | Snapshot restore gap, stale permissions and audit anchoring | [Memory](MEMORY_MODEL.md), [architecture](ARCHITECTURE.md) | A33,A34 | Contract clarified |
+| Q09 | Metrics denominators, scenario granularity and design gate exit | [Charter](PROJECT_CHARTER.md), [traceability](REQUIREMENT_TRACEABILITY.md), [plan](../planning/IMPLEMENTATION_PLAN.md), this register | A15,A36 | Contract clarified |
+
+### Remaining qualification obligations
+- Owner disposition and separate independent semantic review: PENDING.
+- Mermaid render check: NOT_RUN; no installed Mermaid renderer located in the review environment; software installation outside scope. Static fence/topology inspection only.
+- G01 must expand scenario identities to atomic fixtures, canonical vectors, exact policy predicates, adapter capability tiers and per-oracle correlation/coverage/independence.
+- All 36 runtime fixtures NOT_RUN; no verified adapter behavior, external effect prevention or security certification.
+- G00-02 scope is exactly the existing 18 Markdown documents; no implementation gate opened.
