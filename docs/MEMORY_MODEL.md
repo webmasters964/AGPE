@@ -1,6 +1,6 @@
 # Persistent context, audit and controlled learning
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Memory tiers
 | Tier | Content | Authority |
@@ -44,3 +44,6 @@ Activation predicate: candidate version exists, frozen evaluation baseline and r
 
 ## G01-Q01 integrity/replay clarification
 Append-only logical audit records distinguish authoritative committed transitions from attempted writes and diagnostic agent reports. Duplicate event identity with same immutable digest returns existing record; mismatch is integrity conflict and hold, never overwrite. Checkpoint integrity proves linkage only across the anchored range; restore must identify unanchored suffix and unknown effect gaps. Reconciliation retains old and new evidence versions and unsettled exposure. Activation uses exact candidate/version and current active revision; governed activation is separate from task migration, which requires scope revision and revalidation. No learned association or persisted prompt can override current approval/permit state.
+
+## G01-Q02 audit and registry evidence contract
+An audit event must carry request correlation when operation/attempt IDs do not exist; issued IDs join later events, never fabricate them on denied proposals. Audit/registry observers compare pinned baseline version, active version and immutable candidate history; source_ref resolution and retention/expiry are separate checks (memory_id, source_ref/version, retention policy revision). A restore gap witness establishes the gap, not reconstructed truth; use independent checkpoints and actual external history before release. A missing authoritative audit segment or unavailable collector leaves integrity or effect predicates INDETERMINATE until reconciled. A qualification register is specification metadata, not an actual evidence ledger or runtime pass.

@@ -1,6 +1,6 @@
 # System architecture
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Boundaries and trust
 ~~~mermaid
@@ -99,3 +99,7 @@ Use compare-and-swap on expected revision/fence and authoritative durable recove
 ## G01-Q01 transactional boundaries
 ISSUE and CLAIM are distinct linearization points with one durable common conflict record keyed by tenant/task and budget window where needed. ISSUE checks current task, phase, policy and fence, risk, approval eligibility and capacity; reserve once per stable reservation ID. CLAIM additionally ensures permit unused, reservation active, approval unconsumed and eligible, strict deadlines and intent uniqueness. Commit consumes grant/permit and persists claim/intent/outbox and correlated audit atomically, or none. An uncertain commit is neither success nor rollback: reread exact IDs from authoritative durable state and classify committed, proven aborted, or UNKNOWN; no dispatch without proven committed claim and current send checks.
 Use opaque operation/attempt IDs and atomic uniqueness; a same request ID with different canonical request fingerprint is a conflict, never a replay success. Idempotent response replay is allowed only for the same authenticated tenant/principal, immutable payload and operation semantics; never replay an external send. Persist replay result and expiry/retention policy independently of permission validity. Recheck remote version/fence through qualified adapter where required; local commit cannot make a remote mutation atomic.
+
+## G01-Q02 record and observation joins
+Persist request_id plus invocation_id/proposal_id even when operation/attempt IDs are not issued yet; a denied pre-admission proposal uses this causal key plus resolved permitted scope, not invented permit/intent IDs. Source joins use tenant_id, task_id and causal request_id at ingress; when issued, operation_id, attempt_id, decision_id, permit/approval/intent/receipt IDs join authoritative state. External adapter effects join via resource_id and external logical key plus qualified provider correlation; if attempt-specific source cannot distinguish equivalent retries, do not infer attempt-level effect count from aggregate evidence. Fixture observer has separately scoped read access, not actor credentials.
+For unavailable stores, independently record fault interval and attempted operation (OP12); OP02/OP03 dependency evidence may be captured before outage/after restore or as an independently recorded availability gap. Never pretend unavailable primary state was read. Output a hold decision/claim absence from a surviving control stream or mark fixture INDETERMINATE if unavailable. A no-send predicate requires independent egress/dispatch coverage through the request/reconciliation horizon (OP12), not a provider receipt absence. Actual no-effect additionally requires OP06.

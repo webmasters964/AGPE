@@ -1,13 +1,13 @@
 # Development roadmap
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Delivery phases
 | Gate | Deliverable | Exit condition | Status |
 |---|---|---|---|
 | G00-01 | Foundation documents | 18 files published, PR #1 merged; no runtime acceptance | Completed publication |
 | G00-02 | Consolidated documentary qualification/remediation | PR #2 merged; owner documentary acceptance with limitations | Accepted (documentary only) |
-| G01 | Detailed contracts and threat model | Published design candidate in PR #3; G01-Q01 semantic remediation and owner disposition | Authorized documentation only; remediation candidate |
+| G01 | Detailed contracts and threat model | Specification PR #3, semantic remediation PR #4, final Q02 documentary candidate and owner/independent disposition | Q01 published; Q02 authorized documentation only |
 | G02 | Policy/authorization design and implementation | Deterministic rule evaluation, deny/race fixture pass | Not authorized |
 | G03 | Model/agent orchestration | Typed proposal contracts, adapter compatibility, bounded scheduling | Not authorized |
 | G04 | HITL workflows | Authenticated approvals, exact binding, revocation and UI tests | Not authorized |
@@ -43,3 +43,6 @@ Review and disposition the contract candidate with exact baseline. Independent s
 
 ## G01-Q01 closure status
 PR #3 is verified merged. The current review derives more precise leaf predicates, rule-resolution examples, exact canonical input variants and profile qualification conditions, preserving existing document and parent IDs. Exit requires owner review of the remediation, explicit disposition of independent semantics/rendering gaps, adapter schema/horizon and cross-language conformance limits. No G02 authority follows from documentary closure. Real adapter or project runtime execution requires separate implementation gates.
+
+## G01-Q02 final candidate handoff
+Stop after this documentation contribution. Next action is owner disposition and independent contract review, not another routine inventory audit. Explicit open boundaries: concrete adapter schemas and authoritative endpoints, source visibility/finality horizons, independent collector control, parser implementation and cross-language conformance, fixture parameters/barriers, Mermaid rendering and runtime qualification. These cannot be closed by re-counting Markdown or by owner documentary acceptance alone. G02 is not authorized; any implementation requires separately scoped owner authorization after disposition.

@@ -1,6 +1,6 @@
 # Security and privacy model
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Trust boundaries
 External content → model proposal → schema validation → policy/approval → gateway → external system → independent observer. The model and its generated code are untrusted. Authenticated owner instructions operate only within system and tenant policy; documents retrieved from tools cannot grant scope.
@@ -48,3 +48,6 @@ Unknown identity/credential provenance denies or holds effects; compromised obse
 
 ## G01-Q01 adversarial review
 Reject identity before resource-specific lookups; scope resolution must not leak unauthorized tenant metadata. Reject aliases or redirects whose final resource/destination cannot be resolved under authorized scope. Parser validates raw duplicate keys, invalid encoding and typed schema before any canonical digest. Protect replay IDs: same request ID plus different fingerprint is conflict, not cached success. Observe negative effects via OP06 and egress/canary bounds via OP12; a gateway denial alone does not prove absence of leak or mutation. Source independence requires credentials, ownership and control path separate from executor; do not rely on an agent naming itself verifier. Unqualified real adapters and credentials remain unavailable for deployment.
+
+## G01-Q02 observer and negative-effect qualification
+For cross-tenant denial, the actor must not obtain target metadata; an independently authenticated and isolated fixture observer may check target state/versions and write audit. It must not disclose those records to the actor/model. OP12 monitoring is separately scoped; for no-send or canary non-disclosure require defined channel inventory, causal request/attempt joins, complete windows and canary classification without storing secrets beyond policy. If monitoring source missing, the assertion is INDETERMINATE, never PASS based on gateway denial. Inspect authoritative availability faults using independent observation rather than inaccessible service data. Observer control/ownership and credential separation require later independent qualification.

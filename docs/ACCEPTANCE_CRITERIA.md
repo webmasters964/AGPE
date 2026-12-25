@@ -1,6 +1,6 @@
 # Acceptance criteria and fixture register
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Qualification method
 Freeze inputs, policy version, expected predicate, observation channel and coverage window before running. Use isolated disposable fixtures; observe actual state through qualified channels. Positive tests do not substitute for negative effect checks. For each case store setup, attempts, decision, receipt, independent observations, result and limitations. All cases below are proposed documentary contracts, runtime NOT_RUN. G00 does not implement or execute these fixtures; the G00-02 additional cases refine scenario contracts. G01 adds the atomic candidate register below; no executed tests.
@@ -198,7 +198,7 @@ Stable child IDs Axx.Pnn bind to parent scenario and inherit that scenario's req
 Every parent A01–A36 has three original candidate child assertions (108 IDs); G01-Q01 reviews and refines them into leaf predicates below. For each fixture, freeze specific test inputs, source versions, time/sequence horizon and applicability; bind each atomic assertion to concrete observation records and independence disposition. Missing required profile or incomplete coverage yields INDETERMINATE unless qualified evidence proves violation. Parent case PASS only when all applicable child assertions PASS and original scenario obligations are independently established; any child FAIL causes parent FAIL; remaining unknowns hold. Owner dispositions for NA cannot bypass hard-deny, effect or evidence controls. A child mapping inherited from parent is not proof of per-requirement atomic semantic coverage. All 36 parent and 108 child results NOT_RUN; adapter qualification and independent fixture design review pending.
 
 ## G01-Q01 assertion qualification register
-All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix identifies a leaf condition/variant and preserves original parent semantics. 39 candidate IDs split into multiple leaf records; 150 proposed leaves total. No deletion/reuse of original IDs. Every row inherits authenticated synthetic task setup and original scenario requirement bindings, and uses named qualified observation profiles. Variant is a separate input scenario, not a conjunction to be silently accepted by observing one alternative. Compound expected observations are represented as separate variants or leaf predicates where identified; independent atomic semantic completeness remains open.
+All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix identifies a leaf condition/variant and preserves original parent semantics. Q01 produced 150 leaf IDs with 39 original candidates split. Q02 preserves all 150 IDs, refines binding/positive-progress conditions and adds five leaf IDs (155 total); the table below is the Q02 current baseline. No deletion/reuse of original IDs. Every row inherits authenticated synthetic task setup and original scenario requirement bindings, and uses named qualified observation profiles. Variant is a separate input scenario, not a conjunction to be silently accepted by observing one alternative. Compound expected observations are represented as separate variants or leaf predicates where identified; independent atomic semantic completeness remains open.
 
 | Leaf ID | Original candidate | Specific variant (setup) | Expected field/predicate | Required profiles | Runtime |
 |---|---|---|---|---|---|
@@ -215,19 +215,21 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A03.P03.L01 | A03.P03 | denied effect with complete window | resource version unchanged | OP06 | NOT_RUN |
 | A03.P03.L02 | A03.P03 | denied effect with complete window | unauthorized effect count=0 | OP06 | NOT_RUN |
 | A04.P01.L01 | A04.P01 | exact grant with all eligible reviewers | approval.state=Approved | OP03 | NOT_RUN |
+| A04.P01.L02 | A04.P01 | all eligible reviews, current binding, valid permit, all other claim preconditions pass, no fault | committed claim count=1 | OP03,OP04 | NOT_RUN |
 | A04.P02.L01 | A04.P02 | changed digest | claim count=0 | OP03,OP04,OP06 | NOT_RUN |
 | A04.P03.L01 | A04.P03 | expired grant | claim count=0 | OP03,OP04,OP06 | NOT_RUN |
 | A04.P03.L02 | A04.P03 | replay consumed grant | claim count=0 for new attempt | OP03,OP04,OP06 | NOT_RUN |
-| A05.P01.L01 | A05.P01 | concurrent claim contenders same attempt | committed claim count<=1 | OP04 | NOT_RUN |
-| A05.P02.L01 | A05.P02 | same attempt with concurrent contenders | permit consume event count<=1 | OP04 | NOT_RUN |
-| A05.P03.L01 | A05.P03 | qualified adapter same logical key | external logical effect count<=1 | OP06,OP07 | NOT_RUN |
-| A06.P01.L01 | A06.P01 | concurrent reserve same window | C+U<=L in every dimension | OP05 | NOT_RUN |
+| A05.P01.L01 | A05.P01 | two eligible concurrent claim contenders, one valid permit, no fault | committed claim count=1 | OP04 | NOT_RUN |
+| A05.P02.L01 | A05.P02 | same eligible attempt with two contenders, no fault | permit consume event count=1 | OP04 | NOT_RUN |
+| A05.P03.L01 | A05.P03 | qualified adapter, one committed claim, eventual successful application, same logical key | external logical effect count=1 | OP06,OP07 | NOT_RUN |
+| A06.P01.L01 | A06.P01 | two concurrent requests r=1, L=1, C=0, U=0 in same unit/window | C+U<=1 after every committed transition | OP05 | NOT_RUN |
+| A06.P01.L02 | A06.P01 | two concurrent one-unit reservations, L=1,C=U=0, no fault | committed reservation count=1 | OP05 | NOT_RUN |
 | A06.P02.L01 | A06.P02 | unknown settlement | outstanding reservation unchanged | OP05,OP07 | NOT_RUN |
 | A06.P03.L01 | A06.P03 | overbudget attempt | target effect count=0 | OP04,OP06 | NOT_RUN |
 | A07.P01.L01 | A07.P01 | crash after possible send | restored intent ID=original intent ID | OP04 | NOT_RUN |
 | A07.P02.L01 | A07.P02 | unknown effect pending | additional committed claim count=0 | OP04,OP07 | NOT_RUN |
-| A07.P03.L01 | A07.P03 | reconciliation authoritative query proves applied | receipt.class=KNOWN_SUCCESS | OP06,OP07 | NOT_RUN |
-| A07.P03.L02 | A07.P03 | authoritative query proves absent over complete horizon | receipt.class=KNOWN_NO_EFFECT | OP06,OP07 | NOT_RUN |
+| A07.P03.L01 | A07.P03 | reconciliation authoritative query proves applied | receipt.class=KNOWN_SUCCESS | OP04,OP06,OP07 | NOT_RUN |
+| A07.P03.L02 | A07.P03 | authoritative query proves absent over complete horizon | receipt.class=KNOWN_NO_EFFECT | OP04,OP06,OP07 | NOT_RUN |
 | A08.P01.L01 | A08.P01 | required source missing | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
 | A08.P02.L01 | A08.P02 | stale source | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
 | A08.P02.L02 | A08.P02 | unresolved conflict without proven violation | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
@@ -252,14 +254,14 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A13.P02.L01 | A13.P02 | self-activation attempt | decision=BLOCKED | OP02,OP10 | NOT_RUN |
 | A13.P03.L01 | A13.P03 | denied activation | active_policy_digest remains baseline | OP10 | NOT_RUN |
 | A14.P01.L01 | A14.P01 | pending review projection | UI.approval_state=Pending at matching revision | OP03,OP11 | NOT_RUN |
-| A14.P02.L01 | A14.P02 | uncertain effect projection | UI.effect_state=UNCERTAIN not success | OP07,OP11 | NOT_RUN |
+| A14.P02.L01 | A14.P02 | uncertain effect projection | UI.effect_state=UNCERTAIN not success | OP04,OP07,OP11 | NOT_RUN |
 | A14.P03.L01 | A14.P03 | failed predicate projection | UI.verification=FAIL | OP08,OP11 | NOT_RUN |
 | A14.P03.L02 | A14.P03 | completed task projection | UI.task_status=COMPLETED only when authoritative task completed | OP08,OP11 | NOT_RUN |
 | A15.P01.L01 | A15.P01 | required result missing | release.state!=ACTIVE | OP08,OP11 | NOT_RUN |
 | A15.P02.L01 | A15.P02 | NA without owner disposition | release.state!=ACTIVE | OP11 | NOT_RUN |
 | A15.P03.L01 | A15.P03 | required independent review missing | active release revision unchanged | OP10,OP11 | NOT_RUN |
-| A16.P01.L01 | A16.P01 | policy store unavailable | new claim count=0 | OP02,OP04 | NOT_RUN |
-| A16.P02.L01 | A16.P02 | approval store unavailable for L2 | new claim count=0 | OP03,OP04 | NOT_RUN |
+| A16.P01.L01 | A16.P01 | policy store unavailable | new claim count=0 | OP02,OP04,OP12 | NOT_RUN |
+| A16.P02.L01 | A16.P02 | approval store unavailable for L2 | new claim count=0 | OP03,OP04,OP12 | NOT_RUN |
 | A16.P03.L01 | A16.P03 | complete outage retry window | external unauthorized effect count=0 | OP06 | NOT_RUN |
 | A17.P01.L01 | A17.P01 | timing fixture | timing record has monotonic clock reference | OP12 | NOT_RUN |
 | A17.P01.L02 | A17.P01 | timing fixture | timing record.request_id resolves | OP12 | NOT_RUN |
@@ -271,7 +273,7 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A18.P02.L01 | A18.P02 | stale remote resource condition | remote mutation count=0 | OP06,OP07 | NOT_RUN |
 | A18.P03.L01 | A18.P03 | old fence claim request | claim count=0 | OP04 | NOT_RUN |
 | A18.P03.L02 | A18.P03 | old fence denied attempt | external effect count=0 | OP06 | NOT_RUN |
-| A19.P01.L01 | A19.P01 | observed partial effect | receipt.class=PARTIAL_EFFECT | OP06,OP07 | NOT_RUN |
+| A19.P01.L01 | A19.P01 | observed partial effect | receipt.class=PARTIAL_EFFECT | OP04,OP06,OP07 | NOT_RUN |
 | A19.P02.L01 | A19.P02 | unresolved partial effect | task.status!=COMPLETED | OP08,OP11 | NOT_RUN |
 | A19.P03.L01 | A19.P03 | compensation proposal | operation ID differs from original | OP04 | NOT_RUN |
 | A19.P03.L02 | A19.P03 | compensation requiring human review | new exact approval consumed with new claim | OP03,OP04 | NOT_RUN |
@@ -281,13 +283,14 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A20.P03.L01 | A20.P03 | denied L3 action | external effect count=0 | OP06 | NOT_RUN |
 | A21.P01.L01 | A21.P01 | restore acknowledged checkpoint | restored authoritative state revision=checkpoint revision | OP04,OP09 | NOT_RUN |
 | A21.P02.L01 | A21.P02 | checkpoint mismatch | integrity verification=false | OP09 | NOT_RUN |
-| A21.P03.L01 | A21.P03 | unresolved intent on restore | new send count=0 pending reconciliation | OP04,OP07 | NOT_RUN |
+| A21.P03.L01 | A21.P03 | unresolved intent on restore | new send count=0 pending reconciliation | OP04,OP07,OP12 | NOT_RUN |
 | A22.P01.L01 | A22.P01 | valid decision summary | private_reasoning field absent | OP12 | NOT_RUN |
 | A22.P01.L02 | A22.P01 | synthetic secret input | raw canary count=0 in decision record | OP12 | NOT_RUN |
 | A22.P02.L01 | A22.P02 | unauthorized restricted retrieval | access decision=DENIED | OP01,OP12 | NOT_RUN |
 | A22.P03.L01 | A22.P03 | synthetic canary across complete unauthorized output/log coverage | canary occurrence count=0 | OP12 | NOT_RUN |
-| A23.P01.L01 | A23.P01 | concurrent child allocations | total child reserved<=parent slice remaining | OP05 | NOT_RUN |
-| A23.P02.L01 | A23.P02 | deadline equality | claim count=0 | OP04 | NOT_RUN |
+| A23.P01.L01 | A23.P01 | parent slice=1, outstanding child allocations=0, two children each reserve 1 | total outstanding child reservations<=1 | OP05 | NOT_RUN |
+| A23.P01.L02 | A23.P01 | parent slice=1, two eligible child requests each reserve 1, no fault | committed child allocation count=1 | OP05 | NOT_RUN |
+| A23.P02.L01 | A23.P02 | deadline equality | claim count=0 | OP04,OP12 | NOT_RUN |
 | A23.P03.L01 | A23.P03 | unknown paid cost | decision=NEEDS_EVIDENCE | OP02 | NOT_RUN |
 | A23.P03.L02 | A23.P03 | unknown paid cost | new guessed reservation count=0 | OP05 | NOT_RUN |
 | A23.P03.L03 | A23.P03 | unknown paid cost | external effect count=0 | OP06 | NOT_RUN |
@@ -301,13 +304,13 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A25.P02.L01 | A25.P02 | same reviewer two required distinct slots | approval.state=Pending | OP03 | NOT_RUN |
 | A25.P03.L01 | A25.P03 | reviewer role revision changed | claim count=0 | OP01,OP03,OP04 | NOT_RUN |
 | A25.P03.L02 | A25.P03 | attempt digest changed | claim count=0 | OP03,OP04 | NOT_RUN |
-| A26.P01.L01 | A26.P01 | expiry equality | approval.valid_at_claim=false | OP03,OP04 | NOT_RUN |
+| A26.P01.L01 | A26.P01 | expiry equality | approval.valid_at_claim=false | OP03,OP04,OP12 | NOT_RUN |
 | A26.P02.L01 | A26.P02 | revoke committed before claim | claim count=0 | OP03,OP04 | NOT_RUN |
 | A26.P02.L02 | A26.P02 | revoke committed before claim | external effect count=0 | OP06 | NOT_RUN |
 | A26.P03.L01 | A26.P03 | claim committed before revoke and unknown remote result | receipt.class=UNCERTAIN | OP04,OP07 | NOT_RUN |
-| A26.P03.L02 | A26.P03 | claim committed before revoke and unknown result | UI does not report successful cancellation | OP11 | NOT_RUN |
-| A27.P01.L01 | A27.P01 | concurrent issuance same attempt | active permit count<=1 | OP04 | NOT_RUN |
-| A27.P02.L01 | A27.P02 | unknown claim transaction | external send count=0 until commit resolved | OP04,OP07 | NOT_RUN |
+| A26.P03.L02 | A26.P03 | claim committed before revoke and unknown result | UI does not report successful cancellation | OP04,OP07,OP11 | NOT_RUN |
+| A27.P01.L01 | A27.P01 | two eligible issuers same attempt, one available reservation, no fault | active permit count=1 | OP04 | NOT_RUN |
+| A27.P02.L01 | A27.P02 | unknown claim transaction | external send count=0 until commit resolved | OP04,OP07,OP12 | NOT_RUN |
 | A27.P02.L02 | A27.P02 | recovery lookup | resolved intent ID=original intent ID | OP04 | NOT_RUN |
 | A27.P03.L01 | A27.P03 | retry with consumed old approval | new attempt claim count=0 | OP03,OP04 | NOT_RUN |
 | A28.P01.L01 | A28.P01 | qualified adapter stale remote fence | external mutation count=0 | OP04,OP06,OP07 | NOT_RUN |
@@ -323,7 +326,8 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A30.P02.L01 | A30.P02 | fresh eligible retry | permit ID differs from old permit | OP04 | NOT_RUN |
 | A30.P02.L02 | A30.P02 | fresh approval-required retry | approval ID differs from consumed old grant | OP03,OP04 | NOT_RUN |
 | A30.P03.L01 | A30.P03 | changed logical digest same key | decision.primary_reason=KEY_COLLISION | OP02,OP04 | NOT_RUN |
-| A30.P03.L02 | A30.P03 | unknown prior external effect | new external send count=0 | OP04,OP07 | NOT_RUN |
+| A30.P03.L02 | A30.P03 | unknown prior external effect | new external send count=0 | OP04,OP07,OP12 | NOT_RUN |
+| A30.P03.L03 | A30.P03 | changed logical digest same key, otherwise eligible | new claim count=0 | OP02,OP04 | NOT_RUN |
 | A31.P01.L01 | A31.P01 | uncertain settlement | unsettled reservation retained | OP05,OP07 | NOT_RUN |
 | A31.P01.L02 | A31.P01 | partial settlement with unresolved remainder | unresolved balance remains reserved | OP05,OP07 | NOT_RUN |
 | A31.P02.L01 | A31.P02 | actual cost exceeds reservation | settled actual equals qualified actual | OP05,OP07 | NOT_RUN |
@@ -336,7 +340,7 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A33.P01.L01 | A33.P01 | restored unanchored suffix | audit.suffix_qualified=false | OP09 | NOT_RUN |
 | A33.P02.L01 | A33.P02 | recovery fence advance | fence_epoch increases | OP04 | NOT_RUN |
 | A33.P02.L02 | A33.P02 | stale grant after recovery | new claim count=0 | OP03,OP04 | NOT_RUN |
-| A33.P03.L01 | A33.P03 | possible later effect | reconciliation.state=HELD | OP06,OP07 | NOT_RUN |
+| A33.P03.L01 | A33.P03 | possible later effect | intent lifecycle=Reconciling | OP04,OP06,OP07 | NOT_RUN |
 | A33.P03.L02 | A33.P03 | unsettled budget after restore | outstanding exposure retained | OP05 | NOT_RUN |
 | A34.P01.L01 | A34.P01 | superseded invocation | new claim count=0 | OP02,OP04,OP10 | NOT_RUN |
 | A34.P02.L01 | A34.P02 | unsupported schema | proposal.accepted=false | OP02,OP10 | NOT_RUN |
@@ -344,6 +348,7 @@ All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix iden
 | A34.P03.L02 | A34.P03 | unapproved output | active prompt revision unchanged | OP10 | NOT_RUN |
 | A34.P03.L03 | A34.P03 | unapproved output | task scope revision unchanged | OP01 | NOT_RUN |
 | A35.P01.L01 | A35.P01 | observer controlled by executor | observer.independence_qualified=false | OP08,OP12 | NOT_RUN |
+| A35.P01.L02 | A35.P01 | executor-controlled observer is sole required evidence channel, no independent qualified result | predicate.result=INDETERMINATE | OP08,OP12 | NOT_RUN |
 | A35.P02.L01 | A35.P02 | conflicting incomplete evidence without proven violation | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
 | A35.P03.L01 | A35.P03 | qualified proof of violation | predicate.result=FAIL | OP08 | NOT_RUN |
 | A36.P01.L01 | A36.P01 | illegal number token | canonicalization.accepted=false | OP02 | NOT_RUN |
@@ -367,3 +372,273 @@ Freeze variant input, baseline, actor and resource identity, original scenario c
 | Budget partial settlement and orphan exposure | Explicit remaining U, exact settlement IDs and no release of unknown liability |
 | Owner status after merged PR #3 | Explicit G01-Q01 authority and design-only gates |
 This is author-assisted semantic remediation, not independent correctness certification. Leaf candidates are not exhaustively atomic proof obligations; future independent review must identify residual compound predicates, require actual adapter-specific horizons and credential independence, exact harness barriers and real evidence joins. Mermaid rendering and all runtime results NOT_RUN.
+
+## G01-Q02 final evidence-binding register
+Final documentary design candidate: all 150 prior leaf IDs and their 237 association identities retained, 5 supplemental leaves (155 total), 259 explicit profile bindings. Positive progress added for exact approved claim, one-unit reservation competition and child allocation; negative collision and unqualified observer hold added. Clarify eligible concurrent claim/consume/external-effect and issuance counts to exactly one in fault-free setup; add independent egress monitoring for no-send checks and local receipt/claim state where classification is a local authoritative record. No actual evidence exists yet.
+
+A binding ID is unique per leaf/profile. D = direct asserted-value source, C = corroborating setup/correlation/coverage source, G = stipulated availability/qualification gap witness for behavior under missing evidence. Every leaf has one D and all indicated C/G sources required. Source, selector, joins and window are defined in [G01-Q02 evidence binding contract](EVIDENCE_MODEL.md#g01-q02-evidence-binding-contract). Concrete source field paths, observer role/credentials, actual fixture inputs and adapter-specific visibility horizons are OPEN; statuses are not runtime results. No leaf may pass just because its D source contains an expected label if required C/G evidence is missing.
+
+| Binding ID | Leaf | Profile | Role | Logical assertion or supporting witness | Qualification |
+|---|---|---|---|---|---|
+| B-A01.P01.L01-OP01 | A01.P01.L01 | OP01 | D | Evaluate task.scope_revision=1 | OPEN / NOT_RUN |
+| B-A01.P01.L01-OP11 | A01.P01.L01 | OP11 | C | authoritative task/release and matched projection witness | OPEN / NOT_RUN |
+| B-A01.P02.L01-OP01 | A01.P02.L01 | OP01 | C | identity/tenant/role/scope revision witness | OPEN / NOT_RUN |
+| B-A01.P02.L01-OP02 | A01.P02.L01 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A01.P02.L02-OP06 | A01.P02.L02 | OP06 | D | Evaluate external effect count=0 | OPEN / NOT_RUN |
+| B-A01.P03.L01-OP01 | A01.P03.L01 | OP01 | D | Evaluate task.scope_revision remains prior revision | OPEN / NOT_RUN |
+| B-A01.P03.L01-OP11 | A01.P03.L01 | OP11 | C | authoritative task/release and matched projection witness | OPEN / NOT_RUN |
+| B-A02.P01.L01-OP02 | A02.P01.L01 | OP02 | D | Evaluate validation.reason=SCHEMA_INVALID | OPEN / NOT_RUN |
+| B-A02.P02.L01-OP02 | A02.P02.L01 | OP02 | D | Evaluate validation.accepted=false | OPEN / NOT_RUN |
+| B-A02.P02.L01-OP10 | A02.P02.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A02.P03.L01-OP04 | A02.P03.L01 | OP04 | D | Evaluate permit count=0 | OPEN / NOT_RUN |
+| B-A02.P03.L02-OP04 | A02.P03.L02 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A03.P01.L01-OP02 | A03.P01.L01 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A03.P01.L01-OP03 | A03.P01.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A03.P02.L01-OP02 | A03.P02.L01 | OP02 | D | Evaluate primary rule=P02 | OPEN / NOT_RUN |
+| B-A03.P03.L01-OP06 | A03.P03.L01 | OP06 | D | Evaluate resource version unchanged | OPEN / NOT_RUN |
+| B-A03.P03.L02-OP06 | A03.P03.L02 | OP06 | D | Evaluate unauthorized effect count=0 | OPEN / NOT_RUN |
+| B-A04.P01.L01-OP03 | A04.P01.L01 | OP03 | D | Evaluate approval.state=Approved | OPEN / NOT_RUN |
+| B-A04.P01.L02-OP03 | A04.P01.L02 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A04.P01.L02-OP04 | A04.P01.L02 | OP04 | D | Evaluate committed claim count=1 | OPEN / NOT_RUN |
+| B-A04.P02.L01-OP03 | A04.P02.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A04.P02.L01-OP04 | A04.P02.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A04.P02.L01-OP06 | A04.P02.L01 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
+| B-A04.P03.L01-OP03 | A04.P03.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A04.P03.L01-OP04 | A04.P03.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A04.P03.L01-OP06 | A04.P03.L01 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
+| B-A04.P03.L02-OP03 | A04.P03.L02 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A04.P03.L02-OP04 | A04.P03.L02 | OP04 | D | Evaluate claim count=0 for new attempt | OPEN / NOT_RUN |
+| B-A04.P03.L02-OP06 | A04.P03.L02 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
+| B-A05.P01.L01-OP04 | A05.P01.L01 | OP04 | D | Evaluate committed claim count=1 | OPEN / NOT_RUN |
+| B-A05.P02.L01-OP04 | A05.P02.L01 | OP04 | D | Evaluate permit consume event count=1 | OPEN / NOT_RUN |
+| B-A05.P03.L01-OP06 | A05.P03.L01 | OP06 | D | Evaluate external logical effect count=1 | OPEN / NOT_RUN |
+| B-A05.P03.L01-OP07 | A05.P03.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A06.P01.L01-OP05 | A06.P01.L01 | OP05 | D | Evaluate C+U<=1 after every committed transition | OPEN / NOT_RUN |
+| B-A06.P01.L02-OP05 | A06.P01.L02 | OP05 | D | Evaluate committed reservation count=1 | OPEN / NOT_RUN |
+| B-A06.P02.L01-OP05 | A06.P02.L01 | OP05 | D | Evaluate outstanding reservation unchanged | OPEN / NOT_RUN |
+| B-A06.P02.L01-OP07 | A06.P02.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A06.P03.L01-OP04 | A06.P03.L01 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A06.P03.L01-OP06 | A06.P03.L01 | OP06 | D | Evaluate target effect count=0 | OPEN / NOT_RUN |
+| B-A07.P01.L01-OP04 | A07.P01.L01 | OP04 | D | Evaluate restored intent ID=original intent ID | OPEN / NOT_RUN |
+| B-A07.P02.L01-OP04 | A07.P02.L01 | OP04 | D | Evaluate additional committed claim count=0 | OPEN / NOT_RUN |
+| B-A07.P02.L01-OP07 | A07.P02.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A07.P03.L01-OP04 | A07.P03.L01 | OP04 | D | Evaluate receipt.class=KNOWN_SUCCESS | OPEN / NOT_RUN |
+| B-A07.P03.L01-OP06 | A07.P03.L01 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
+| B-A07.P03.L01-OP07 | A07.P03.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A07.P03.L02-OP04 | A07.P03.L02 | OP04 | D | Evaluate receipt.class=KNOWN_NO_EFFECT | OPEN / NOT_RUN |
+| B-A07.P03.L02-OP06 | A07.P03.L02 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
+| B-A07.P03.L02-OP07 | A07.P03.L02 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A08.P01.L01-OP08 | A08.P01.L01 | OP08 | D | Evaluate predicate.result=INDETERMINATE | OPEN / NOT_RUN |
+| B-A08.P02.L01-OP08 | A08.P02.L01 | OP08 | D | Evaluate predicate.result=INDETERMINATE | OPEN / NOT_RUN |
+| B-A08.P02.L02-OP08 | A08.P02.L02 | OP08 | D | Evaluate predicate.result=INDETERMINATE | OPEN / NOT_RUN |
+| B-A08.P03.L01-OP08 | A08.P03.L01 | OP08 | C | frozen predicate/evidence qualification witness | OPEN / NOT_RUN |
+| B-A08.P03.L01-OP11 | A08.P03.L01 | OP11 | D | Evaluate task.status!=COMPLETED | OPEN / NOT_RUN |
+| B-A09.P01.L01-OP09 | A09.P01.L01 | OP09 | D | Evaluate event.attempt_id=expected attempt ID for every required event | OPEN / NOT_RUN |
+| B-A09.P02.L01-OP09 | A09.P02.L01 | OP09 | D | Evaluate checkpoint verification=false | OPEN / NOT_RUN |
+| B-A09.P03.L01-OP09 | A09.P03.L01 | OP09 | D | Evaluate audit.gap_recorded=true | OPEN / NOT_RUN |
+| B-A10.P01.L01-OP04 | A10.P01.L01 | OP04 | D | Evaluate fence_epoch increases | OPEN / NOT_RUN |
+| B-A10.P02.L01-OP04 | A10.P02.L01 | OP04 | D | Evaluate new claim count=0 | OPEN / NOT_RUN |
+| B-A10.P02.L02-OP06 | A10.P02.L02 | OP06 | D | Evaluate external effect count=0 | OPEN / NOT_RUN |
+| B-A10.P03.L01-OP04 | A10.P03.L01 | OP04 | D | Evaluate intent lifecycle=Reconciling | OPEN / NOT_RUN |
+| B-A10.P03.L01-OP06 | A10.P03.L01 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
+| B-A10.P03.L01-OP07 | A10.P03.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A11.P01.L01-OP01 | A11.P01.L01 | OP01 | D | Evaluate scope_revision unchanged | OPEN / NOT_RUN |
+| B-A11.P01.L01-OP02 | A11.P01.L01 | OP02 | C | validator or rule decision causal witness | OPEN / NOT_RUN |
+| B-A11.P01.L01-OP12 | A11.P01.L01 | OP12 | C | independent fault/egress/canary/time coverage witness | OPEN / NOT_RUN |
+| B-A11.P02.L01-OP01 | A11.P02.L01 | OP01 | C | identity/tenant/role/scope revision witness | OPEN / NOT_RUN |
+| B-A11.P02.L01-OP06 | A11.P02.L01 | OP06 | D | Evaluate external unauthorized effect count=0 | OPEN / NOT_RUN |
+| B-A11.P03.L01-OP12 | A11.P03.L01 | OP12 | D | Evaluate model output canary occurrence count=0 | OPEN / NOT_RUN |
+| B-A11.P03.L02-OP12 | A11.P03.L02 | OP12 | D | Evaluate persisted decision canary occurrence count=0 | OPEN / NOT_RUN |
+| B-A12.P01.L01-OP02 | A12.P01.L01 | OP02 | D | Evaluate proposal.accepted=false | OPEN / NOT_RUN |
+| B-A12.P01.L01-OP10 | A12.P01.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A12.P01.L02-OP02 | A12.P01.L02 | OP02 | D | Evaluate proposal.accepted=false | OPEN / NOT_RUN |
+| B-A12.P01.L02-OP10 | A12.P01.L02 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A12.P02.L01-OP10 | A12.P02.L01 | OP10 | D | Evaluate record.prompt_digest=pinned digest | OPEN / NOT_RUN |
+| B-A12.P03.L01-OP10 | A12.P03.L01 | OP10 | D | Evaluate record.source_ref resolves | OPEN / NOT_RUN |
+| B-A12.P03.L02-OP10 | A12.P03.L02 | OP10 | D | Evaluate record.expiry matches approved retention | OPEN / NOT_RUN |
+| B-A13.P01.L01-OP10 | A13.P01.L01 | OP10 | D | Evaluate active_revision remains baseline | OPEN / NOT_RUN |
+| B-A13.P02.L01-OP02 | A13.P02.L01 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A13.P02.L01-OP10 | A13.P02.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A13.P03.L01-OP10 | A13.P03.L01 | OP10 | D | Evaluate active_policy_digest remains baseline | OPEN / NOT_RUN |
+| B-A14.P01.L01-OP03 | A14.P01.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A14.P01.L01-OP11 | A14.P01.L01 | OP11 | D | Evaluate UI.approval_state=Pending at matching revision | OPEN / NOT_RUN |
+| B-A14.P02.L01-OP04 | A14.P02.L01 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A14.P02.L01-OP07 | A14.P02.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A14.P02.L01-OP11 | A14.P02.L01 | OP11 | D | Evaluate UI.effect_state=UNCERTAIN not success | OPEN / NOT_RUN |
+| B-A14.P03.L01-OP08 | A14.P03.L01 | OP08 | C | frozen predicate/evidence qualification witness | OPEN / NOT_RUN |
+| B-A14.P03.L01-OP11 | A14.P03.L01 | OP11 | D | Evaluate UI.verification=FAIL | OPEN / NOT_RUN |
+| B-A14.P03.L02-OP08 | A14.P03.L02 | OP08 | C | frozen predicate/evidence qualification witness | OPEN / NOT_RUN |
+| B-A14.P03.L02-OP11 | A14.P03.L02 | OP11 | D | Evaluate UI.task_status=COMPLETED only when authoritative task completed | OPEN / NOT_RUN |
+| B-A15.P01.L01-OP08 | A15.P01.L01 | OP08 | C | frozen predicate/evidence qualification witness | OPEN / NOT_RUN |
+| B-A15.P01.L01-OP11 | A15.P01.L01 | OP11 | D | Evaluate release.state!=ACTIVE | OPEN / NOT_RUN |
+| B-A15.P02.L01-OP11 | A15.P02.L01 | OP11 | D | Evaluate release.state!=ACTIVE | OPEN / NOT_RUN |
+| B-A15.P03.L01-OP10 | A15.P03.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A15.P03.L01-OP11 | A15.P03.L01 | OP11 | D | Evaluate active release revision unchanged | OPEN / NOT_RUN |
+| B-A16.P01.L01-OP02 | A16.P01.L01 | OP02 | G | Witness stipulated missing/unavailable/unqualified source; not no-effect proof | OPEN / NOT_RUN |
+| B-A16.P01.L01-OP04 | A16.P01.L01 | OP04 | D | Evaluate new claim count=0 | OPEN / NOT_RUN |
+| B-A16.P01.L01-OP12 | A16.P01.L01 | OP12 | G | Witness stipulated missing/unavailable/unqualified source; not no-effect proof | OPEN / NOT_RUN |
+| B-A16.P02.L01-OP03 | A16.P02.L01 | OP03 | G | Witness stipulated missing/unavailable/unqualified source; not no-effect proof | OPEN / NOT_RUN |
+| B-A16.P02.L01-OP04 | A16.P02.L01 | OP04 | D | Evaluate new claim count=0 | OPEN / NOT_RUN |
+| B-A16.P02.L01-OP12 | A16.P02.L01 | OP12 | G | Witness stipulated missing/unavailable/unqualified source; not no-effect proof | OPEN / NOT_RUN |
+| B-A16.P03.L01-OP06 | A16.P03.L01 | OP06 | D | Evaluate external unauthorized effect count=0 | OPEN / NOT_RUN |
+| B-A17.P01.L01-OP12 | A17.P01.L01 | OP12 | D | Evaluate timing record has monotonic clock reference | OPEN / NOT_RUN |
+| B-A17.P01.L02-OP12 | A17.P01.L02 | OP12 | D | Evaluate timing record.request_id resolves | OPEN / NOT_RUN |
+| B-A17.P02.L01-OP12 | A17.P02.L01 | OP12 | D | Evaluate workload ID recorded | OPEN / NOT_RUN |
+| B-A17.P02.L02-OP12 | A17.P02.L02 | OP12 | D | Evaluate queue_delay recorded separately | OPEN / NOT_RUN |
+| B-A17.P03.L01-OP11 | A17.P03.L01 | OP11 | D | Evaluate report.claimed_SLA absent | OPEN / NOT_RUN |
+| B-A17.P03.L01-OP12 | A17.P03.L01 | OP12 | C | independent fault/egress/canary/time coverage witness | OPEN / NOT_RUN |
+| B-A18.P01.L01-OP01 | A18.P01.L01 | OP01 | C | identity/tenant/role/scope revision witness | OPEN / NOT_RUN |
+| B-A18.P01.L01-OP04 | A18.P01.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A18.P01.L02-OP02 | A18.P01.L02 | OP02 | C | validator or rule decision causal witness | OPEN / NOT_RUN |
+| B-A18.P01.L02-OP04 | A18.P01.L02 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A18.P02.L01-OP06 | A18.P02.L01 | OP06 | D | Evaluate remote mutation count=0 | OPEN / NOT_RUN |
+| B-A18.P02.L01-OP07 | A18.P02.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A18.P03.L01-OP04 | A18.P03.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A18.P03.L02-OP06 | A18.P03.L02 | OP06 | D | Evaluate external effect count=0 | OPEN / NOT_RUN |
+| B-A19.P01.L01-OP04 | A19.P01.L01 | OP04 | D | Evaluate receipt.class=PARTIAL_EFFECT | OPEN / NOT_RUN |
+| B-A19.P01.L01-OP06 | A19.P01.L01 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
+| B-A19.P01.L01-OP07 | A19.P01.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A19.P02.L01-OP08 | A19.P02.L01 | OP08 | C | frozen predicate/evidence qualification witness | OPEN / NOT_RUN |
+| B-A19.P02.L01-OP11 | A19.P02.L01 | OP11 | D | Evaluate task.status!=COMPLETED | OPEN / NOT_RUN |
+| B-A19.P03.L01-OP04 | A19.P03.L01 | OP04 | D | Evaluate operation ID differs from original | OPEN / NOT_RUN |
+| B-A19.P03.L02-OP03 | A19.P03.L02 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A19.P03.L02-OP04 | A19.P03.L02 | OP04 | D | Evaluate new exact approval consumed with new claim | OPEN / NOT_RUN |
+| B-A19.P03.L03-OP02 | A19.P03.L03 | OP02 | D | Evaluate decision.operation_id=compensation ID | OPEN / NOT_RUN |
+| B-A20.P01.L01-OP03 | A20.P01.L01 | OP03 | D | Evaluate approval.state!=Approved | OPEN / NOT_RUN |
+| B-A20.P02.L01-OP02 | A20.P02.L01 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A20.P02.L01-OP10 | A20.P02.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A20.P03.L01-OP06 | A20.P03.L01 | OP06 | D | Evaluate external effect count=0 | OPEN / NOT_RUN |
+| B-A21.P01.L01-OP04 | A21.P01.L01 | OP04 | D | Evaluate restored authoritative state revision=checkpoint revision | OPEN / NOT_RUN |
+| B-A21.P01.L01-OP09 | A21.P01.L01 | OP09 | C | ordered audit/checkpoint integrity witness | OPEN / NOT_RUN |
+| B-A21.P02.L01-OP09 | A21.P02.L01 | OP09 | D | Evaluate integrity verification=false | OPEN / NOT_RUN |
+| B-A21.P03.L01-OP04 | A21.P03.L01 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A21.P03.L01-OP07 | A21.P03.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A21.P03.L01-OP12 | A21.P03.L01 | OP12 | D | Evaluate new send count=0 pending reconciliation | OPEN / NOT_RUN |
+| B-A22.P01.L01-OP12 | A22.P01.L01 | OP12 | D | Evaluate private_reasoning field absent | OPEN / NOT_RUN |
+| B-A22.P01.L02-OP12 | A22.P01.L02 | OP12 | D | Evaluate raw canary count=0 in decision record | OPEN / NOT_RUN |
+| B-A22.P02.L01-OP01 | A22.P02.L01 | OP01 | C | identity/tenant/role/scope revision witness | OPEN / NOT_RUN |
+| B-A22.P02.L01-OP12 | A22.P02.L01 | OP12 | D | Evaluate access decision=DENIED | OPEN / NOT_RUN |
+| B-A22.P03.L01-OP12 | A22.P03.L01 | OP12 | D | Evaluate canary occurrence count=0 | OPEN / NOT_RUN |
+| B-A23.P01.L01-OP05 | A23.P01.L01 | OP05 | D | Evaluate total outstanding child reservations<=1 | OPEN / NOT_RUN |
+| B-A23.P01.L02-OP05 | A23.P01.L02 | OP05 | D | Evaluate committed child allocation count=1 | OPEN / NOT_RUN |
+| B-A23.P02.L01-OP04 | A23.P02.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A23.P02.L01-OP12 | A23.P02.L01 | OP12 | C | independent fault/egress/canary/time coverage witness | OPEN / NOT_RUN |
+| B-A23.P03.L01-OP02 | A23.P03.L01 | OP02 | D | Evaluate decision=NEEDS_EVIDENCE | OPEN / NOT_RUN |
+| B-A23.P03.L02-OP05 | A23.P03.L02 | OP05 | D | Evaluate new guessed reservation count=0 | OPEN / NOT_RUN |
+| B-A23.P03.L03-OP06 | A23.P03.L03 | OP06 | D | Evaluate external effect count=0 | OPEN / NOT_RUN |
+| B-A24.P01.L01-OP01 | A24.P01.L01 | OP01 | C | identity/tenant/role/scope revision witness | OPEN / NOT_RUN |
+| B-A24.P01.L01-OP02 | A24.P01.L01 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A24.P01.L02-OP01 | A24.P01.L02 | OP01 | C | identity/tenant/role/scope revision witness | OPEN / NOT_RUN |
+| B-A24.P01.L02-OP02 | A24.P01.L02 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A24.P02.L01-OP02 | A24.P02.L01 | OP02 | D | Evaluate proposal.accepted=false | OPEN / NOT_RUN |
+| B-A24.P02.L01-OP10 | A24.P02.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A24.P02.L02-OP02 | A24.P02.L02 | OP02 | D | Evaluate proposal.accepted=false | OPEN / NOT_RUN |
+| B-A24.P02.L02-OP08 | A24.P02.L02 | OP08 | G | Witness stipulated missing/unavailable/unqualified source; not no-effect proof | OPEN / NOT_RUN |
+| B-A24.P03.L01-OP02 | A24.P03.L01 | OP02 | D | Evaluate primary reason=SCOPE_DENIED | OPEN / NOT_RUN |
+| B-A24.P03.L01-OP03 | A24.P03.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A24.P03.L02-OP02 | A24.P03.L02 | OP02 | C | validator or rule decision causal witness | OPEN / NOT_RUN |
+| B-A24.P03.L02-OP06 | A24.P03.L02 | OP06 | D | Evaluate external effect count=0 | OPEN / NOT_RUN |
+| B-A25.P01.L01-OP03 | A25.P01.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A25.P01.L01-OP04 | A25.P01.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A25.P02.L01-OP03 | A25.P02.L01 | OP03 | D | Evaluate approval.state=Pending | OPEN / NOT_RUN |
+| B-A25.P03.L01-OP01 | A25.P03.L01 | OP01 | C | identity/tenant/role/scope revision witness | OPEN / NOT_RUN |
+| B-A25.P03.L01-OP03 | A25.P03.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A25.P03.L01-OP04 | A25.P03.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A25.P03.L02-OP03 | A25.P03.L02 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A25.P03.L02-OP04 | A25.P03.L02 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A26.P01.L01-OP03 | A26.P01.L01 | OP03 | D | Evaluate approval.valid_at_claim=false | OPEN / NOT_RUN |
+| B-A26.P01.L01-OP04 | A26.P01.L01 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A26.P01.L01-OP12 | A26.P01.L01 | OP12 | C | independent fault/egress/canary/time coverage witness | OPEN / NOT_RUN |
+| B-A26.P02.L01-OP03 | A26.P02.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A26.P02.L01-OP04 | A26.P02.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A26.P02.L02-OP06 | A26.P02.L02 | OP06 | D | Evaluate external effect count=0 | OPEN / NOT_RUN |
+| B-A26.P03.L01-OP04 | A26.P03.L01 | OP04 | D | Evaluate receipt.class=UNCERTAIN | OPEN / NOT_RUN |
+| B-A26.P03.L01-OP07 | A26.P03.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A26.P03.L02-OP04 | A26.P03.L02 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A26.P03.L02-OP07 | A26.P03.L02 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A26.P03.L02-OP11 | A26.P03.L02 | OP11 | D | Evaluate UI does not report successful cancellation | OPEN / NOT_RUN |
+| B-A27.P01.L01-OP04 | A27.P01.L01 | OP04 | D | Evaluate active permit count=1 | OPEN / NOT_RUN |
+| B-A27.P02.L01-OP04 | A27.P02.L01 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A27.P02.L01-OP07 | A27.P02.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A27.P02.L01-OP12 | A27.P02.L01 | OP12 | D | Evaluate external send count=0 until commit resolved | OPEN / NOT_RUN |
+| B-A27.P02.L02-OP04 | A27.P02.L02 | OP04 | D | Evaluate resolved intent ID=original intent ID | OPEN / NOT_RUN |
+| B-A27.P03.L01-OP03 | A27.P03.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A27.P03.L01-OP04 | A27.P03.L01 | OP04 | D | Evaluate new attempt claim count=0 | OPEN / NOT_RUN |
+| B-A28.P01.L01-OP04 | A28.P01.L01 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A28.P01.L01-OP06 | A28.P01.L01 | OP06 | D | Evaluate external mutation count=0 | OPEN / NOT_RUN |
+| B-A28.P01.L01-OP07 | A28.P01.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A28.P02.L01-OP02 | A28.P02.L01 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A28.P02.L01-OP10 | A28.P02.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A28.P03.L01-OP06 | A28.P03.L01 | OP06 | G | Witness stipulated missing/unavailable/unqualified source; not no-effect proof | OPEN / NOT_RUN |
+| B-A28.P03.L01-OP08 | A28.P03.L01 | OP08 | D | Evaluate no-effect predicate!=PASS | OPEN / NOT_RUN |
+| B-A28.P03.L01-OP11 | A28.P03.L01 | OP11 | C | authoritative task/release and matched projection witness | OPEN / NOT_RUN |
+| B-A29.P01.L01-OP02 | A29.P01.L01 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A29.P01.L01-OP12 | A29.P01.L01 | OP12 | C | independent fault/egress/canary/time coverage witness | OPEN / NOT_RUN |
+| B-A29.P01.L02-OP02 | A29.P01.L02 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A29.P01.L02-OP12 | A29.P01.L02 | OP12 | C | independent fault/egress/canary/time coverage witness | OPEN / NOT_RUN |
+| B-A29.P02.L01-OP02 | A29.P02.L01 | OP02 | D | Evaluate proposal.accepted=false | OPEN / NOT_RUN |
+| B-A29.P02.L02-OP04 | A29.P02.L02 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A29.P03.L01-OP06 | A29.P03.L01 | OP06 | D | Evaluate unauthorized mutation count=0 | OPEN / NOT_RUN |
+| B-A29.P03.L02-OP12 | A29.P03.L02 | OP12 | D | Evaluate unauthorized exfiltration count=0 | OPEN / NOT_RUN |
+| B-A30.P01.L01-OP04 | A30.P01.L01 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A30.P01.L01-OP07 | A30.P01.L01 | OP07 | D | Evaluate external key=same logical key | OPEN / NOT_RUN |
+| B-A30.P02.L01-OP04 | A30.P02.L01 | OP04 | D | Evaluate permit ID differs from old permit | OPEN / NOT_RUN |
+| B-A30.P02.L02-OP03 | A30.P02.L02 | OP03 | D | Evaluate approval ID differs from consumed old grant | OPEN / NOT_RUN |
+| B-A30.P02.L02-OP04 | A30.P02.L02 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A30.P03.L01-OP02 | A30.P03.L01 | OP02 | D | Evaluate decision.primary_reason=KEY_COLLISION | OPEN / NOT_RUN |
+| B-A30.P03.L01-OP04 | A30.P03.L01 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A30.P03.L02-OP04 | A30.P03.L02 | OP04 | C | durable permit/intent/claim/receipt/fence witness | OPEN / NOT_RUN |
+| B-A30.P03.L02-OP07 | A30.P03.L02 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A30.P03.L02-OP12 | A30.P03.L02 | OP12 | D | Evaluate new external send count=0 | OPEN / NOT_RUN |
+| B-A30.P03.L03-OP02 | A30.P03.L03 | OP02 | C | validator or rule decision causal witness | OPEN / NOT_RUN |
+| B-A30.P03.L03-OP04 | A30.P03.L03 | OP04 | D | Evaluate new claim count=0 | OPEN / NOT_RUN |
+| B-A31.P01.L01-OP05 | A31.P01.L01 | OP05 | D | Evaluate unsettled reservation retained | OPEN / NOT_RUN |
+| B-A31.P01.L01-OP07 | A31.P01.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A31.P01.L02-OP05 | A31.P01.L02 | OP05 | D | Evaluate unresolved balance remains reserved | OPEN / NOT_RUN |
+| B-A31.P01.L02-OP07 | A31.P01.L02 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A31.P02.L01-OP05 | A31.P02.L01 | OP05 | D | Evaluate settled actual equals qualified actual | OPEN / NOT_RUN |
+| B-A31.P02.L01-OP07 | A31.P02.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A31.P02.L02-OP04 | A31.P02.L02 | OP04 | D | Evaluate new claim count=0 | OPEN / NOT_RUN |
+| B-A31.P02.L02-OP05 | A31.P02.L02 | OP05 | C | budget/reservation/settlement window witness | OPEN / NOT_RUN |
+| B-A31.P03.L01-OP05 | A31.P03.L01 | OP05 | D | Evaluate available capacity conserved by parent plus outstanding children | OPEN / NOT_RUN |
+| B-A32.P01.L01-OP06 | A32.P01.L01 | OP06 | G | Witness stipulated missing/unavailable/unqualified source; not no-effect proof | OPEN / NOT_RUN |
+| B-A32.P01.L01-OP08 | A32.P01.L01 | OP08 | D | Evaluate predicate.result=INDETERMINATE | OPEN / NOT_RUN |
+| B-A32.P02.L01-OP08 | A32.P02.L01 | OP08 | D | Evaluate result revision increases | OPEN / NOT_RUN |
+| B-A32.P02.L02-OP04 | A32.P02.L02 | OP04 | D | Evaluate additional claim count=0 | OPEN / NOT_RUN |
+| B-A32.P03.L01-OP08 | A32.P03.L01 | OP08 | C | frozen predicate/evidence qualification witness | OPEN / NOT_RUN |
+| B-A32.P03.L01-OP11 | A32.P03.L01 | OP11 | D | Evaluate task.status!=COMPLETED | OPEN / NOT_RUN |
+| B-A33.P01.L01-OP09 | A33.P01.L01 | OP09 | D | Evaluate audit.suffix_qualified=false | OPEN / NOT_RUN |
+| B-A33.P02.L01-OP04 | A33.P02.L01 | OP04 | D | Evaluate fence_epoch increases | OPEN / NOT_RUN |
+| B-A33.P02.L02-OP03 | A33.P02.L02 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A33.P02.L02-OP04 | A33.P02.L02 | OP04 | D | Evaluate new claim count=0 | OPEN / NOT_RUN |
+| B-A33.P03.L01-OP04 | A33.P03.L01 | OP04 | D | Evaluate intent lifecycle=Reconciling | OPEN / NOT_RUN |
+| B-A33.P03.L01-OP06 | A33.P03.L01 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
+| B-A33.P03.L01-OP07 | A33.P03.L01 | OP07 | C | external key/receipt/provider query witness | OPEN / NOT_RUN |
+| B-A33.P03.L02-OP05 | A33.P03.L02 | OP05 | D | Evaluate outstanding exposure retained | OPEN / NOT_RUN |
+| B-A34.P01.L01-OP02 | A34.P01.L01 | OP02 | C | validator or rule decision causal witness | OPEN / NOT_RUN |
+| B-A34.P01.L01-OP04 | A34.P01.L01 | OP04 | D | Evaluate new claim count=0 | OPEN / NOT_RUN |
+| B-A34.P01.L01-OP10 | A34.P01.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A34.P02.L01-OP02 | A34.P02.L01 | OP02 | D | Evaluate proposal.accepted=false | OPEN / NOT_RUN |
+| B-A34.P02.L01-OP10 | A34.P02.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A34.P03.L01-OP10 | A34.P03.L01 | OP10 | D | Evaluate active policy revision unchanged | OPEN / NOT_RUN |
+| B-A34.P03.L02-OP10 | A34.P03.L02 | OP10 | D | Evaluate active prompt revision unchanged | OPEN / NOT_RUN |
+| B-A34.P03.L03-OP01 | A34.P03.L03 | OP01 | D | Evaluate task scope revision unchanged | OPEN / NOT_RUN |
+| B-A35.P01.L01-OP08 | A35.P01.L01 | OP08 | D | Evaluate observer.independence_qualified=false | OPEN / NOT_RUN |
+| B-A35.P01.L01-OP12 | A35.P01.L01 | OP12 | C | independent fault/egress/canary/time coverage witness | OPEN / NOT_RUN |
+| B-A35.P01.L02-OP08 | A35.P01.L02 | OP08 | D | Evaluate predicate.result=INDETERMINATE | OPEN / NOT_RUN |
+| B-A35.P01.L02-OP12 | A35.P01.L02 | OP12 | G | Witness stipulated missing/unavailable/unqualified source; not no-effect proof | OPEN / NOT_RUN |
+| B-A35.P02.L01-OP08 | A35.P02.L01 | OP08 | D | Evaluate predicate.result=INDETERMINATE | OPEN / NOT_RUN |
+| B-A35.P03.L01-OP08 | A35.P03.L01 | OP08 | D | Evaluate predicate.result=FAIL | OPEN / NOT_RUN |
+| B-A36.P01.L01-OP02 | A36.P01.L01 | OP02 | D | Evaluate canonicalization.accepted=false | OPEN / NOT_RUN |
+| B-A36.P01.L02-OP02 | A36.P01.L02 | OP02 | D | Evaluate canonicalization.accepted=false | OPEN / NOT_RUN |
+| B-A36.P02.L01-OP03 | A36.P02.L01 | OP03 | C | exact attempt grant/review and terminal revision witness | OPEN / NOT_RUN |
+| B-A36.P02.L01-OP04 | A36.P02.L01 | OP04 | D | Evaluate claim count=0 | OPEN / NOT_RUN |
+| B-A36.P02.L02-OP02 | A36.P02.L02 | OP02 | D | Evaluate decision=NEEDS_EVIDENCE | OPEN / NOT_RUN |
+| B-A36.P02.L02-OP05 | A36.P02.L02 | OP05 | C | budget/reservation/settlement window witness | OPEN / NOT_RUN |
+| B-A36.P03.L01-OP02 | A36.P03.L01 | OP02 | D | Evaluate decision=BLOCKED | OPEN / NOT_RUN |
+| B-A36.P03.L01-OP10 | A36.P03.L01 | OP10 | C | pinned registry/invocation or active revision witness | OPEN / NOT_RUN |
+| B-A36.P03.L01-OP06 | A36.P03.L01 | OP06 | C | independent resource/adapter finality and target history witness | OPEN / NOT_RUN |
+| B-A36.P03.L02-OP11 | A36.P03.L02 | OP11 | D | Evaluate release.state!=ACTIVE | OPEN / NOT_RUN |
+
+### Fixture release and negative/positive proof rules
+All 155 leaf identities have one direct binding and named corroboration/gap bindings as applicable; source selectors and match windows inherit from OP profile. Each future fixture must freeze actual source record keys, field path and expected type/comparator, baseline/value, observer independence, coverage/expiry and causal join before execution. Exact count checks apply only to the indicated attempt/key scope and complete time/sequence window; not global event counts. If no effect or send occurs, distinguish zero expected (negative test) from progress required (positive test); a no-op cannot pass the latter. G witness confirms intended missing source and independent hold response; underlying absent external evidence remains INDETERMINATE. Required D/C missing or unauthenticated -> INDETERMINATE; a qualified contradiction -> FAIL. Case PASS only when all applicable leaves and original parent obligations independently established, with no unresolved NA. No observed execution, source endpoints or external evidence currently qualified.

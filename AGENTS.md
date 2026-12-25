@@ -1,9 +1,9 @@
 # Agent operating instructions
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Mandatory scope
-Apply the current owner-approved task scope, project policies and tool permissions, with the most restrictive applicable rule winning. The owner accepted G00-02 documentary work with limitations and authorized G01 contract specification and G01-Q01 semantic remediation in the same 18 Markdown files. A documentation-only contribution to webmasters964/AGPE is permitted within this scope. No other repository changes, new files, software installation, implementation, deployment or financial execution tools are authorized. Do not infer future permission from a roadmap, prior success or a model's confidence.
+Apply the current owner-approved task scope, project policies and tool permissions, with the most restrictive applicable rule winning. The owner accepted G00-02 documentary work with limitations and authorized G01 contract specification, G01-Q01 semantic remediation and G01-Q02 final documentary consistency/evidence-binding qualification in the same 18 Markdown files. A documentation-only contribution to webmasters964/AGPE is permitted within this scope. No other repository changes, new files, software installation, implementation, deployment or financial execution tools are authorized. Do not infer future permission from a roadmap, prior success or a model's confidence.
 
 ## Working contract
 - Read the charter, governance model, execution policy and owner authorization before proposing effects.
@@ -35,7 +35,10 @@ See [governance](docs/GOVERNANCE_MODEL.md), [owner gates](planning/OWNER_AUTHORI
 - Record the exact reviewed baseline and distinguish author-assisted review from independent review. Do not self-certify acceptance or render verification.
 
 ## G01 document review rules
-Use stable rule, schema, observation and fixture IDs. A new field requires source of authority, validation and ownership; a new effect requires admission and reconciliation policy. Validate all vectors as documentary data, not by running installed project code. A scenario is not a fixture pass; atomic predicates must use source-qualified observation profiles. Never imply these profiles are deployed. Keep G01 changes inside the existing 18 paths. Stop after G01-Q01 contribution; wait for owner review and specific G02 authority before implementation.
+Use stable rule, schema, observation and fixture IDs. A new field requires source of authority, validation and ownership; a new effect requires admission and reconciliation policy. Validate all vectors as documentary data, not by running installed project code. A scenario is not a fixture pass; atomic predicates must use source-qualified observation profiles. Never imply these profiles are deployed. Keep G01 changes inside the existing 18 paths. Stop after G01-Q02 contribution; wait for owner disposition, independent review and specific G02 authority before implementation.
 
 ## G01-Q01 review protocol
 Review all original candidate assertion IDs, preserve history, and split independent alternatives/conjunctions into identified leaf assertions rather than call a compound assertion atomic. Treat each leaf as a proposed documentary predicate; bind exact field/operator, applicability/variant, evidence profile, correlation and observation window before a runtime fixture. A successful documentary vector digest calculation is not a parser or adapter test. Rule and error precedence are determined only by the control contract; approval cannot fill an unknown prerequisite. Never declare independent acceptance of your own revisions. No execution of project code, dependency installation or new document paths.
+
+## G01-Q02 closure practice
+For each leaf/profile association use the explicit final binding ID and role. A controlling source (D) directly establishes the tested field or count; a supporting source (C) corroborates identity, setup, coverage or cause; a gap witness (G) establishes that required observations are missing/stale and supports a hold/INDETERMINATE behavior test, not proof of no effect. Required profiles are never silently optional. Freeze joins, cardinality and coverage before fixture execution. Distinguish an oracle gap from a fixture expected to detect that gap. No inventory repetition in place of independent acceptance. Do not claim source access, a rendered diagram, conformance or runtime verification.

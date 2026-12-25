@@ -1,6 +1,6 @@
 # Product requirements document
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Product users and journeys
 - Owner creates a task with allowed reads/writes, budgets and acceptance criteria; sees a plan, risks, evidence and the authority needed.
@@ -67,3 +67,6 @@ Proposed UI contract: display task_id, scope_revision, phase, admission reason, 
 
 ## G01-Q01 semantic clarification
 R02/ R03: a valid model proposal never creates a decision, permit or claim; dependent rules are UNKNOWN/NOT_EVALUATED when prerequisite evaluation is unsafe, not falsely NA/PASS. R04/R05/R09: exact attempt grant and permit are rechecked and consumed atomically at claim; any subsequent send remains a separate, possibly in-flight effect. R06/N08: budget capacity is a per-unit/window invariant; no synthetic release of unknown exposure. R07/R13: an evidence conflict or incomplete coverage cannot imply PASS or COMPLETED; verification is read/evaluation only. R11/R12/R14: already pinned contract version is not replaced by a newly published candidate without governed revision. Requirement identity remains stable; derived leaf-to-parent links are candidate coverage, not certified atomic semantic coverage. The release authority must verify all applicable leaf predicates plus original parent obligations, and must treat unresolved applicability as HOLD.
+
+## G01-Q02 acceptance consistency
+R01/R03/R10 identity denial must not require resolving foreign resource metadata: a privileged independent fixture observer may verify negative target state without granting it to the actor. R04/R05/R06 positive eligibility fixtures need expected progress (one eligible claim/reservation where specified) as well as no duplicate effects. R07 negative claims, sends, mutations and leakage are distinct observables, with independent source-specific coverage; a no-claim assertion is not a no-effect assertion. R13 UI projections compare to authoritative matched revision. R14 release must hold on applicability/coverage gaps; a hold-behavior fixture can pass if independent gap witness establishes intended fault and state confirms hold, while the affected product predicate remains INDETERMINATE. Persistent record versions and status field semantics in G01-Q02 are proposed normative logical contracts, not implemented schemas.

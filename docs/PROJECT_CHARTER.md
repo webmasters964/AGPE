@@ -1,6 +1,6 @@
 # Project charter
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Problem
 AI agents can produce plausible plans without proof, mistakes can propagate across tools, and unrestricted automation can cause unauthorized effects. Human approval alone is also insufficient when it is generic, stale or disconnected from the actual operation. AGPE establishes a control plane around AI-assisted execution.
@@ -41,3 +41,6 @@ Owner acceptance of G00-02 is acceptance of the documentary baseline only, not i
 
 ## G01-Q01 assurance disposition
 PR #3 publication establishes an exact design baseline, not owner acceptance of G01 or implementation authority. The authorized qualification reviews the existing 108 candidate assertions, rule precedence, canonical vectors and evidence profiles. Counters are documentary inventory: reviewed candidates, derived leaf predicates, lexical/digest vectors and profile links. Report them separately from tested fixtures, observed effects and actual risk-control efficacy. A leaf's PASS requires qualified independent evidence under its specific variant; a document check cannot produce that result. Open adapter-specific schemas, source authority and visibility/finality horizons are explicitly unresolved.
+
+## G01-Q02 assurance boundary
+The final documentary candidate is intended for owner disposition and separate independent review. Publication of prior specification/remediation is not approval of runtime readiness. No actual credentials, observer endpoints, adapter visibility horizons, independent evidence custody or production performance measured. Report documentary binding counts as inventory, not safety denominators; only run applicable qualified fixtures after separate authorization. A test that requires one authorized claim must not pass merely because zero claims occurred. A negative effect or data-leak check needs independent complete coverage, not absence of logs. Explicitly expose unresolved preconditions rather than fabricate source availability.

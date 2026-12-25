@@ -1,6 +1,6 @@
 # Implementation planning (not authorized for execution)
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Proposed build order and packages
 | Work package | Output | Dependencies / checks |
@@ -48,3 +48,6 @@ G01 candidate is not an implementation backlog authorization. Resolve exact tran
 
 ## G01-Q01 handoff obligations
 Before future implementation, independently inspect rule-resolution dependency graph, raw-token rejection, canonical vector outputs, logical-effect key collision rules, approval aggregation and terminal states, transaction replay/unknown outcome, per-window reservation accounting and source qualification. Resolve endpoint-specific schemas, exact profiling windows, time authority, role custody and external idempotency retention. The current 108 candidate IDs and leaf predicates are documentary inputs to a future harness; no harness installation or code execution authorized. Record cross-language conformance and true atomic fixture coverage as pending, not passed.
+
+## G01-Q02 independent review packet
+Review the explicit leaf/profile binding roles, expected-progress cases, denied pre-admission causal joins, outage/gap witnesses, exact profile selectors/windows, negative send/effect distinction, typed reason vocabulary, raw canonical vector transformations and exact stage record. Independently decide whether unresolved endpoint-specific facts require hold or later scoped validation; no adapter or fixture implementation during G01-Q02. Freeze accepted documentary baseline only after owner disposition. Future implementation must establish exact physical schemas, source field paths/joins, collector identities, visibility windows, source completeness and cross-language conformance under separate authority. No repeated inventory audit substitutes for this review.

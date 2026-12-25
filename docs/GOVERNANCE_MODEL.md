@@ -1,6 +1,6 @@
 # Governance model
 
-> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
+> AGPE | G01-Q02 | v0.5-documentation | 2026-12-25 | Final documentary candidate; runtime NOT_RUN
 
 ## Decision authority and precedence
 Hard-deny policy > tenant/system restrictions > owner task scope > approved operation > agent recommendation. Allow only if all applicable constraints pass. An approval cannot override a prohibition. Unknown applicability, conflicting constraints or unverifiable identity results in hold or deny, never allow. A policy administrator proposes versioned changes; activation requires separately authorized change control and invalidates stale permits.
@@ -104,3 +104,7 @@ Aggregation: choose earliest-priority observed FAIL_BLOCK; otherwise earliest-pr
 | RP07 | Claim with current approval but consumed permit | BLOCK PERMIT_INVALID |
 | RP08 | Claim control-state transaction uncertain | NEEDS_EVIDENCE/hold; resolve same intent before send |
 RP cases are documentary decision contracts (NOT_RUN), linked to original fixture parents A03,A18,A24,A25,A26,A27,A36; not extra parent scenario IDs.
+
+## G01-Q02 status and reason consistency
+Use admission outcome values BLOCKED, NEEDS_EVIDENCE, HUMAN_APPROVAL_REQUIRED, PROCEED, REVISE_PLAN. In policy tables BLOCK/HOLD/APPROVAL_REQUIRED are shorthand for BLOCKED/NEEDS_EVIDENCE/HUMAN_APPROVAL_REQUIRED respectively; they are not persisted additional enums. Rule evaluation class is distinct (PASS, FAIL_BLOCK, FAIL_HOLD, FAIL_APPROVAL, NOT_EVALUATED, NA). REVISE_PLAN is a pre-admission proposal disposition, not a policy grant. Reason codes are versioned; P01 invalid actor AUTH_INVALID, unavailable trusted identity AUTH_UNAVAILABLE; P02 known deny SCOPE_DENIED; P03 mismatched logical key KEY_COLLISION; P07 strict expired deadline DEADLINE_EXPIRED; P08 missing delegation SCOPE_DELEGATION_DENIED, protected request APPROVAL_MISSING/APPROVAL_INVALID; P09 permit invalid PERMIT_INVALID. Unknown prerequisite reason remains explicit. Task COMPLETED, verification PASS and receipt KNOWN_SUCCESS never substitute for admission.
+The resolution examples RP01–RP08 are evaluation-candidate cases, not actual decisions. When P01 is unavailable, enforce no unauthorized lookups and use a separate privileged test observer for the negative target check. An approval-dependent P09 skip in RP05 is NOT_EVALUATED with dependency P08, not an independently unknown blocker. An unknown transaction in RP08 is a gateway hold and reconciliation disposition; no new operation grant.
