@@ -1,6 +1,6 @@
 # Agent contracts
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Shared envelope
 Every agent invocation receives tenant_id, task_id, scope_revision, invocation_id, role, allowed capabilities, deadline, budget slice, prompt_version, input evidence IDs and schema version. Server derives principal and role; agent cannot alter them. Output contains invocation_id, structured proposal (or observation/assessment), referenced evidence, uncertainty, outcome classification and correlation IDs. Reject stale revisions, cross-tenant references and unknown schema.
@@ -36,3 +36,6 @@ Child reservations transfer from the parent allocation rather than double counti
 ## G01 invocation and capability contract
 Required invocation fields: tenant_id, task_id, scope_revision, invocation_id, parent_invocation_id (nullable root only), attempt_seq, role_id, allowed_action_ids, resource_scope, policy_version, prompt_version, schema_version, fence_epoch, started_at_ms, deadline_ms, budget_slice_id, evidence_ids. Server issues envelope and authenticates actor independently; invocation digest and response identity are bound by coordinator state. Output response contains invocation_id, attempt_seq, observed scope/fence versions, typed role-output schema, proposal/evidence references and outcome/error. Late result is diagnostic only if current attempt, scope, schema, fence, or deadline fails; it cannot enqueue effects.
 Role capability matrix: planner/critic/risk/governance-assist/learning may propose only; research may request governed read; executor-assist may propose typed effects; observer may collect separately authorized read observations; verifier may evaluate frozen predicates; coordinator schedules only. No role issues permits except deterministic gateway under control policy. Observer and verifier roles cannot own the executor's write credential. A role name does not establish authority or independence. Budget slices are transfers of bounded parent allocation; child task cannot re-delegate unused authority to a different tenant or resource.
+
+## G01-Q01 agent result and evidence binding
+Bind result to tenant, task, invocation_id, attempt_seq, scope_revision, fence_epoch, prompt/schema revision and deadline via authoritative invocation record. Unknown/nonmatching bindings cannot advance scheduling. A late result can remain diagnostic only; it cannot overwrite active proposal or permit. Record candidate evidence separately from authoritative observer records. Agent-generated receipt summaries are not independent source events. Shared observer profiles are permitted only when each leaf's resource/attempt/window matches, and no executor-controlled source is substituted. Role names, model differences and multiple agents are not independence proof.

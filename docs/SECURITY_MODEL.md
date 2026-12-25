@@ -1,6 +1,6 @@
 # Security and privacy model
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Trust boundaries
 External content → model proposal → schema validation → policy/approval → gateway → external system → independent observer. The model and its generated code are untrusted. Authenticated owner instructions operate only within system and tenant policy; documents retrieved from tools cannot grant scope.
@@ -45,3 +45,6 @@ Principal claims originate from authenticated transport; role membership and ten
 | S06 | Audit/checkpoint integrity and observer independence qualify, otherwise hold; OP08/OP09. |
 | S07 | Restore/recovery and release cannot activate unknown state or unapproved revisions; OP04/OP09/OP10/OP11. |
 Unknown identity/credential provenance denies or holds effects; compromised observer is never silently marked authoritative. Define retention and key custody before deployment; no actual credentials, environment or legal retention period selected in G01.
+
+## G01-Q01 adversarial review
+Reject identity before resource-specific lookups; scope resolution must not leak unauthorized tenant metadata. Reject aliases or redirects whose final resource/destination cannot be resolved under authorized scope. Parser validates raw duplicate keys, invalid encoding and typed schema before any canonical digest. Protect replay IDs: same request ID plus different fingerprint is conflict, not cached success. Observe negative effects via OP06 and egress/canary bounds via OP12; a gateway denial alone does not prove absence of leak or mutation. Source independence requires credentials, ownership and control path separate from executor; do not rely on an agent naming itself verifier. Unqualified real adapters and credentials remain unavailable for deployment.

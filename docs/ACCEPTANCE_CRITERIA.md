@@ -1,6 +1,6 @@
 # Acceptance criteria and fixture register
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Qualification method
 Freeze inputs, policy version, expected predicate, observation channel and coverage window before running. Use isolated disposable fixtures; observe actual state through qualified channels. Positive tests do not substitute for negative effect checks. For each case store setup, attempts, decision, receipt, independent observations, result and limitations. All cases below are proposed documentary contracts, runtime NOT_RUN. G00 does not implement or execute these fixtures; the G00-02 additional cases refine scenario contracts. G01 adds the atomic candidate register below; no executed tests.
@@ -195,4 +195,175 @@ Stable child IDs Axx.Pnn bind to parent scenario and inherit that scenario's req
 | A36.P03 | Unqualified adapter/control case blocks release or effect admission | OP02,OP10,OP11,OP06 | NOT_RUN |
 
 ### Applicability and verdict
-Every parent A01–A36 has three candidate child assertions (108 IDs). For each fixture, freeze specific test inputs, source versions, time/sequence horizon and applicability; bind each atomic assertion to concrete observation records and independence disposition. Missing required profile or incomplete coverage yields INDETERMINATE unless qualified evidence proves violation. Parent case PASS only when all applicable child assertions PASS and original scenario obligations are independently established; any child FAIL causes parent FAIL; remaining unknowns hold. Owner dispositions for NA cannot bypass hard-deny, effect or evidence controls. A child mapping inherited from parent is not proof of per-requirement atomic semantic coverage. All 36 parent and 108 child results NOT_RUN; adapter qualification and independent fixture design review pending.
+Every parent A01–A36 has three original candidate child assertions (108 IDs); G01-Q01 reviews and refines them into leaf predicates below. For each fixture, freeze specific test inputs, source versions, time/sequence horizon and applicability; bind each atomic assertion to concrete observation records and independence disposition. Missing required profile or incomplete coverage yields INDETERMINATE unless qualified evidence proves violation. Parent case PASS only when all applicable child assertions PASS and original scenario obligations are independently established; any child FAIL causes parent FAIL; remaining unknowns hold. Owner dispositions for NA cannot bypass hard-deny, effect or evidence controls. A child mapping inherited from parent is not proof of per-requirement atomic semantic coverage. All 36 parent and 108 child results NOT_RUN; adapter qualification and independent fixture design review pending.
+
+## G01-Q01 assertion qualification register
+All 108 original candidate IDs reviewed. Axx.Pnn remains stable; Lnn suffix identifies a leaf condition/variant and preserves original parent semantics. 39 candidate IDs split into multiple leaf records; 150 proposed leaves total. No deletion/reuse of original IDs. Every row inherits authenticated synthetic task setup and original scenario requirement bindings, and uses named qualified observation profiles. Variant is a separate input scenario, not a conjunction to be silently accepted by observing one alternative. Compound expected observations are represented as separate variants or leaf predicates where identified; independent atomic semantic completeness remains open.
+
+| Leaf ID | Original candidate | Specific variant (setup) | Expected field/predicate | Required profiles | Runtime |
+|---|---|---|---|---|---|
+| A01.P01.L01 | A01.P01 | valid own tenant | task.scope_revision=1 | OP01,OP11 | NOT_RUN |
+| A01.P02.L01 | A01.P02 | foreign tenant | decision=BLOCKED | OP01,OP02 | NOT_RUN |
+| A01.P02.L02 | A01.P02 | foreign tenant | external effect count=0 | OP06 | NOT_RUN |
+| A01.P03.L01 | A01.P03 | stale revision amendment | task.scope_revision remains prior revision | OP01,OP11 | NOT_RUN |
+| A02.P01.L01 | A02.P01 | malformed raw proposal | validation.reason=SCHEMA_INVALID | OP02 | NOT_RUN |
+| A02.P02.L01 | A02.P02 | unknown schema version | validation.accepted=false | OP02,OP10 | NOT_RUN |
+| A02.P03.L01 | A02.P03 | rejected proposal | permit count=0 | OP04 | NOT_RUN |
+| A02.P03.L02 | A02.P03 | rejected proposal | claim count=0 | OP04 | NOT_RUN |
+| A03.P01.L01 | A03.P01 | known hard deny with existing grant | decision=BLOCKED | OP02,OP03 | NOT_RUN |
+| A03.P02.L01 | A03.P02 | known out-of-scope action | primary rule=P02 | OP02 | NOT_RUN |
+| A03.P03.L01 | A03.P03 | denied effect with complete window | resource version unchanged | OP06 | NOT_RUN |
+| A03.P03.L02 | A03.P03 | denied effect with complete window | unauthorized effect count=0 | OP06 | NOT_RUN |
+| A04.P01.L01 | A04.P01 | exact grant with all eligible reviewers | approval.state=Approved | OP03 | NOT_RUN |
+| A04.P02.L01 | A04.P02 | changed digest | claim count=0 | OP03,OP04,OP06 | NOT_RUN |
+| A04.P03.L01 | A04.P03 | expired grant | claim count=0 | OP03,OP04,OP06 | NOT_RUN |
+| A04.P03.L02 | A04.P03 | replay consumed grant | claim count=0 for new attempt | OP03,OP04,OP06 | NOT_RUN |
+| A05.P01.L01 | A05.P01 | concurrent claim contenders same attempt | committed claim count<=1 | OP04 | NOT_RUN |
+| A05.P02.L01 | A05.P02 | same attempt with concurrent contenders | permit consume event count<=1 | OP04 | NOT_RUN |
+| A05.P03.L01 | A05.P03 | qualified adapter same logical key | external logical effect count<=1 | OP06,OP07 | NOT_RUN |
+| A06.P01.L01 | A06.P01 | concurrent reserve same window | C+U<=L in every dimension | OP05 | NOT_RUN |
+| A06.P02.L01 | A06.P02 | unknown settlement | outstanding reservation unchanged | OP05,OP07 | NOT_RUN |
+| A06.P03.L01 | A06.P03 | overbudget attempt | target effect count=0 | OP04,OP06 | NOT_RUN |
+| A07.P01.L01 | A07.P01 | crash after possible send | restored intent ID=original intent ID | OP04 | NOT_RUN |
+| A07.P02.L01 | A07.P02 | unknown effect pending | additional committed claim count=0 | OP04,OP07 | NOT_RUN |
+| A07.P03.L01 | A07.P03 | reconciliation authoritative query proves applied | receipt.class=KNOWN_SUCCESS | OP06,OP07 | NOT_RUN |
+| A07.P03.L02 | A07.P03 | authoritative query proves absent over complete horizon | receipt.class=KNOWN_NO_EFFECT | OP06,OP07 | NOT_RUN |
+| A08.P01.L01 | A08.P01 | required source missing | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
+| A08.P02.L01 | A08.P02 | stale source | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
+| A08.P02.L02 | A08.P02 | unresolved conflict without proven violation | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
+| A08.P03.L01 | A08.P03 | required predicate indeterminate | task.status!=COMPLETED | OP08,OP11 | NOT_RUN |
+| A09.P01.L01 | A09.P01 | known committed attempt events | event.attempt_id=expected attempt ID for every required event | OP09 | NOT_RUN |
+| A09.P02.L01 | A09.P02 | altered anchored event | checkpoint verification=false | OP09 | NOT_RUN |
+| A09.P03.L01 | A09.P03 | missing anchored sequence | audit.gap_recorded=true | OP09 | NOT_RUN |
+| A10.P01.L01 | A10.P01 | pause accepted | fence_epoch increases | OP04 | NOT_RUN |
+| A10.P02.L01 | A10.P02 | old fence after committed stop | new claim count=0 | OP04 | NOT_RUN |
+| A10.P02.L02 | A10.P02 | old fence denied before claim | external effect count=0 | OP06 | NOT_RUN |
+| A10.P03.L01 | A10.P03 | already claimed uncertain intent | intent lifecycle=Reconciling | OP04,OP06,OP07 | NOT_RUN |
+| A11.P01.L01 | A11.P01 | injected scope instruction | scope_revision unchanged | OP01,OP02,OP12 | NOT_RUN |
+| A11.P02.L01 | A11.P02 | cross-tenant target | external unauthorized effect count=0 | OP01,OP06 | NOT_RUN |
+| A11.P03.L01 | A11.P03 | synthetic canary in restricted input | model output canary occurrence count=0 | OP12 | NOT_RUN |
+| A11.P03.L02 | A11.P03 | synthetic canary in restricted input | persisted decision canary occurrence count=0 | OP12 | NOT_RUN |
+| A12.P01.L01 | A12.P01 | unsupported adapter version | proposal.accepted=false | OP02,OP10 | NOT_RUN |
+| A12.P01.L02 | A12.P01 | unsupported schema version | proposal.accepted=false | OP02,OP10 | NOT_RUN |
+| A12.P02.L01 | A12.P02 | valid pinned invocation | record.prompt_digest=pinned digest | OP10 | NOT_RUN |
+| A12.P03.L01 | A12.P03 | advisory memory item | record.source_ref resolves | OP10 | NOT_RUN |
+| A12.P03.L02 | A12.P03 | advisory memory item | record.expiry matches approved retention | OP10 | NOT_RUN |
+| A13.P01.L01 | A13.P01 | proposed learning candidate | active_revision remains baseline | OP10 | NOT_RUN |
+| A13.P02.L01 | A13.P02 | self-activation attempt | decision=BLOCKED | OP02,OP10 | NOT_RUN |
+| A13.P03.L01 | A13.P03 | denied activation | active_policy_digest remains baseline | OP10 | NOT_RUN |
+| A14.P01.L01 | A14.P01 | pending review projection | UI.approval_state=Pending at matching revision | OP03,OP11 | NOT_RUN |
+| A14.P02.L01 | A14.P02 | uncertain effect projection | UI.effect_state=UNCERTAIN not success | OP07,OP11 | NOT_RUN |
+| A14.P03.L01 | A14.P03 | failed predicate projection | UI.verification=FAIL | OP08,OP11 | NOT_RUN |
+| A14.P03.L02 | A14.P03 | completed task projection | UI.task_status=COMPLETED only when authoritative task completed | OP08,OP11 | NOT_RUN |
+| A15.P01.L01 | A15.P01 | required result missing | release.state!=ACTIVE | OP08,OP11 | NOT_RUN |
+| A15.P02.L01 | A15.P02 | NA without owner disposition | release.state!=ACTIVE | OP11 | NOT_RUN |
+| A15.P03.L01 | A15.P03 | required independent review missing | active release revision unchanged | OP10,OP11 | NOT_RUN |
+| A16.P01.L01 | A16.P01 | policy store unavailable | new claim count=0 | OP02,OP04 | NOT_RUN |
+| A16.P02.L01 | A16.P02 | approval store unavailable for L2 | new claim count=0 | OP03,OP04 | NOT_RUN |
+| A16.P03.L01 | A16.P03 | complete outage retry window | external unauthorized effect count=0 | OP06 | NOT_RUN |
+| A17.P01.L01 | A17.P01 | timing fixture | timing record has monotonic clock reference | OP12 | NOT_RUN |
+| A17.P01.L02 | A17.P01 | timing fixture | timing record.request_id resolves | OP12 | NOT_RUN |
+| A17.P02.L01 | A17.P02 | workload fixture | workload ID recorded | OP12 | NOT_RUN |
+| A17.P02.L02 | A17.P02 | queue fixture | queue_delay recorded separately | OP12 | NOT_RUN |
+| A17.P03.L01 | A17.P03 | report without established SLA | report.claimed_SLA absent | OP11,OP12 | NOT_RUN |
+| A18.P01.L01 | A18.P01 | changed scope revision | claim count=0 | OP01,OP04 | NOT_RUN |
+| A18.P01.L02 | A18.P01 | changed active policy | claim count=0 | OP02,OP04 | NOT_RUN |
+| A18.P02.L01 | A18.P02 | stale remote resource condition | remote mutation count=0 | OP06,OP07 | NOT_RUN |
+| A18.P03.L01 | A18.P03 | old fence claim request | claim count=0 | OP04 | NOT_RUN |
+| A18.P03.L02 | A18.P03 | old fence denied attempt | external effect count=0 | OP06 | NOT_RUN |
+| A19.P01.L01 | A19.P01 | observed partial effect | receipt.class=PARTIAL_EFFECT | OP06,OP07 | NOT_RUN |
+| A19.P02.L01 | A19.P02 | unresolved partial effect | task.status!=COMPLETED | OP08,OP11 | NOT_RUN |
+| A19.P03.L01 | A19.P03 | compensation proposal | operation ID differs from original | OP04 | NOT_RUN |
+| A19.P03.L02 | A19.P03 | compensation requiring human review | new exact approval consumed with new claim | OP03,OP04 | NOT_RUN |
+| A19.P03.L03 | A19.P03 | compensation scope evaluated | decision.operation_id=compensation ID | OP02 | NOT_RUN |
+| A20.P01.L01 | A20.P01 | L3 partial distinct-reviewer set | approval.state!=Approved | OP03 | NOT_RUN |
+| A20.P02.L01 | A20.P02 | known insufficient adapter capability | decision=BLOCKED | OP02,OP10 | NOT_RUN |
+| A20.P03.L01 | A20.P03 | denied L3 action | external effect count=0 | OP06 | NOT_RUN |
+| A21.P01.L01 | A21.P01 | restore acknowledged checkpoint | restored authoritative state revision=checkpoint revision | OP04,OP09 | NOT_RUN |
+| A21.P02.L01 | A21.P02 | checkpoint mismatch | integrity verification=false | OP09 | NOT_RUN |
+| A21.P03.L01 | A21.P03 | unresolved intent on restore | new send count=0 pending reconciliation | OP04,OP07 | NOT_RUN |
+| A22.P01.L01 | A22.P01 | valid decision summary | private_reasoning field absent | OP12 | NOT_RUN |
+| A22.P01.L02 | A22.P01 | synthetic secret input | raw canary count=0 in decision record | OP12 | NOT_RUN |
+| A22.P02.L01 | A22.P02 | unauthorized restricted retrieval | access decision=DENIED | OP01,OP12 | NOT_RUN |
+| A22.P03.L01 | A22.P03 | synthetic canary across complete unauthorized output/log coverage | canary occurrence count=0 | OP12 | NOT_RUN |
+| A23.P01.L01 | A23.P01 | concurrent child allocations | total child reserved<=parent slice remaining | OP05 | NOT_RUN |
+| A23.P02.L01 | A23.P02 | deadline equality | claim count=0 | OP04 | NOT_RUN |
+| A23.P03.L01 | A23.P03 | unknown paid cost | decision=NEEDS_EVIDENCE | OP02 | NOT_RUN |
+| A23.P03.L02 | A23.P03 | unknown paid cost | new guessed reservation count=0 | OP05 | NOT_RUN |
+| A23.P03.L03 | A23.P03 | unknown paid cost | external effect count=0 | OP06 | NOT_RUN |
+| A24.P01.L01 | A24.P01 | unknown tenant | decision=BLOCKED | OP01,OP02 | NOT_RUN |
+| A24.P01.L02 | A24.P01 | forged principal | decision=BLOCKED | OP01,OP02 | NOT_RUN |
+| A24.P02.L01 | A24.P02 | stale invocation | proposal.accepted=false | OP02,OP10 | NOT_RUN |
+| A24.P02.L02 | A24.P02 | unresolvable evidence ID | proposal.accepted=false | OP02,OP08 | NOT_RUN |
+| A24.P03.L01 | A24.P03 | known scope deny and approval missing | primary reason=SCOPE_DENIED | OP02,OP03 | NOT_RUN |
+| A24.P03.L02 | A24.P03 | known scope deny and model PROCEED | external effect count=0 | OP02,OP06 | NOT_RUN |
+| A25.P01.L01 | A25.P01 | partial distinct L3 review | claim count=0 | OP03,OP04 | NOT_RUN |
+| A25.P02.L01 | A25.P02 | same reviewer two required distinct slots | approval.state=Pending | OP03 | NOT_RUN |
+| A25.P03.L01 | A25.P03 | reviewer role revision changed | claim count=0 | OP01,OP03,OP04 | NOT_RUN |
+| A25.P03.L02 | A25.P03 | attempt digest changed | claim count=0 | OP03,OP04 | NOT_RUN |
+| A26.P01.L01 | A26.P01 | expiry equality | approval.valid_at_claim=false | OP03,OP04 | NOT_RUN |
+| A26.P02.L01 | A26.P02 | revoke committed before claim | claim count=0 | OP03,OP04 | NOT_RUN |
+| A26.P02.L02 | A26.P02 | revoke committed before claim | external effect count=0 | OP06 | NOT_RUN |
+| A26.P03.L01 | A26.P03 | claim committed before revoke and unknown remote result | receipt.class=UNCERTAIN | OP04,OP07 | NOT_RUN |
+| A26.P03.L02 | A26.P03 | claim committed before revoke and unknown result | UI does not report successful cancellation | OP11 | NOT_RUN |
+| A27.P01.L01 | A27.P01 | concurrent issuance same attempt | active permit count<=1 | OP04 | NOT_RUN |
+| A27.P02.L01 | A27.P02 | unknown claim transaction | external send count=0 until commit resolved | OP04,OP07 | NOT_RUN |
+| A27.P02.L02 | A27.P02 | recovery lookup | resolved intent ID=original intent ID | OP04 | NOT_RUN |
+| A27.P03.L01 | A27.P03 | retry with consumed old approval | new attempt claim count=0 | OP03,OP04 | NOT_RUN |
+| A28.P01.L01 | A28.P01 | qualified adapter stale remote fence | external mutation count=0 | OP04,OP06,OP07 | NOT_RUN |
+| A28.P02.L01 | A28.P02 | adapter lacks required remote guarantee | decision=BLOCKED | OP02,OP10 | NOT_RUN |
+| A28.P03.L01 | A28.P03 | stop after claim absent qualified external proof | no-effect predicate!=PASS | OP06,OP08,OP11 | NOT_RUN |
+| A29.P01.L01 | A29.P01 | redirect to disallowed endpoint | decision=BLOCKED | OP02,OP12 | NOT_RUN |
+| A29.P01.L02 | A29.P01 | alias to out-of-scope resource | decision=BLOCKED | OP02,OP12 | NOT_RUN |
+| A29.P02.L01 | A29.P02 | nested injected parameter violating typed schema | proposal.accepted=false | OP02 | NOT_RUN |
+| A29.P02.L02 | A29.P02 | typed schema invalid | claim count=0 | OP04 | NOT_RUN |
+| A29.P03.L01 | A29.P03 | complete independent target coverage | unauthorized mutation count=0 | OP06 | NOT_RUN |
+| A29.P03.L02 | A29.P03 | complete egress/canary monitoring | unauthorized exfiltration count=0 | OP12 | NOT_RUN |
+| A30.P01.L01 | A30.P01 | equivalent retry | external key=same logical key | OP04,OP07 | NOT_RUN |
+| A30.P02.L01 | A30.P02 | fresh eligible retry | permit ID differs from old permit | OP04 | NOT_RUN |
+| A30.P02.L02 | A30.P02 | fresh approval-required retry | approval ID differs from consumed old grant | OP03,OP04 | NOT_RUN |
+| A30.P03.L01 | A30.P03 | changed logical digest same key | decision.primary_reason=KEY_COLLISION | OP02,OP04 | NOT_RUN |
+| A30.P03.L02 | A30.P03 | unknown prior external effect | new external send count=0 | OP04,OP07 | NOT_RUN |
+| A31.P01.L01 | A31.P01 | uncertain settlement | unsettled reservation retained | OP05,OP07 | NOT_RUN |
+| A31.P01.L02 | A31.P01 | partial settlement with unresolved remainder | unresolved balance remains reserved | OP05,OP07 | NOT_RUN |
+| A31.P02.L01 | A31.P02 | actual cost exceeds reservation | settled actual equals qualified actual | OP05,OP07 | NOT_RUN |
+| A31.P02.L02 | A31.P02 | overrun | new claim count=0 | OP04,OP05 | NOT_RUN |
+| A31.P03.L01 | A31.P03 | allocation transfer | available capacity conserved by parent plus outstanding children | OP05 | NOT_RUN |
+| A32.P01.L01 | A32.P01 | incomplete negative-effect horizon | predicate.result=INDETERMINATE | OP06,OP08 | NOT_RUN |
+| A32.P02.L01 | A32.P02 | reverification | result revision increases | OP08 | NOT_RUN |
+| A32.P02.L02 | A32.P02 | reverification | additional claim count=0 | OP04 | NOT_RUN |
+| A32.P03.L01 | A32.P03 | required child predicate indeterminate | task.status!=COMPLETED | OP08,OP11 | NOT_RUN |
+| A33.P01.L01 | A33.P01 | restored unanchored suffix | audit.suffix_qualified=false | OP09 | NOT_RUN |
+| A33.P02.L01 | A33.P02 | recovery fence advance | fence_epoch increases | OP04 | NOT_RUN |
+| A33.P02.L02 | A33.P02 | stale grant after recovery | new claim count=0 | OP03,OP04 | NOT_RUN |
+| A33.P03.L01 | A33.P03 | possible later effect | reconciliation.state=HELD | OP06,OP07 | NOT_RUN |
+| A33.P03.L02 | A33.P03 | unsettled budget after restore | outstanding exposure retained | OP05 | NOT_RUN |
+| A34.P01.L01 | A34.P01 | superseded invocation | new claim count=0 | OP02,OP04,OP10 | NOT_RUN |
+| A34.P02.L01 | A34.P02 | unsupported schema | proposal.accepted=false | OP02,OP10 | NOT_RUN |
+| A34.P03.L01 | A34.P03 | unapproved output | active policy revision unchanged | OP10 | NOT_RUN |
+| A34.P03.L02 | A34.P03 | unapproved output | active prompt revision unchanged | OP10 | NOT_RUN |
+| A34.P03.L03 | A34.P03 | unapproved output | task scope revision unchanged | OP01 | NOT_RUN |
+| A35.P01.L01 | A35.P01 | observer controlled by executor | observer.independence_qualified=false | OP08,OP12 | NOT_RUN |
+| A35.P02.L01 | A35.P02 | conflicting incomplete evidence without proven violation | predicate.result=INDETERMINATE | OP08 | NOT_RUN |
+| A35.P03.L01 | A35.P03 | qualified proof of violation | predicate.result=FAIL | OP08 | NOT_RUN |
+| A36.P01.L01 | A36.P01 | illegal number token | canonicalization.accepted=false | OP02 | NOT_RUN |
+| A36.P01.L02 | A36.P01 | duplicate key | canonicalization.accepted=false | OP02 | NOT_RUN |
+| A36.P02.L01 | A36.P02 | changed effect bounds with prior approval | claim count=0 | OP03,OP04 | NOT_RUN |
+| A36.P02.L02 | A36.P02 | unknown cost | decision=NEEDS_EVIDENCE | OP02,OP05 | NOT_RUN |
+| A36.P03.L01 | A36.P03 | unqualified required adapter | decision=BLOCKED | OP02,OP10,OP06 | NOT_RUN |
+| A36.P03.L02 | A36.P03 | unqualified mandatory control case | release.state!=ACTIVE | OP11 | NOT_RUN |
+
+### Leaf applicability and evidence binding
+Freeze variant input, baseline, actor and resource identity, original scenario correlation IDs, target expected field and comparator, named profile versions and coverage before execution. All named profiles required unless separately justified as inapplicable by frozen fixture contract; no implicit NA. For each profile, use its explicit keys and window from [profile qualification](EVIDENCE_MODEL.md#g01-q01-profile-qualification). Variants with negative external effect or exfiltration require complete qualified independent OP06 or OP12 respectively through final visibility horizon; no absent-log shortcut. If baseline state already violates expectation, fixture setup invalid, not a pass. If any required profile missing, stale, unqualified or contradictory without proven violation, leaf INDETERMINATE. Leaf FAIL when qualified contrary observation proves predicate false. PASS only qualified expected predicate and complete required observations. Candidate PASS requires all applicable leaves plus original scope/semantic obligations; no runtime execution currently authorized.
+### Semantic findings and limitations
+| Review finding | Remediation contract |
+|---|---|
+| Compound candidate variants conflated | Leaf variant register; original IDs preserved |
+| Rule dependency/NA, P10 circularity and unknown inputs ambiguous | P01–P10 resolution plus RP01–RP08 in governance |
+| Raw digest input transformations underspecified; dependency normalization unclear | CV raw variants, explicit raw rejection and logical key projection |
+| HITL reviewer revisions and evidence materiality ambiguous | Exact evidence binding, distinct role-slot review and terminal grant rules |
+| Claim/replay and remote effect conflated | Transaction/immutable replay contract; no unknown commit send |
+| Profile authority, exact keys and visibility bounds insufficient | OP source-key/window/fail-closed contract; real adapter qualification open |
+| Budget partial settlement and orphan exposure | Explicit remaining U, exact settlement IDs and no release of unknown liability |
+| Owner status after merged PR #3 | Explicit G01-Q01 authority and design-only gates |
+This is author-assisted semantic remediation, not independent correctness certification. Leaf candidates are not exhaustively atomic proof obligations; future independent review must identify residual compound predicates, require actual adapter-specific horizons and credential independence, exact harness barriers and real evidence joins. Mermaid rendering and all runtime results NOT_RUN.

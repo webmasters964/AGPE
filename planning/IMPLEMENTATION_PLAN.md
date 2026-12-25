@@ -1,6 +1,6 @@
 # Implementation planning (not authorized for execution)
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Proposed build order and packages
 | Work package | Output | Dependencies / checks |
@@ -45,3 +45,6 @@ An adapter capability matrix must identify which remote effects are conditional,
 | Security and audit/activation contracts | [Security](../docs/SECURITY_MODEL.md), [memory](../docs/MEMORY_MODEL.md) | G07/G08 |
 
 G01 candidate is not an implementation backlog authorization. Resolve exact transport/API choices, database indexes/transactions, role identity integration, adapter schemas/horizons, workload baseline and independent review before claiming readiness. Preserve owner stage boundary in every future PR.
+
+## G01-Q01 handoff obligations
+Before future implementation, independently inspect rule-resolution dependency graph, raw-token rejection, canonical vector outputs, logical-effect key collision rules, approval aggregation and terminal states, transaction replay/unknown outcome, per-window reservation accounting and source qualification. Resolve endpoint-specific schemas, exact profiling windows, time authority, role custody and external idempotency retention. The current 108 candidate IDs and leaf predicates are documentary inputs to a future harness; no harness installation or code execution authorized. Record cross-language conformance and true atomic fixture coverage as pending, not passed.

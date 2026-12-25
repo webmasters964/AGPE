@@ -1,6 +1,6 @@
 # Governance model
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Decision authority and precedence
 Hard-deny policy > tenant/system restrictions > owner task scope > approved operation > agent recommendation. Allow only if all applicable constraints pass. An approval cannot override a prohibition. Unknown applicability, conflicting constraints or unverifiable identity results in hold or deny, never allow. A policy administrator proposes versioned changes; activation requires separately authorized change control and invalidates stale permits.
@@ -59,7 +59,7 @@ Admission outcomes are PROCEED, NEEDS_EVIDENCE, HUMAN_APPROVAL_REQUIRED, REVISE_
 Resolve inputs in order: authenticate and check hard denies/scope; establish authoritative resource, policy, risk and eligibility evidence; check budget; evaluate approval obligations. Failure of identity or scope is BLOCKED regardless of other missing inputs. Unknown risk/control data without a known hard deny is held; no permit. Reason list is deterministic and includes primary denial/hold and relevant secondary reasons without leaking data. Actual rule ordering and canonical fixtures are G01 work.
 
 ## G01 deterministic rule catalog
-Evaluate against one authoritative snapshot, using server evaluation time and versioned evaluator rules. Rules are ordered by ascending priority, first known BLOCK is primary; accumulate all evaluable reasons without treating unavailable inputs as false. If no known block, hold in priority order (unknown prerequisites before approvals). Rule IDs are stable design identities; precedence applies to admission, not verification.
+Evaluate against an authoritative snapshot bound to phase, evaluation time and evaluator version. Use the G01-Q01 resolution algorithm below; it distinguishes known blocks, unavailable prerequisites and non-applicability. Rules ordered by ascending priority within a disposition class. Rule IDs are stable design identities; precedence applies to admission, not verification.
 
 | Rule | Priority | Required predicate | Failure disposition / reason |
 |---|---:|---|---|
@@ -74,4 +74,33 @@ Evaluate against one authoritative snapshot, using server evaluation time and ve
 | P09 | 90 | for claim: unique unused permit, current binding, roles, expiry and reservation valid | BLOCKED / PERMIT_INVALID |
 | P10 | 100 | all applicable P01–P09 pass, no hold | PROCEED (issuance/claim eligibility only) |
 
-For issuance P09 is not applicable; every inapplicability is explicit with reason PHASE_NOT_CLAIM. P04 includes pinned prompt/schema identity and validates task phase, not automatic latest prompt activation. P08 checks approval validity for issuance and claim; consumed approval fails claim. Risk class = maximum known applicable risk class, with UNKNOWN acting as prerequisite hold unless a known hard deny applies. If data unavailable means P01/P02 cannot establish scope/identity, deny/hold without effects; do not reveal cross-tenant existence. Reasons record rule_id, phase, applicability PASS/FAIL/UNKNOWN/NA, disposition, evidence references. An authorized owner decision cannot suppress P01–P07 or P09.
+For issuance P09 is not applicable; every inapplicability is explicit with reason PHASE_NOT_CLAIM. P04 includes task-pinned prompt/schema identity, not automatic comparison to latest published prompt; current active policy, scope and fence must match. It validates task phase and prior-effect eligibility. P08 checks approval validity for issuance and claim; consumed approval fails claim. Risk class = maximum known applicable risk class, with UNKNOWN acting as prerequisite hold unless a known hard deny applies. If data unavailable means P01/P02 cannot establish scope/identity, deny/hold without effects; do not reveal cross-tenant existence. Reasons record rule_id, phase, applicability APPLICABLE or NA, evaluation outcome from the G01-Q01 enum, disposition, evidence references and skip cause. An authorized owner decision cannot suppress P01–P07 or P09.
+
+## G01-Q01 rule resolution
+Rule outcomes are PASS, FAIL_BLOCK, FAIL_HOLD, FAIL_APPROVAL, NOT_EVALUATED and NA. NOT_EVALUATED means a required prerequisite is unavailable or querying it would violate authority; it cannot become PASS or NA. NA is explicit, phase-dependent and only allowed by catalog. P10 is a derived aggregation, never an additional prerequisite or source of authority. This section governs the more general G01 catalog above when wording differs.
+| Rule | Required evaluation dependency | Known violation | Unknown/untrusted input |
+|---|---|---|---|
+| P01 | Authenticated service identity, then scoped tenant/role | BLOCK AUTH_INVALID | BLOCK AUTH_UNAVAILABLE; stop tenant-specific lookups |
+| P02 | P01 PASS, signed task scope + hard deny policy | BLOCK SCOPE_DENIED | HOLD SCOPE_UNRESOLVED; no effects |
+| P03 | P01 PASS; only scoped metadata reads; schema, resource resolver and logical key binding | BLOCK SCHEMA_INVALID, RESOURCE_DENIED or KEY_COLLISION | HOLD RESOURCE_UNRESOLVED or KEY_STATE_UNKNOWN |
+| P04 | P01 PASS; scope/operation references validated; trusted policy/task/fence state | BLOCK POLICY_STALE, FENCE_STALE or TASK_INELIGIBLE | HOLD CONTROL_STATE_UNKNOWN |
+| P05 | P01–P04 required inputs established; deterministic risk attributes and adapter qualification | BLOCK ADAPTER_INELIGIBLE | HOLD RISK_UNKNOWN or ADAPTER_UNKNOWN |
+| P06 | Scoped evidence/profile and prior intent state | HOLD EVIDENCE_INVALID or RECONCILIATION_REQUIRED | HOLD EVIDENCE_UNKNOWN |
+| P07 | Budget ledger, trusted time, bounded units/cost | BLOCK BUDGET_EXHAUSTED or DEADLINE_EXPIRED | HOLD BUDGET_UNKNOWN or TIME_UNKNOWN |
+| P08 | P01–P07 PASS/explicitly allowed NA | APPROVAL_REQUIRED APPROVAL_MISSING/INVALID for L2/L3; BLOCK SCOPE_DELEGATION_DENIED if L0/L1 delegation absent | HOLD APPROVAL_STATE_UNKNOWN (not approval granted) |
+| P09 | CLAIM only; P01–P08 PASS; permit/approval/reservation/intent state | BLOCK PERMIT_INVALID | HOLD CLAIM_STATE_UNKNOWN |
+| P10 | All applicable prior rules PASS | Derived result below | No grant |
+P09 is NA only at ISSUE; P08 must be evaluated in every phase (L0/L1 checks task delegation rather than human approval). Unsupported phase blocks. On early P01 failure, deny without accessing tenant data; remaining rules are NOT_EVALUATED except explicit phase NA. After P01 passes, evaluate other rules only where necessary inputs are authorized and known. A known P02 deny outranks missing approval; no need to query approval. Even if P02 cannot yet resolve, independent known violations such as elapsed deadline may be evaluated from already authorized facts. Never invent a FAIL for an unobserved condition.
+Aggregation: choose earliest-priority observed FAIL_BLOCK; otherwise earliest-priority independent FAIL_HOLD or NOT_EVALUATED caused by independently unmet prerequisite; otherwise FAIL_APPROVAL; otherwise PROCEED only when all required rules PASS and allowed NA verified. For FAIL_APPROVAL, P09 dependency becomes NOT_EVALUATED; that dependent skip does not mask the primary approval requirement, but independent missing prerequisites still hold. For known blocks, dependent skips never change disposition. Persist primary (rule_id,reason), ordered secondary observed failures/unknowns and skip causality; no unrelated invented reason. Gate actual issue/claim on fresh same-snapshot decision plus transaction constraints, not a historic PROCEED.
+### Precedence examples
+| Case | Evaluated inputs | Expected result |
+|---|---|---|
+| RP01 | P01 invalid; task missing | BLOCK AUTH_INVALID; no tenant reads |
+| RP02 | P02 deny, P08 unknown/not evaluated | BLOCK SCOPE_DENIED |
+| RP03 | P03 unknown resource, independently established deadline expired | BLOCK DEADLINE_EXPIRED |
+| RP04 | Known scope; evidence unknown; approval absent | NEEDS_EVIDENCE; do not solicit approval until prerequisite resolved |
+| RP05 | All prior rules pass; L2 approval missing; P09 skipped | HUMAN_APPROVAL_REQUIRED |
+| RP06 | All issue rules pass; P09 phase NA | PROCEED eligibility only |
+| RP07 | Claim with current approval but consumed permit | BLOCK PERMIT_INVALID |
+| RP08 | Claim control-state transaction uncertain | NEEDS_EVIDENCE/hold; resolve same intent before send |
+RP cases are documentary decision contracts (NOT_RUN), linked to original fixture parents A03,A18,A24,A25,A26,A27,A36; not extra parent scenario IDs.

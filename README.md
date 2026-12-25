@@ -1,13 +1,13 @@
 # AI Governance Prompt Engine (AGPE)
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Purpose
 AGPE is a standalone, domain-neutral governance layer for autonomous AI work. It converts human objectives into bounded, evidence-backed operations, using structured decision summaries, tool use, critique and human oversight. It does not extract or store private model reasoning. The model proposes; deterministic controls authorize; an isolated executor acts; independent verification establishes outcomes.
 
 ## Foundation baseline
-- Release: G01 / v0.3-documentation; dated 2026-12-25.
-- State: G00-01 and G00-02 published via merged PRs #1 and #2; G00-02 owner documentary acceptance recorded with limitations; G01 contract specification candidate. Implementation, installation, deployment, live financial execution and runtime testing are not authorized.
+- Release: G01-Q01 / v0.4-documentation; dated 2026-12-25.
+- State: G00-01 and G00-02 published via merged PRs #1 and #2; G00-02 owner documentary acceptance recorded with limitations; G01 specification published via merged PR #3; G01-Q01 semantic remediation candidate. Implementation, installation, deployment, live financial execution and runtime testing are not authorized.
 - All design choices are proposed unless identified as a binding foundation constraint. No claim of formal compliance, security certification or runtime success is made. Owner separately authorized G01 specification only; implementation remains unauthorized.
 
 ## Operating principles
@@ -58,4 +58,7 @@ All 18 existing documents are reviewed against the merged G00-01 baseline; the A
 | Authoritative observation channels | [Evidence](docs/EVIDENCE_MODEL.md#g01-observation-profiles) |
 | Atomic fixture candidate assertions | [Acceptance](docs/ACCEPTANCE_CRITERIA.md#g01-atomic-candidate-register) |
 
-The G01 candidate is documentation, not an implemented protocol or proof of runtime correctness. All installation, coding, live tools, deployments and G02+ remain blocked. Proposed protocol values are subject to owner review.
+G01-Q01 is documentation, not an implemented protocol or proof of runtime correctness. All installation, coding, live tools, deployments and G02+ remain blocked. Proposed protocol values are subject to owner review.
+
+## G01-Q01 qualification navigation
+The owner authorized consolidated semantic review and remediation of the existing 18 Markdown documents. All 108 original Axx.Pnn identities are retained as candidate assertions; composite variants are separated into leaf records in the [qualification register](docs/ACCEPTANCE_CRITERIA.md#g01-q01-assertion-qualification-register). Rule applicability and primary disposition are clarified in [governance](docs/GOVERNANCE_MODEL.md#g01-q01-rule-resolution), canonical raw-input and replay vectors in [execution](docs/EXECUTION_POLICY.md#g01-q01-canonical-vector-qualification), and observation admissibility in [evidence](docs/EVIDENCE_MODEL.md#g01-q01-profile-qualification). Author-assisted review is not independent acceptance. No runtime result or adapter capability is qualified. G02–G10 remain unauthorized.

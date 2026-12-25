@@ -1,6 +1,6 @@
 # System architecture
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Boundaries and trust
 ~~~mermaid
@@ -94,4 +94,8 @@ Protocol version AGPE/1. Logical methods below are design identifiers, not imple
 
 Proposed integers: exact safe range up to 2^53-1, nonnegative for revisions/counters/date ms; signed money only where a typed settlement adjustment permits it. Currency/unit and budget window must be explicit. Unknown fields, duplicate keys and unsupported versions fail closed. Canonical wire operation in [execution](EXECUTION_POLICY.md#g01-canonical-operation-contract) is a subset of service envelope.
 ## Transaction and retry contract
-Use compare-and-swap on expected revision/fence and majority authoritative recovery snapshots, not read-then-write alone. A multi-record transaction must check/update shared reservation and active-claim uniqueness; serialize conflicting claims at a common authoritative record. Persist deterministic request/intent IDs before dispatch. Error families: AUTH_INVALID or SCOPE_DENIED (never retry without changed authority), VERSION_CONFLICT (refresh, new decision), SCHEMA_INVALID (proposal repair only), EVIDENCE_MISSING (collect evidence), APPROVAL_REQUIRED (review), BUDGET_EXHAUSTED (hold), UNKNOWN_COMMIT (resolve same identity), UNCERTAIN_EFFECT (reconcile only). Retry does not imply re-send.
+Use compare-and-swap on expected revision/fence and authoritative durable recovery snapshots, not read-then-write alone. A multi-record transaction must check/update shared reservation and active-claim uniqueness; serialize conflicting claims at a common authoritative record. Persist deterministic request/intent IDs before dispatch. Error families: AUTH_INVALID or SCOPE_DENIED (never retry without changed authority), VERSION_CONFLICT (refresh, new decision), SCHEMA_INVALID (proposal repair only), EVIDENCE_MISSING (collect evidence), APPROVAL_REQUIRED (review), BUDGET_EXHAUSTED (hold), UNKNOWN_COMMIT (resolve same identity), UNCERTAIN_EFFECT (reconcile only). Retry does not imply re-send.
+
+## G01-Q01 transactional boundaries
+ISSUE and CLAIM are distinct linearization points with one durable common conflict record keyed by tenant/task and budget window where needed. ISSUE checks current task, phase, policy and fence, risk, approval eligibility and capacity; reserve once per stable reservation ID. CLAIM additionally ensures permit unused, reservation active, approval unconsumed and eligible, strict deadlines and intent uniqueness. Commit consumes grant/permit and persists claim/intent/outbox and correlated audit atomically, or none. An uncertain commit is neither success nor rollback: reread exact IDs from authoritative durable state and classify committed, proven aborted, or UNKNOWN; no dispatch without proven committed claim and current send checks.
+Use opaque operation/attempt IDs and atomic uniqueness; a same request ID with different canonical request fingerprint is a conflict, never a replay success. Idempotent response replay is allowed only for the same authenticated tenant/principal, immutable payload and operation semantics; never replay an external send. Persist replay result and expiry/retention policy independently of permission validity. Recheck remote version/fence through qualified adapter where required; local commit cannot make a remote mutation atomic.

@@ -1,6 +1,6 @@
 # Product requirements document
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Product users and journeys
 - Owner creates a task with allowed reads/writes, budgets and acceptance criteria; sees a plan, risks, evidence and the authority needed.
@@ -64,3 +64,6 @@ The [expanded acceptance register](ACCEPTANCE_CRITERIA.md) retains all existing 
 ## G01 normative acceptance dispositions
 A requirement is documentary SPECIFIED where stable design IDs and candidate assertions exist; runtime NOT_RUN remains independent. No requirement is satisfied by a successful model answer or by a documentary status. For every acceptance case, define eligible inputs and observation sources in [evidence profiles](EVIDENCE_MODEL.md#g01-observation-profiles), and preserve the original case's context and correlation keys. The [atomic candidate register](ACCEPTANCE_CRITERIA.md#g01-atomic-candidate-register) refines testable assertions; exact harness setup, adapter-specific horizons and independent review must be completed before a runtime release.
 Proposed UI contract: display task_id, scope_revision, phase, admission reason, approval state and deadline, claim/receipt status, effect classification, predicate results, budget exposure and latest observation timestamp. Display UNKNOWN/INDETERMINATE without guessing a result. The UI accepts only authenticated owner/member operations; supply current revision for mutations and show version conflict without resubmitting automatically.
+
+## G01-Q01 semantic clarification
+R02/ R03: a valid model proposal never creates a decision, permit or claim; dependent rules are UNKNOWN/NOT_EVALUATED when prerequisite evaluation is unsafe, not falsely NA/PASS. R04/R05/R09: exact attempt grant and permit are rechecked and consumed atomically at claim; any subsequent send remains a separate, possibly in-flight effect. R06/N08: budget capacity is a per-unit/window invariant; no synthetic release of unknown exposure. R07/R13: an evidence conflict or incomplete coverage cannot imply PASS or COMPLETED; verification is read/evaluation only. R11/R12/R14: already pinned contract version is not replaced by a newly published candidate without governed revision. Requirement identity remains stable; derived leaf-to-parent links are candidate coverage, not certified atomic semantic coverage. The release authority must verify all applicable leaf predicates plus original parent obligations, and must treat unresolved applicability as HOLD.

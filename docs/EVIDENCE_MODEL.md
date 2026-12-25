@@ -1,6 +1,6 @@
 # Evidence and verification model
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Observation versus assertion
 An observation records what an identified source actually returned. An assertion applies a predefined predicate to qualified observations. Agent explanation, generated code, tool status and self-reported success are diagnostic unless qualified as authoritative for that specific predicate. Preserve original references, contradictory evidence and uncertainty.
@@ -53,3 +53,21 @@ All observation profiles are proposed, not connected. Every profile uses tenant/
 ## Predicate evaluation and oracle contract
 For each atomic candidate, freeze expected value/operator, setup, required observation profiles, correlation and independence before test. Set t_start before first possible claim/invocation and t_end after adapter-defined maximum documented visibility/finality horizon. When no adapter horizon, source completeness or trustworthy clock/sequence exists, negative-effect predicate INDETERMINATE; never select a guessed horizon. A claim-local fixture can use transaction ordering instead of physical clocks, but external outcome still needs OP06. Evidence time freshness = age at authoritative evaluation <= predicate-specific maximum age, using trusted time; approval/permit expiry instead use strict now < expiry. No universal TTL is assumed.
 PASS requires all expected predicates and complete qualified profiles; proven counterexample -> FAIL; missing/ambiguous/contradictory evidence without proven violation -> INDETERMINATE. Preserve evidence set, tested baseline, profile version, correlation filters and coverage interval for each result; a rerun creates a new result version. Fixture-specific parameters, exact adapter horizons and source qualification remain open until independent review and implementation authorization.
+
+## G01-Q01 profile qualification
+Each OP record requires the following source-specific key fields in addition to tenant/task, profile/version, attempt where applicable, source identity, source version, observed/collected time, integrity digest, collector and authority. Profiles below are contracts, not verified deployed collectors.
+| Profile | Required correlated keys | Window / freshness and completeness requirement | Fail-closed condition |
+|---|---|---|---|
+| OP01 | principal, role_revision, scope_revision, resource tenant | authoritative same decision/claim revision, current at evaluation | absent identity deny; unresolved scope hold |
+| OP02 | proposal_id, decision_id, rule_id, phase, policy/evaluator version, input_digest | all applicable rule outcomes incl skip cause at decision snapshot | model-only reason/partial rule list unqualified |
+| OP03 | approval_id, request_digest, attempt_id, reviewer_id+role_revision, state_revision | entire request through expiry/revoke/consume; strict trusted time | role/attempt mismatch, gap or stale grant invalid |
+| OP04 | permit_id, attempt_id, intent_id, claim_id, fence_epoch, transaction revision | durable committed state from issue to final claim/recovery | unknown commit/lease not proof of no send |
+| OP05 | reservation_id, settlement_id, parent slice, unit, window_id | complete dimensions/window including unresolved/late costs | unknown liability keeps exposure; no release |
+| OP06 | resource_id, resource_version, logical idempotency key, effect/attempt correlation | preclaim through final adapter visibility horizon, independent read plus complete write audit | unknown horizon, observer dependence or coverage gaps -> INDETERMINATE negative result |
+| OP07 | adapter/tool, external key, receipt_id, provider settlement ID | authoritative query through final idempotency/settlement horizon; external effects also OP06 | mere HTTP receipt never proof of effect/no-effect |
+| OP08 | predicate_id, frozen version, evidence_id, profile/version, evaluation_revision | all required qualified sources within frozen per-predicate window | stale/conflict/missing independent source -> INDETERMINATE absent proven violation |
+| OP09 | stream_id, sequence, event_id, checkpoint_id, anchor custodian | complete anchored interval; later suffix separately observed | missing or unanchored suffix unqualified |
+| OP10 | registry_id, version/digest, invocation_id, attempt_seq, active revision | baseline through candidate activation, pinned task snapshot | unsupported version or unapproved activation not permitted |
+| OP11 | task_id, phase, projection_revision, release_id, predicate/status revision | projection compared at matched authoritative revision; release records complete | stale view or missing gate record cannot certify completion/release |
+| OP12 | actor, request_id, destination, canary_id or timing_sample_id, workload_id | monitoring covers attempts and retries; monotonic timing correlated to workload | log absence without completeness not proof of no leak/effect |
+Profiles OP06/OP07 require adapter-owner qualification of authoritative finality, key scope, independent access and visibility bound before effect use. No fixed guessed durations; required adapter horizons, concrete endpoint/credentials and source completeness proofs remain OPEN. For local revisioned state use the matched committed revision as freshness, not a guessed wall-clock TTL. Each leaf in the qualification register inherits its parent fixture and only the profiles named in its binding; additional OP06 mandatory for negative external effect. If a profile is required, NA cannot waive it; if genuinely not applicable, freeze justification before evaluation.

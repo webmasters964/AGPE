@@ -1,13 +1,13 @@
 # Development roadmap
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Delivery phases
 | Gate | Deliverable | Exit condition | Status |
 |---|---|---|---|
 | G00-01 | Foundation documents | 18 files published, PR #1 merged; no runtime acceptance | Completed publication |
 | G00-02 | Consolidated documentary qualification/remediation | PR #2 merged; owner documentary acceptance with limitations | Accepted (documentary only) |
-| G01 | Detailed contracts and threat model | Review candidate schemas, digest vectors, rule predicates, observation profiles and atomic fixture candidates | Authorized design only; candidate prepared |
+| G01 | Detailed contracts and threat model | Published design candidate in PR #3; G01-Q01 semantic remediation and owner disposition | Authorized documentation only; remediation candidate |
 | G02 | Policy/authorization design and implementation | Deterministic rule evaluation, deny/race fixture pass | Not authorized |
 | G03 | Model/agent orchestration | Typed proposal contracts, adapter compatibility, bounded scheduling | Not authorized |
 | G04 | HITL workflows | Authenticated approvals, exact binding, revocation and UI tests | Not authorized |
@@ -40,3 +40,6 @@ Documentary qualification covers the original 18 paths only. Owner review of the
 
 ## G01 closure conditions
 Review and disposition the contract candidate with exact baseline. Independent semantics review must resolve rule completeness, canonical cross-language handling, resource-specific adapter horizons and atomic oracle coverage; no claim of runtime readiness. Design closure does not activate G02. Owner must separately authorize an implementation package with exact scope, environment, budgets and acceptance criteria.
+
+## G01-Q01 closure status
+PR #3 is verified merged. The current review derives more precise leaf predicates, rule-resolution examples, exact canonical input variants and profile qualification conditions, preserving existing document and parent IDs. Exit requires owner review of the remediation, explicit disposition of independent semantics/rendering gaps, adapter schema/horizon and cross-language conformance limits. No G02 authority follows from documentary closure. Real adapter or project runtime execution requires separate implementation gates.

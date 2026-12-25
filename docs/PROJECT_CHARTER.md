@@ -1,6 +1,6 @@
 # Project charter
 
-> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
+> AGPE | G01-Q01 | v0.4-documentation | 2026-12-25 | Semantic remediation candidate; runtime NOT_RUN
 
 ## Problem
 AI agents can produce plausible plans without proof, mistakes can propagate across tools, and unrestricted automation can cause unauthorized effects. Human approval alone is also insufficient when it is generic, stale or disconnected from the actual operation. AGPE establishes a control plane around AI-assisted execution.
@@ -38,3 +38,6 @@ The owner can accept a documentary foundation while leaving runtime controls unq
 
 ## G01 scope and assurance
 Owner acceptance of G00-02 is acceptance of the documentary baseline only, not independent semantic correctness, performance, security or executable controls. G01 defines logical interfaces, data constraints, authority rules, canonical inputs and acceptance fixtures. It does not select production credentials, install dependencies, commission any adapter or approve an actual effect. Design choices such as SHA-256, UTF-8 canonical profile, safe integer units and strict role aggregation are proposed protocol v1 choices. Exact cross-language compatibility, adapter semantics and independent fixture correctness require later qualification.
+
+## G01-Q01 assurance disposition
+PR #3 publication establishes an exact design baseline, not owner acceptance of G01 or implementation authority. The authorized qualification reviews the existing 108 candidate assertions, rule precedence, canonical vectors and evidence profiles. Counters are documentary inventory: reviewed candidates, derived leaf predicates, lexical/digest vectors and profile links. Report them separately from tested fixtures, observed effects and actual risk-control efficacy. A leaf's PASS requires qualified independent evidence under its specific variant; a document check cannot produce that result. Open adapter-specific schemas, source authority and visibility/finality horizons are explicitly unresolved.
