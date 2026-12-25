@@ -1,17 +1,17 @@
 # Owner authorization and stage gates
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Authorization register
 | Record | Scope | Status |
 |---|---|---|
 | G00-01 | Create all 18 AGPE project foundation documents in one consolidated batch, deliver ZIP; documentation only, no software installation or implementation | Authorized; published via merged PR #1 |
-| G00-02 | Consolidated documentary qualification and remediation of 18 existing Markdown files; separate documentation contribution | AUTHORIZED; candidate prepared for owner disposition |
-| G01 | Detailed contract specification and design qualification only | NOT_AUTHORIZED |
+| G00-02 | Consolidated documentary qualification and remediation of 18 existing Markdown files | PR #2 merged; OWNER_ACCEPTED_DOCUMENTARY with limitations |
+| G01 | Detailed governance contract specification only, existing 18 Markdown files | AUTHORIZED_DESIGN_ONLY; candidate prepared |
 | G02–G09 | Any coding, installation, runtime tests or implementation work | NOT_AUTHORIZED |
 | G10 | Deployment, external infrastructure changes or production execution | NOT_AUTHORIZED |
 
-G00-01 originally authorized document preparation; subsequent owner instructions authorized the AGPE contribution and merge of PR #1. Current G00-02 authorizes documentary review and remediation of the 18 existing Markdown files in AGPE, not owner acceptance of design, other external writes, new files, provider purchases, system configuration, software installation or live financial execution. No implicit scope expansion.
+G00-01 originally authorized document preparation; subsequent owner instructions authorized the AGPE contribution and merge of PR #1. G00-02 owner documentary acceptance is now recorded, and G01 authorizes the contract specification contribution only in the 18 existing Markdown files in AGPE. It does not authorize implementation, other external writes, new files, provider purchases, system configuration, software installation or live financial execution. No implicit scope expansion.
 
 ## Stage acceptance checklist
 - Exact document inventory and readable archive.
@@ -24,12 +24,18 @@ G00-01 originally authorized document preparation; subsequent owner instructions
 Stage, explicit allowed deliverables/resources, forbidden actions, owner identity, version/baseline, budget and deadline, required reviews, acceptance and stop conditions. If an authorization is ambiguous, ask for clarification. Runtime approvals are separate from project stage approvals; an approved stage does not grant arbitrary tool operations.
 
 ## Control state
-G00-01: PUBLISHED; G00-02: DOCUMENTATION_CANDIDATE; G01–G10: NOT_AUTHORIZED; runtime: NOT_RUN; independent acceptance: PENDING. The baseline uses a proposed architecture, not a confirmed system. Stop after G00-02 contribution and wait for explicit owner disposition; do not auto-merge the remediation candidate or begin G01.
+G00-01: PUBLISHED; G00-02: OWNER_ACCEPTED_DOCUMENTARY; G01: AUTHORIZED_DESIGN_ONLY / CONTRACT_CANDIDATE; G02–G10: NOT_AUTHORIZED; runtime: NOT_RUN; independent acceptance: PENDING. Stop after G01 contribution; wait for explicit owner disposition and merge authorization. Do not begin implementation.
 
 ## Proposed next owner instruction
-Review G00-02 and record disposition (ACCEPTED, RETURN_FOR_REMEDIATION or HOLD) with explicit remaining limitations and merge authorization if appropriate. After documentary closure, separately authorize G01 contract specification; no installation or implementation until explicit later authorization.
+Review G01 candidate and record disposition (ACCEPTED_DOCUMENTARY, RETURN_FOR_REMEDIATION or HOLD) with explicit remaining limitations and merge authorization if appropriate. No installation or implementation until separate later authorization.
 
 See [roadmap](DEVELOPMENT_ROADMAP.md) and [charter](../docs/PROJECT_CHARTER.md).
 
 ## Recorded publication and review scope
 PR #1 was explicitly authorized for merge and merged on 2026-12-25. G00-02 starts from that exact 18-document baseline, preserves the license and does not authorize new files. An owner-approved documentation contribution does not confer authority on a future runtime agent, waive L3 review requirements or release any subsequent gate.
+
+## Owner disposition and G01 authorization record
+- Owner message, 2026-12-25: verify and merge PR #2, record G00-02 owner documentary acceptance with explicit remaining limitations, authorize G01 detailed governance contract specification only, using the existing 18 Markdown files; no software installation or implementation.
+- PR #2 observed already merged into main at exact baseline commit 069f22531a0e3472c4dec674fa0a11e6dfaf6dd6, tree 9e045aaf800509e7df91a89ec5924f979eafaddf; all 18 Markdown blob hashes verified against review candidate; license unchanged.
+- G00-02 disposition: OWNER_ACCEPTED_DOCUMENTARY. Remaining limitations explicitly retained: independent semantic acceptance PENDING; Mermaid rendering NOT_RUN; atomic fixture semantic completeness unqualified; runtime NOT_RUN; no external adapter, security or performance qualification. Not a waiver of any later gate.
+- G01 authorization: detailed governance contract specification and documentation contribution in the original 18 Markdown files only. Candidate not accepted automatically; no additional files, software installation, project coding, runtime test execution or deployment. No G02+ authority. No runtime permits issued.

@@ -1,6 +1,6 @@
 # Persistent context, audit and controlled learning
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Memory tiers
 | Tier | Content | Authority |
@@ -36,3 +36,8 @@ See [security](SECURITY_MODEL.md), [evidence](EVIDENCE_MODEL.md), [prompt engine
 ## Recovery and version discipline
 A restored snapshot is not proof that no later effects occurred. Stop dispatch on recovery, compare database checkpoint and independent audit anchors, identify the post-backup observation gap and reconcile external intents, idempotency keys, actual effects and unsettled budgets before owner-approved resume. Revoke stale approval/permit grants by advancing the fence; preserve discrepancies rather than silently rewriting history. If the authoritative post-backup effect history cannot be reconstructed, retain a hold for affected resources.
 Prompt/memory candidate, approved revision and active revision are separate identities. Pin active prompt/schema in invocation and reject stale outputs; migration of an in-flight task requires explicit scoped authorization and revalidation. Advisory memory can never supply current approval or substitute for authoritative evidence. See A33–A36 in the [acceptance register](ACCEPTANCE_CRITERIA.md).
+
+## G01 audit and activation contract
+Audit record version audit.v1: nonempty event_id, tenant_id, stream_id, sequence >= 0, previous_event_hash (null only at genesis), event_time_ms, recorded_at_ms, actor_id/role, task_id, operation_id/attempt_id where applicable, event_type, state_revision, policy/prompt/scope references, correlation_id, outcome, reason_codes, payload_ref, payload_digest, redaction_class. Integrity hash uses versioned canonical record excluding own hash; audit records may use schema-declared nullable fields distinct from operation profile. Bind payload digest to captured redacted bytes; exact hash algorithm SHA-256; anchored checkpoint contains stream_id, sequence, hash, independent custodian identity and time. No claim of tamper resistance for unanchored suffix.
+Required event families TASK_SCOPE_CHANGED, PROPOSAL_VALIDATED, POLICY_DECIDED, APPROVAL_REVIEWED, PERMIT_ISSUED, CLAIM_COMMITTED, RECEIPT_RECORDED, EVIDENCE_APPENDED, PREDICATE_EVALUATED, FENCE_ADVANCED, BUDGET_SETTLED, RELEASE_ACTIVATED. Operation events correlate via attempt; do not invent missing event data on restore. Append state change and event/outbox atomically where they share transaction boundary; remote observations separately timestamped.
+Activation predicate: candidate version exists, frozen evaluation baseline and required review records resolve, all applicable release conditions satisfied, owner authorization valid, expected active revision CAS passes. Otherwise active version unchanged. Migration of existing task requires revision amendment and revalidation; no mutation of historical approval. Audit/retention policy is a separately authorized deployment decision. Evidence profiles OP09/OP10 support these predicates.

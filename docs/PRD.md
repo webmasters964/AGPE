@@ -1,6 +1,6 @@
 # Product requirements document
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Product users and journeys
 - Owner creates a task with allowed reads/writes, budgets and acceptance criteria; sees a plan, risks, evidence and the authority needed.
@@ -60,3 +60,7 @@ These are refinements to existing IDs, not new requirements.
 | R14,N07 | Record exact baseline and fixture applicability, failures and measurement context; no undocumented exception or performance guarantee. |
 
 The [expanded acceptance register](ACCEPTANCE_CRITERIA.md) retains all existing requirement identities and records scenario-level refinements. Exhaustive atomic predicate completeness remains a G01 design target.
+
+## G01 normative acceptance dispositions
+A requirement is documentary SPECIFIED where stable design IDs and candidate assertions exist; runtime NOT_RUN remains independent. No requirement is satisfied by a successful model answer or by a documentary status. For every acceptance case, define eligible inputs and observation sources in [evidence profiles](EVIDENCE_MODEL.md#g01-observation-profiles), and preserve the original case's context and correlation keys. The [atomic candidate register](ACCEPTANCE_CRITERIA.md#g01-atomic-candidate-register) refines testable assertions; exact harness setup, adapter-specific horizons and independent review must be completed before a runtime release.
+Proposed UI contract: display task_id, scope_revision, phase, admission reason, approval state and deadline, claim/receipt status, effect classification, predicate results, budget exposure and latest observation timestamp. Display UNKNOWN/INDETERMINATE without guessing a result. The UI accepts only authenticated owner/member operations; supply current revision for mutations and show version conflict without resubmitting automatically.

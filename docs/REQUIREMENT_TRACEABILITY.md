@@ -1,6 +1,6 @@
 # Requirement traceability
 
-> AGPE | G00-02 | v0.2-documentation | 2026-12-25 | Remediated candidate; runtime NOT_RUN
+> AGPE | G01 | v0.3-documentation | 2026-12-25 | Contract specification candidate; runtime NOT_RUN
 
 ## Baseline mapping
 All requirement identities originate in the [PRD](PRD.md). Design references identify intended coverage, not proof of implementation. Cases refer to the [acceptance fixture register](ACCEPTANCE_CRITERIA.md). Every case is NOT_RUN; independent semantic acceptance is pending.
@@ -39,4 +39,17 @@ A requirement change must update its design owner, impacted acceptance predicate
 See [owner gates](../planning/OWNER_AUTHORIZATION.md).
 
 ## G00-02 traceability delta
-The revised candidate preserves all 22 requirement IDs and 23 original scenario IDs, adds 13 scenario-level contracts, and maps each new case bidirectionally to its originating requirements. The [qualification register](ACCEPTANCE_CRITERIA.md#g00-02-qualification-register) connects nine material findings to remediated design authorities and case IDs. Identity-level mapping is not an atomic semantic coverage proof. G01 must decompose compound requirements and cases into atomic predicates, exact oracle/channel contracts, applicability exclusions and independent evidence-binding records. Owner disposition and independent review remain separate.
+The revised candidate preserves all 22 requirement IDs and 23 original scenario IDs, adds 13 scenario-level contracts, and maps each new case bidirectionally to its originating requirements. The [qualification register](ACCEPTANCE_CRITERIA.md#g00-02-qualification-register) connects nine material findings to remediated design authorities and case IDs. Identity-level mapping is not an atomic semantic coverage proof. G01 supplies three atomic assertion candidates per parent, logical observation profiles and deterministic rule/approval/claim contracts. Exact per-requirement atomic semantic coverage, concrete adapter-specific oracle horizons and independent evidence bindings remain unqualified. Owner disposition and independent review remain separate.
+
+## G01 contract and atomic candidate mapping
+Preserve the 22 requirement identities, 36 scenario IDs and 83 requirement-to-parent-case links. Each Axx parent has Axx.P01–P03 child IDs in the [atomic candidate register](ACCEPTANCE_CRITERIA.md#g01-atomic-candidate-register). Parent-to-child mappings are exactly 108; inherited requirement-to-child associations are 249 (83 x 3). Inheritance means candidate applicability at parent level; it is not evidence every child independently tests every inherited requirement. Each child has explicit observation profile IDs; profiles are logical authority contracts, not qualified running channels.
+| Requirements | G01 specification IDs | Qualification |
+|---|---|---|
+| R01–R03 | P01–P07, proposal.v1, OP01–OP02 | Candidate specified |
+| R04–R05 | P08–P10, H01–H06, X01–X05, CV01–CV09 | Candidate specified |
+| R06,R09,N01–N03,N08 | X01–X07, OP04–OP07 | Candidate specified |
+| R07,R08,N06 | OP06–OP09, audit.v1 | Candidate specified |
+| R10,N04 | S01–S07, OP01/OP12 | Candidate specified |
+| R11,R12,N05 | invocation/proposal schema, activation predicates, OP10 | Candidate specified |
+| R13,R14,N07 | UI/release contract, OP11–OP12 | Candidate specified |
+No independent semantic acceptance, renderer qualification or runtime result. G01 owner disposition open. Exact schemas for real adapters, final profile time horizons, concrete evidence joins and exhaustive atomic requirement predicate coverage remain pending.
