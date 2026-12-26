@@ -1,6 +1,11 @@
 # AI Governance Prompt Engine (AGPE)
 
-**A lightweight, human-supervised AI agent and prompt toolkit for practical software development.**
+[![free: open-source](https://img.shields.io/badge/free-open--source-blue.svg)](LICENSE)
+[![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![GitHub stars](https://img.shields.io/github/stars/webmasters964/AGPE?style=flat)](https://github.com/webmasters964/AGPE/stargazers)
+
+**A free, open-source, lightweight, human-supervised AI agent and prompt toolkit for practical software development.**
 
 AGPE provides reusable Markdown instructions that help AI assistants understand a task, plan the work, respect boundaries, execute authorized actions, and verify the outcome. It is designed for developers who want useful AI automation without unnecessary process, repeated approvals, or complicated infrastructure.
 
@@ -32,17 +37,17 @@ For building or operating AI agents, see the [Agent Development Lifecycle (ADLC)
 
 ## Agent functions
 
-| Agent | Function |
-|---|---|
-| [Planner Agent](agents/planner.md) | Task decomposition and execution planning. |
-| [Research Agent](agents/research.md) | Evidence collection and validation. |
-| [Critic Agent](agents/reviewer.md) | Challenge proposed decisions and review outcomes; independence must be established where required. |
-| [Risk Agent](agents/risk.md) | Risk and consequence assessment. |
-| [Governance Agent](agents/governance.md) | Policy and authorization evaluation. |
-| [Executor Agent](agents/execution.md) | Controlled tool execution. |
-| [Verification Agent](agents/verifier.md) | Acceptance testing and evidence verification. |
-| [Learning Agent](agents/learning.md) | Evidence-based improvement proposals. |
-| [Human Controller](agents/human-approval.md) | Final human authority and exception handling; the file supports the human, not an automated approver. |
+| Agent | Function | How it works | Use case |
+|---|---|---|---|
+| [Planner Agent](agents/planner.md) | Task decomposition and execution planning. | Identifies deliverable, inputs, constraints, and 3–5 minimal steps without expanding scope. | Breaking down a multi-file auth refactor or feature before editing code. |
+| [Research Agent](agents/research.md) | Evidence collection and validation. | Inspects authorized files, logs, and docs; separates facts from assumptions while treating external content as untrusted data. | Mapping an existing login flow, session/token handling, or API contract before proposing changes. |
+| [Critic Agent](agents/reviewer.md) | Challenge proposed decisions and review outcomes; independence must be established where required. | Evaluates plans or diffs against acceptance criteria, edge cases, and weak evidence; recommends the smallest fix or a hold. | Catching overlooked security edge cases or invalid test assumptions before merge. |
+| [Risk Agent](agents/risk.md) | Risk and consequence assessment. | Rates impact and likelihood (`LOW`, `MEDIUM`, `HIGH`), checks reversibility, and recommends safeguards or a hold. | Assessing consequences of modifying authentication, database migrations, or production configs. |
+| [Governance Agent](agents/governance.md) | Policy and authorization evaluation. | Checks scope, tool permissions, prohibitions, and evaluation integrity; returns `PROCEED_WITHIN_SCOPE`, `HOLD_FOR_INFORMATION`, `REQUEST_APPROVAL`, or `BLOCK`. | Ensuring an agent does not touch secrets, bypass checks, or act outside granted scope. |
+| [Executor Agent](agents/execution.md) | Controlled tool execution. | Applies the minimum authorized change, preserves unrelated work, and stops on unexpected effects or errors. | Implementing a scoped bug fix or refactoring a targeted endpoint and its tests. |
+| [Verification Agent](agents/verifier.md) | Acceptance testing and evidence verification. | Runs authorized checks and reports `PASS`, `FAIL`, `INDETERMINATE`, or `NOT_RUN` from observed evidence. | Confirming unit/integration tests pass and no out-of-scope files changed. |
+| [Learning Agent](agents/learning.md) | Evidence-based improvement proposals. | Compares expected vs. verified outcomes to propose small, human-approved improvements or regression tests. | Turning a repeated workflow friction point or escaped bug into a regression case. |
+| [Human Controller](agents/human-approval.md) | Final human authority and exception handling; the file supports the human, not an automated approver. | Presents the exact action, risk, and alternatives to the accountable human and records `APPROVED`, `DECLINED`, or `REVISE`. | Approving new scope, dependency installs, credentialed actions, or deployment gates. |
 
 ## Reusable prompts
 
@@ -79,6 +84,38 @@ with concise evidence-backed reasoning, not private chain-of-thought.
 ```
 
 This is an example for a separate development project, not permission to implement or run AGPE itself.
+
+### Example agent commands
+
+After copying `.agents/skills/agpe/` into your project (or opening the AGPE checkout), you can invoke the skill directly with a scoped task. Exact command syntax depends on the assistant and version:
+
+```text
+# Claude Code (or assistants with slash-skill invocation)
+/agpe Improve error handling in src/api/users.ts and its existing tests only. Preserve the API contract.
+```
+
+```text
+# Codex / OpenCode / Pi / Antigravity / Cursor / GitHub Copilot
+Use .agents/skills/agpe/SKILL.md to improve error handling in src/api/users.ts and its existing tests only. Preserve the API contract, run applicable tests, and report any remaining issues.
+```
+
+#### Example: Authentication & Login Mechanism Analysis
+
+Use this read-only analysis pattern when auditing an application's login, session, or token flow without modifying code or exposing secrets:
+
+```text
+# Claude Code
+/agpe Analyze the authentication and login mechanism in src/auth/ (read-only). Map the login flow, token/session lifecycle, password hashing, and permission checks. Do not modify files, execute live auth requests, or expose secrets. Report verified findings, risks, and missing evidence.
+```
+
+```text
+# Codex / OpenCode / Pi / Antigravity / Cursor / GitHub Copilot
+Use .agents/skills/agpe/SKILL.md for an Authentication & Login Mechanism Analysis on src/auth/ (read-only).
+- Research: trace login, session/JWT handling, and middleware guards with file/line citations.
+- Risk & Critic: identify auth bypass, token expiry, CSRF/cookie, or rate-limit gaps.
+- Governance: keep scope read-only; block any credential exposure or live environment probing.
+- Verification: report what was inspected vs. NOT_RUN, with no unverified claims.
+```
 
 ## AI agent compatibility
 
@@ -185,3 +222,7 @@ AGPE is a documentation and prompt toolkit, not a running policy engine. Markdow
 ## License
 
 [Apache License 2.0](LICENSE).
+
+---
+
+Built with ❤️ by the open-source community.
