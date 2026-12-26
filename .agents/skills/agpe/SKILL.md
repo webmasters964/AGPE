@@ -1,39 +1,44 @@
 ---
 name: agpe
-description: Run a user-requested task with proportionate planning, evidence, risk checks, human oversight, controlled execution, and verification using AGPE.
+description: Guide AI-assisted development and project tasks through proportionate planning, research, risk assessment, human approval, controlled execution, and evidence-based verification. Use for scoped work, consequential decisions, or reviewing task outcomes.
+license: Apache-2.0
+compatibility: Requires an Agent Skills-compatible assistant with access to the active project and its applicable instructions. No additional runtime dependencies.
+metadata:
+  project: AGPE
+  repository: https://github.com/webmasters964/AGPE
 ---
 
 # AGPE task workflow
 
 Use the user's current task and explicitly granted scope.
 
-Locate the AGPE checkout: if this skill is in its original `.agents/skills/agpe/` directory, its repository root is three directories above the skill folder. If the skill was copied into a different project, use the AGPE checkout location supplied by the user. Read AGPE's `AGENTS.md` and `GOVERNANCE.md` before work. If those files cannot be found, ask for the checkout location rather than inventing the instructions. Also follow the active project’s own instructions, tool permissions, and safety constraints. AGPE-specific implementation restrictions apply to AGPE itself; using this skill does not grant permission to implement it or override another project’s controls.
+Read the active project's applicable instructions and honor its permissions and safety constraints. This skill can be used by itself. When the AGPE checkout is available, use its existing role documents as optional detail; from the original skill folder, the checkout root is `../../..`. For work on AGPE itself, follow its actual `AGENTS.md` and `GOVERNANCE.md`; hold affected work if required instructions are unavailable. This skill does not authorize AGPE implementation or override any project controls.
 
 If the task is missing or its scope is materially unclear, ask one focused question. Otherwise, use the smallest workflow that achieves the requested outcome.
 
 ## Select only needed roles
 
-Read relevant files from the AGPE repository’s `agents/` folder:
+Use the guidance below directly. If more detail is needed and the AGPE checkout is available, read only the corresponding file from its `agents/` folder.
 
 | Role | File | Use when |
 |---|---|---|
-| Planner | `planner.md` | The task needs decomposition. |
-| Research | `research.md` | Facts or technical evidence need validation. |
-| Critic | `reviewer.md` | A significant proposal or result needs challenge. |
-| Risk | `risk.md` | A change has material consequences or uncertain effects. |
-| Governance | `governance.md` | Scope, policy or authorization must be evaluated. |
-| Executor | `execution.md` | Performing authorized work. |
-| Verification | `verifier.md` | Checking acceptance criteria and observed results. |
-| Learning | `learning.md` | Verified outcomes support a material improvement proposal. |
-| Human Controller | `human-approval.md` | A new consequential decision requires actual human authority. |
+| Planner | `planner.md` | Define the deliverable, dependencies, scope and smallest viable plan. |
+| Research | `research.md` | Collect relevant evidence; distinguish facts, assumptions and uncertainty. |
+| Critic | `reviewer.md` | Challenge material assumptions, alternatives and failure modes. |
+| Risk | `risk.md` | Assess consequences, likelihood, reversibility and safeguards. |
+| Governance | `governance.md` | Evaluate permissions and constraints; hold, request approval or block when required. |
+| Executor | `execution.md` | Make minimum authorized changes; stop on uncertain or unexpected effects. |
+| Verification | `verifier.md` | Compare observed evidence to acceptance criteria; report PASS, FAIL, INDETERMINATE or NOT_RUN. |
+| Learning | `learning.md` | Suggest improvements using verified outcomes; never self-modify without approval. |
+| Human Controller | `human-approval.md` | Present the exact action, risks and alternatives to the accountable human; wait for a valid required decision. |
 
 ## Execute
 
-1. Identify goal, allowed scope, constraints and acceptance criteria. Use `prompts/task.md` when helpful.
+1. Identify goal, allowed scope, constraints and acceptance criteria. Use the optional AGPE `prompts/task.md` when available and helpful.
 2. Plan briefly if needed; research, challenge and assess risk proportionately.
-3. Check actual permissions before action. Ask the human using `prompts/approval.md` when necessary. Stop if prohibited or required authorization is absent.
+3. Check actual permissions before action. Ask the human for the exact scope decision when necessary; optionally use AGPE `prompts/approval.md`. Stop if prohibited or required authorization is absent.
 4. Execute only authorized work. Avoid unrelated changes and preserve existing controls.
-5. Verify the outcome against acceptance criteria using available evidence; use `prompts/review.md` for a material review.
+5. Verify the outcome against acceptance criteria using available evidence; use the optional AGPE `prompts/review.md` for a material review.
 6. Report completed work, changes, actual verification, unresolved limitations and any useful improvement proposal. Stop after delivery.
 
 One assistant may perform several roles. No role is automatically an independent reviewer or an authenticated human controller. Do not disclose private chain-of-thought, fabricate evidence, bypass permission prompts or assume approval. No hooks, automatic tool grants, background execution or software installation are required by this skill.

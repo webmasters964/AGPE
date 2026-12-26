@@ -93,7 +93,7 @@ AGPE provides one shared [agent-neutral skill](.agents/skills/agpe/SKILL.md) and
 
 These are the installation targets described by [Library Skills](https://library-skills.io/use/); actual discovery and invocation depend on each assistant and version. Compatibility has not been runtime-tested.
 
-For the six agent-neutral assistants, open the AGPE checkout or copy its `.agents/skills/agpe/` directory into your development project and tell the assistant the location of the original AGPE checkout. Do not replace the development project's own AGENTS.md. Invoke the AGPE skill using the assistant's supported mechanism, or explicitly ask it to read the skill and follow it for the requested task.
+For the six agent-neutral assistants, open the AGPE checkout or copy its `.agents/skills/agpe/` directory into your development project. The shared skill works on its own; the original AGPE checkout is optional for expanded role guidance. Do not replace the development project's own AGENTS.md. Invoke the AGPE skill using the assistant's supported mechanism, or explicitly ask it to read the skill and follow it for the requested task.
 
 ## Claude Code quick start
 
@@ -110,6 +110,12 @@ claude --add-dir "C:\path\to\AGPE"
 ```
 
 Then invoke `/agpe` with your actual task and boundaries. Keep the AGPE checkout intact; the skill references its existing Markdown files. Confirm the skill is listed with `/skills`. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
+
+### Agent Skills standard
+
+AGPE uses the open [Agent Skills specification](https://agentskills.io/specification): a skill directory with a `SKILL.md` containing YAML metadata and Markdown instructions. The shared skill has the required name and description, an Apache-2.0 license and compatibility metadata, and loads optional role details only when needed. It has no required scripts, assets or automatic tool grants.
+
+Library Skills uses this same format for skills distributed inside installed Python or Node.js packages. AGPE currently provides a portable repository skill, not a published Python or npm package. No packaging work or package registration is required to copy and use the shared skill.
 
 ### Optional: Library Skills
 
