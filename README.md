@@ -77,6 +77,24 @@ with concise evidence-backed reasoning, not private chain-of-thought.
 
 This is an example for a separate development project, not permission to implement or run AGPE itself.
 
+## AI agent compatibility
+
+AGPE provides one shared [agent-neutral skill](.agents/skills/agpe/SKILL.md) and a thin [Claude Code entry point](.claude/skills/agpe/SKILL.md). Both reuse the same nine Markdown role files.
+
+| Assistant | Skill location |
+|---|---|
+| Codex | `.agents/skills/agpe/SKILL.md` |
+| Cursor | `.agents/skills/agpe/SKILL.md` |
+| GitHub Copilot | `.agents/skills/agpe/SKILL.md` |
+| Pi | `.agents/skills/agpe/SKILL.md` |
+| Antigravity | `.agents/skills/agpe/SKILL.md` |
+| OpenCode | `.agents/skills/agpe/SKILL.md` |
+| Claude Code | `.claude/skills/agpe/SKILL.md` |
+
+These are the installation targets described by [Library Skills](https://library-skills.io/use/); actual discovery and invocation depend on each assistant and version. Compatibility has not been runtime-tested.
+
+For the six agent-neutral assistants, open the AGPE checkout or copy its `.agents/skills/agpe/` directory into your development project and tell the assistant the location of the original AGPE checkout. Do not replace the development project's own AGENTS.md. Invoke the AGPE skill using the assistant's supported mechanism, or explicitly ask it to read the skill and follow it for the requested task.
+
 ## Claude Code quick start
 
 AGPE includes a native, manually invoked [Claude Code skill](.claude/skills/agpe/SKILL.md) that reuses the nine role files. Open the AGPE checkout in Claude Code, then type:
@@ -95,11 +113,17 @@ Then invoke `/agpe` with your actual task and boundaries. Keep the AGPE checkout
 
 ### Optional: Library Skills
 
-[Library Skills](https://library-skills.io/use/) discovers skills bundled with installed project dependencies. Run it from the development project, not the documentation-only AGPE checkout. Select `.claude/skills` when prompted.
+[Library Skills](https://library-skills.io/use/) discovers skills bundled with installed project dependencies. Run it from the development project, not the documentation-only AGPE checkout. Choose `.agents/skills` for the six agent-neutral assistants, or `.claude/skills` for Claude Code.
 
-Choose the command matching your project's tooling:
+Choose one command matching your project's tooling:
 
 ```powershell
+# Agent-neutral target
+uvx library-skills
+# or
+npx library-skills
+
+# Include Claude Code as well when needed
 uvx library-skills --claude
 # or
 npx library-skills --claude
@@ -111,6 +135,10 @@ For an unattended sync, add `--yes`; on Windows, add `--copy` if symbolic links 
 
 ```text
 AGPE/
+├── .agents/
+│   └── skills/
+│       └── agpe/
+│           └── SKILL.md
 ├── .claude/
 │   └── skills/
 │       └── agpe/
