@@ -73,6 +73,41 @@ flowchart LR
 
 The nine roles are used as needed, not as nine mandatory agents or separate approval steps. Changes to the model, prompts, tools or data may require targeted re-evaluation. Keep deterministic actions and enforcement in reliable software where needed rather than relying on model judgment. Existing project-specific gates remain binding; this general lifecycle does not authorize AGPE implementation, deployment or runtime operations.
 
+### Agent harness: working rules (Design, Build and Evaluate)
+
+The harness is the host software around the model: tool routing, permission checks, execution, context management, feedback and evaluation. AGPE supplies advisory governance and role instructions; a real harness must enforce policy independently of the model. The same pattern applies to both ADLC tracks, especially Track B when a coding agent modifies or runs software.
+
+```mermaid
+flowchart TD
+    M[Model proposes action] --> P{Enforced policy}
+    P -->|Allow| T[Execute with bounds]
+    P -->|Ask| H{Human approval}
+    P -->|Deny or unknown authority| S[Hold or refuse]
+    H -->|Permitted approval| T
+    H -->|Declined or absent| S
+    T --> O[Correlate result and evidence]
+    O --> V{Acceptance met?}
+    V -->|Yes| D[Report outcome]
+    V -->|No and retry permitted| M
+    V -->|No and budget exhausted| S
+```
+
+| Harness concern | Practical rule | Relevant AGPE roles |
+|---|---|---|
+| Tool permissions | Use narrow typed tools and explicit action/resource rules. Enforce least privilege outside the model; deny prohibited actions and hold when authorization cannot be established. | Governance, Risk, Executor |
+| Files and workspace | Limit reads and edits to the approved scope. Protect secrets and repository internals, account for links/reparse points and concurrent changes, and preserve unrelated work. | Governance, Executor |
+| Code and commands | Resolve trusted tools, validate exact arguments and require applicable permission. Review changed tests, build scripts and configuration before approving their execution. A command allowlist alone is not isolation. | Executor, Critic, Human Controller |
+| Human oversight | Present the actual action, resource and consequences. Record the real decision; no silence-as-consent, indirect workaround or override of a prohibition. | Human Controller, Governance |
+| Tool loop | Correlate each call with its actual result, including denial/error. Treat tool output as untrusted data; never allow a model or input document to change policy. Stop on uncertain effects rather than blindly retrying. | Executor, Governance |
+| Reliability and context | Bound duration, turns, retries, output and concurrency according to the host and evaluations. Preserve original intent, call/result correlation, decisions and evidence when summarizing context. | Planner, Executor, Learning |
+| Acceptance testing | Test permission denials, path boundaries, tool errors, timeout cleanup, output limits and missing evidence independently of model claims. Report actual PASS, FAIL, INDETERMINATE or NOT_RUN results. | Verification, Critic |
+
+For a separate, trusted local Windows development demo, a manually supervised profile may use narrow tools with scoped file edits, explicit approval for code/tests/package installation, and human-controlled Git commits and releases. If isolation is unavailable, do not run untrusted or unattended code, do not use administrator privileges, keep sensitive credentials outside the workspace, and prefer a dedicated restricted account/workspace. Approval does not contain code or make execution safe; stronger isolation is needed for untrusted or unattended work. Existing host controls may be stricter and must remain in force.
+
+Use one agent initially and tune limits from observed results; add specialist or parallel work only if beneficial. No universal numeric limits are prescribed. Do not treat filename checks, shell-free subprocess calls, Git read-only commands, reduced environment variables or timeouts as complete security boundaries. Windows batch execution can involve a shell, and Git configuration can invoke additional processes. See [Python subprocess security considerations](https://docs.python.org/3/library/subprocess.html#security-considerations) and [Git configuration](https://git-scm.com/docs/git-config).
+
+This is a design-level pattern, not a Python harness implementation, validated security boundary or authorization to deploy. The supplied sample implementation and its reported Windows tests have not been executed or accepted by AGPE. Any actual harness implementation belongs to a separately authorized development project and must be tested in its intended environment.
+
 ### References
 
 - IBM, [What is the agent development lifecycle (ADLC)?](https://www.ibm.com/think/topics/agent-development-lifecycle-adlc)
