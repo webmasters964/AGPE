@@ -77,10 +77,44 @@ with concise evidence-backed reasoning, not private chain-of-thought.
 
 This is an example for a separate development project, not permission to implement or run AGPE itself.
 
+## Claude Code quick start
+
+AGPE includes a native, manually invoked [Claude Code skill](.claude/skills/agpe/SKILL.md) that reuses the nine role files. Open the AGPE checkout in Claude Code, then type:
+
+```text
+/agpe Review the requested task and complete only authorized work.
+```
+
+To use it from a separate project, start Claude Code there with the AGPE checkout as an additional directory:
+
+```powershell
+claude --add-dir "C:\path\to\AGPE"
+```
+
+Then invoke `/agpe` with your actual task and boundaries. Keep the AGPE checkout intact; the skill references its existing Markdown files. Confirm the skill is listed with `/skills`. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
+
+### Optional: Library Skills
+
+[Library Skills](https://library-skills.io/use/) discovers skills bundled with installed project dependencies. Run it from the development project, not the documentation-only AGPE checkout. Select `.claude/skills` when prompted.
+
+Choose the command matching your project's tooling:
+
+```powershell
+uvx library-skills --claude
+# or
+npx library-skills --claude
+```
+
+For an unattended sync, add `--yes`; on Windows, add `--copy` if symbolic links are unavailable. Library Skills is optional and does not install the hand-authored AGPE skill itself. Review any third-party skills before using them.
+
 ## Repository structure
 
 ```text
 AGPE/
+├── .claude/
+│   └── skills/
+│       └── agpe/
+│           └── SKILL.md
 ├── README.md
 ├── AGENTS.md
 ├── GOVERNANCE.md
