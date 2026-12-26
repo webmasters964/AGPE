@@ -25,18 +25,21 @@ flowchart TD
     F --> G[Deliver results and limitations]
 ```
 
-For a simple, low-risk task, one assistant can handle the entire workflow. Use separate roles only when the complexity of the task warrants them. Human approval is required for consequential or out-of-scope actions, not for every routine step.
+For a simple, low-risk task, one assistant can handle the entire workflow. Use research, critic and risk checks before consequential actions when warranted; use learning only when verified outcomes support a useful improvement. Use separate roles only when the complexity of the task warrants them. Human approval is required for consequential or out-of-scope actions, not for every routine step.
 
-## Agent files
+## Agent functions
 
-| Agent | Responsibility |
+| Agent | Function |
 |---|---|
-| [Planner](agents/planner.md) | Break down the goal into actionable steps. |
-| [Governance](agents/governance.md) | Check scope, permissions, constraints, and risk. |
-| [Execution](agents/execution.md) | Perform authorized work. |
-| [Reviewer](agents/reviewer.md) | Identify material errors and suggest corrections. |
-| [Verifier](agents/verifier.md) | Verify the outcome against acceptance criteria. |
-| [Human Approval](agents/human-approval.md) | Request a clear decision when human approval is needed. |
+| [Planner Agent](agents/planner.md) | Task decomposition and execution planning. |
+| [Research Agent](agents/research.md) | Evidence collection and validation. |
+| [Critic Agent](agents/reviewer.md) | Challenge proposed decisions and review outcomes; independence must be established where required. |
+| [Risk Agent](agents/risk.md) | Risk and consequence assessment. |
+| [Governance Agent](agents/governance.md) | Policy and authorization evaluation. |
+| [Executor Agent](agents/execution.md) | Controlled tool execution. |
+| [Verification Agent](agents/verifier.md) | Acceptance testing and evidence verification. |
+| [Learning Agent](agents/learning.md) | Evidence-based improvement proposals. |
+| [Human Controller](agents/human-approval.md) | Final human authority and exception handling; the file supports the human, not an automated approver. |
 
 ## Reusable prompts
 
@@ -84,10 +87,13 @@ AGPE/
 ├── LICENSE
 ├── agents/
 │   ├── planner.md
+│   ├── research.md
+│   ├── reviewer.md
+│   ├── risk.md
 │   ├── governance.md
 │   ├── execution.md
-│   ├── reviewer.md
 │   ├── verifier.md
+│   ├── learning.md
 │   └── human-approval.md
 └── prompts/
     ├── task.md
