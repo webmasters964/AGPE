@@ -109,7 +109,13 @@ AGPE includes a native, manually invoked [Claude Code entry point](.claude/skill
 To use it from a separate project, start Claude Code there with the AGPE checkout as an additional directory:
 
 ```powershell
+# Windows
 claude --add-dir "C:\path\to\AGPE"
+```
+
+```bash
+# Linux / macOS
+claude --add-dir "/path/to/AGPE"
 ```
 
 Then invoke `/agpe` with your actual task and boundaries. Keep the AGPE checkout intact; the skill references its existing Markdown files. Confirm the skill is listed with `/skills`. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills).

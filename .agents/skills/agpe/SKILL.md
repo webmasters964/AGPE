@@ -12,7 +12,7 @@ metadata:
 
 Use the user's current task and explicitly granted scope.
 
-Read the active project's applicable instructions and honor its permissions and safety constraints. This skill can be used by itself. When the AGPE checkout is available, use its existing role documents as optional detail; from the original skill folder, the checkout root is `../../..`. For work on AGPE itself, follow its actual `AGENTS.md` and `GOVERNANCE.md`; hold affected work if required instructions are unavailable. This skill does not authorize AGPE implementation or override any project controls.
+Read the active project's applicable instructions and honor its permissions and safety constraints. This shared skill is self-contained and can be used by itself. Optional role documents (`agents/` and `prompts/`) must be loaded from the actual AGPE checkout when available, not assumed to exist in a target project where only the skill folder was copied; from the original skill folder in AGPE, the checkout root is `../../..`. For work on AGPE itself, follow its actual `AGENTS.md` and `GOVERNANCE.md`; hold affected work if required instructions are unavailable. This skill does not authorize AGPE implementation or override any project controls.
 
 For agent development (agent as product) or AI-assisted software development (agent as developer), use Define, Design, Build, Evaluate, Deploy and Operate only as relevant to the requested scope. The host harness, not this skill, enforces tool permissions, isolation and execution controls.
 
