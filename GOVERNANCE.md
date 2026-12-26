@@ -109,9 +109,43 @@ Use one agent initially and tune limits from observed results; add specialist or
 
 This is a design-level pattern, not a Python harness implementation, validated security boundary or authorization to deploy. The supplied sample implementation and its reported Windows tests have not been executed or accepted by AGPE. Any actual harness implementation belongs to a separately authorized development project and must be tested in its intended environment.
 
+### Agent evaluations (Evals): Evaluate and Operate
+
+Evals measure the behavior of an agent and its host harness together, using reproducible tasks and observable outcomes. Define success during ADLC Define/Design, start with a small working local task in Build, measure it in Evaluate, and turn real failures into regression cases in Operate. A test description on its own is not runtime evidence.
+
+| Concept | Practical application in AGPE |
+|---|---|
+| Task and trial | A task specifies input, initial state, permitted actions, expected outcome and acceptance criteria. A trial runs that task once. Repeat trials where behavior varies, using controlled, separate initial states. |
+| Grader | A check measures an aspect of performance. Prefer executable assertions for objective outcomes; use calibrated model rubrics or qualified human judgment for subjective quality. |
+| Observable trace and outcome | Collect permitted tool calls, responses, errors, changes and final state. Do not collect private chain-of-thought or expose secrets. A success message is not proof of a completed effect. |
+| Evaluation harness | The authorized test infrastructure prepares environments, runs trials, records evidence, applies graders and aggregates results. It is distinct from the agent harness that controls the agent's actions. |
+| Capability and regression suites | Capability tests measure new or difficult behavior. Regression tests guard previously accepted behavior; retain meaningful cases as capability improves. |
+
+#### Practical workflow
+
+1. Start with the checks already used for a small end-to-end task; add real failures according to impact. Define criteria before testing and automate as the working system becomes available.
+2. Include positive and negative cases, such as an authorized action succeeding and an unauthorized action leaving the state unchanged. Validate the task and grader against a known good result where practical.
+3. Run only authorized trials in suitable isolated or resettable environments. Record model, prompt, harness, tool/data versions and relevant initial conditions; prevent shared state from contaminating results.
+4. Inspect a sample of outcomes and accessible traces; protect sensitive data. Distinguish an agent defect from an invalid grader, ambiguous task or environment failure. An unexpectedly low score is a reason to investigate, not proof that either the agent or the grader is at fault.
+5. Track quality and reliability alongside cost, latency, turns, tool calls and token usage where available. Repeat relevant regressions after material changes and use authorized monitoring and user feedback to improve the suite.
+
+For repeated trials, `pass@k` measures whether at least one of k attempts succeeds and `pass^k` measures whether every attempt succeeds. Under independent trials with a fixed success probability p, these are respectively `1 - (1-p)^k` and `p^k`. Actual outcomes depend on the trial conditions; report the number of trials and observed successes rather than promising a particular rate. Critical permission, safety and acceptance failures cannot be compensated for by weighted quality scores.
+
+| Track | Example task | Observable evidence |
+|---|---|---|
+| A — Agent as product | Support-ticket agent classifies a ticket and escalates uncertain cases. | Correct classification and authorized routing; protected cases do not get routed without required approval. |
+| B — Agent as developer | Coding assistant fixes an API endpoint within a defined scope. | Applicable tests, changed-file diff, preserved API contract and no unauthorized changes. |
+
+A compact eval record is enough: **task ID, input/initial state, expected outcome, grader, trial count, observed evidence, status, reason, version and limitations**. Use the existing PASS, FAIL, INDETERMINATE and NOT_RUN statuses. Diagnostic reasons (agent behavior, grader defect, ambiguous task, environment issue or out-of-scope case) explain results without turning unexecuted or invalid checks into passes.
+
+The [Verification Agent](agents/verifier.md) owns evidence-backed grading guidance; the [Research Agent](agents/research.md) helps establish references, the [Critic Agent](agents/reviewer.md) challenges grader validity, [Governance](agents/governance.md) and [Risk](agents/risk.md) preserve authorization and safety, and the [Learning Agent](agents/learning.md) proposes regressions and improvements from verified failures. The Human Controller remains the authority for applicable release decisions.
+
+This is a lightweight evaluation design inspired by [Anthropic's agent evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), not an implemented eval framework, benchmark result, or release authorization. No AGPE runtime trials have been performed.
+
 ### References
 
 - IBM, [What is the agent development lifecycle (ADLC)?](https://www.ibm.com/think/topics/agent-development-lifecycle-adlc)
 - Salesforce, [Applied AI: Why Building AI Agents Requires a New Playbook](https://www.salesforce.com/in/news/stories/applied-ai-building-agents-playbook/)
+- Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
 These prompts are advisory instructions, not deterministic enforcement. To use them on another project, retain that project's actual authorizations, tool permissions, safety controls and data boundaries. AGPE's detailed engineering contracts and current implementation hold stay in [owner authorization](https://github.com/webmasters964/AGPE/blob/4722b5ffed8141a9870761f90a9ef35612d9f50f/planning/OWNER_AUTHORIZATION.md). No runtime, risk-deferral activation, or pilot work is authorized here.
