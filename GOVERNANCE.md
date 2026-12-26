@@ -107,7 +107,7 @@ For a separate, trusted local Windows development demo, a manually supervised pr
 
 Use one agent initially and tune limits from observed results; add specialist or parallel work only if beneficial. No universal numeric limits are prescribed. Do not treat filename checks, shell-free subprocess calls, Git read-only commands, reduced environment variables or timeouts as complete security boundaries. Windows batch execution can involve a shell, and Git configuration can invoke additional processes. See [Python subprocess security considerations](https://docs.python.org/3/library/subprocess.html#security-considerations) and [Git configuration](https://git-scm.com/docs/git-config).
 
-This is a design-level pattern, not a Python harness implementation, validated security boundary or authorization to deploy. The supplied sample implementation and its reported Windows tests have not been executed or accepted by AGPE. Any actual harness implementation belongs to a separately authorized development project and must be tested in its intended environment.
+This is a design-level pattern, not a Python harness implementation, validated security boundary or authorization to deploy. No harness implementation is included in the active toolkit, and no harness runtime tests have been executed or accepted by AGPE. Any actual harness implementation belongs to a separately authorized development project and must be tested in its intended environment.
 
 ### Agent evaluations (Evals): Evaluate and Operate
 

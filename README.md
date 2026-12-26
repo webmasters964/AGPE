@@ -87,10 +87,10 @@ This is an example for a separate development project, not permission to impleme
 
 ### Example agent commands
 
-After copying `.agents/skills/agpe/` into your project (or opening the AGPE checkout), you can invoke the skill directly with a scoped task. Exact command syntax depends on the assistant and version:
+Use the relevant setup before invoking AGPE with a scoped task. For Claude Code, open the AGPE checkout or load it as an additional directory using the [Claude Code quick start](#claude-code-quick-start); the `.claude/skills/agpe/` entry point needs the shared skill from the checkout. For agent-neutral assistants, open the AGPE checkout or copy `.agents/skills/agpe/` into your project. Exact invocation syntax depends on the assistant and version:
 
 ```text
-# Claude Code (or assistants with slash-skill invocation)
+# Claude Code (after loading the Claude Code entry point)
 /agpe Improve error handling in src/api/users.ts and its existing
 tests only. Preserve the API contract.
 ```
@@ -210,6 +210,8 @@ AGPE/
 ├── README.md
 ├── AGENTS.md
 ├── GOVERNANCE.md
+├── CONTRIBUTING.md
+├── SECURITY.md
 ├── LICENSE
 ├── agents/
 │   ├── planner.md
