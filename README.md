@@ -91,12 +91,15 @@ After copying `.agents/skills/agpe/` into your project (or opening the AGPE chec
 
 ```text
 # Claude Code (or assistants with slash-skill invocation)
-/agpe Improve error handling in src/api/users.ts and its existing tests only. Preserve the API contract.
+/agpe Improve error handling in src/api/users.ts and its existing
+tests only. Preserve the API contract.
 ```
 
 ```text
 # Codex / OpenCode / Pi / Antigravity / Cursor / GitHub Copilot
-Use .agents/skills/agpe/SKILL.md to improve error handling in src/api/users.ts and its existing tests only. Preserve the API contract, run applicable tests, and report any remaining issues.
+Use .agents/skills/agpe/SKILL.md to improve error handling in
+src/api/users.ts and its existing tests only. Preserve the API
+contract, run applicable tests, and report any remaining issues.
 ```
 
 #### Example: Authentication & Login Mechanism Analysis
@@ -105,16 +108,25 @@ Use this read-only analysis pattern when auditing an application's login, sessio
 
 ```text
 # Claude Code
-/agpe Analyze the authentication and login mechanism in src/auth/ (read-only). Map the login flow, token/session lifecycle, password hashing, and permission checks. Do not modify files, execute live auth requests, or expose secrets. Report verified findings, risks, and missing evidence.
+/agpe Analyze the authentication and login mechanism in src/auth/
+(read-only). Map the login flow, token/session lifecycle, password
+hashing, and permission checks. Do not modify files, execute live
+auth requests, or expose secrets. Report verified findings, risks,
+and missing evidence.
 ```
 
 ```text
 # Codex / OpenCode / Pi / Antigravity / Cursor / GitHub Copilot
-Use .agents/skills/agpe/SKILL.md for an Authentication & Login Mechanism Analysis on src/auth/ (read-only).
-- Research: trace login, session/JWT handling, and middleware guards with file/line citations.
-- Risk & Critic: identify auth bypass, token expiry, CSRF/cookie, or rate-limit gaps.
-- Governance: keep scope read-only; block any credential exposure or live environment probing.
-- Verification: report what was inspected vs. NOT_RUN, with no unverified claims.
+Use .agents/skills/agpe/SKILL.md for an Authentication & Login
+Mechanism Analysis on src/auth/ (read-only).
+- Research: trace login, session/JWT handling, and middleware guards
+  with file/line citations.
+- Risk & Critic: identify auth bypass, token expiry, CSRF/cookie, or
+  rate-limit gaps.
+- Governance: keep scope read-only; block any credential exposure or
+  live environment probing.
+- Verification: report what was inspected vs. NOT_RUN, with no
+  unverified claims.
 ```
 
 ## AI agent compatibility
