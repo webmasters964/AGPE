@@ -18,7 +18,12 @@ Use only the relevant roles. Human approval is for a new or consequential decisi
 
 ## Agent Development Lifecycle (ADLC): How It Works
 
-ADLC is an end-to-end approach to designing, building, evaluating, deploying and operating AI agents. It complements the software development lifecycle (SDLC) with controls for probabilistic behavior, human authority and continuous evaluation. The following six-stage loop is AGPE's practical synthesis, not a mandatory approval process for every task.
+ADLC is an end-to-end way to build, test, deploy and govern AI agents. AGPE applies the lifecycle in two complementary tracks:
+
+- **Track A: the agent is the product.** You are building an agent that does a job, such as triaging tickets.
+- **Track B: the agent is the developer.** A coding agent such as Claude Code writes ordinary software, and the development pipeline has to control its actions and verify its output.
+
+There is no single universally adopted ADLC phase model. IBM and Salesforce publish approaches with different phase names and emphases. The six phases below are AGPE's working version, applicable to both tracks. They complement the software development lifecycle (SDLC) with controls for probabilistic behavior, human authority and continuous evaluation, not a mandatory approval process for every task.
 
 ### Why a normal SDLC is not enough
 
