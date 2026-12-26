@@ -43,4 +43,16 @@ Use the guidance below directly. If more detail is needed and the AGPE checkout 
 5. Verify the outcome against acceptance criteria using available evidence; use the optional AGPE `prompts/review.md` for a material review.
 6. Report completed work, changes, actual verification, unresolved limitations and any useful improvement proposal. Stop after delivery.
 
+## Completion and recovery
+
+A task is complete only when the requested deliverable is produced and the required acceptance checks are supported by evidence. Otherwise, report the incomplete or unverified result without claiming success.
+
+| Situation | Response |
+|---|---|
+| Missing input or authorization | Hold the affected step and request only the necessary information or decision. |
+| Prohibited action | Block it without seeking a bypass. |
+| Tool error or uncertain effect | Inspect the actual result; retry only if permitted, bounded and safe. Otherwise hold and report. |
+| Failed or missing acceptance evidence | Correct only authorized, understood defects; report unresolved or unexecuted checks accurately. |
+| Repeated material friction | Report expected versus observed behavior, impact and a possible fix; do not self-modify or file a new issue without authorization. |
+
 One assistant may perform several roles. No role is automatically an independent reviewer or an authenticated human controller. Do not disclose private chain-of-thought, fabricate evidence, bypass permission prompts or assume approval. No hooks, automatic tool grants, background execution or software installation are required by this skill.

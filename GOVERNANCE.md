@@ -142,10 +142,29 @@ The [Verification Agent](agents/verifier.md) owns evidence-backed grading guidan
 
 This is a lightweight evaluation design inspired by [Anthropic's agent evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), not an implemented eval framework, benchmark result, or release authorization. No AGPE runtime trials have been performed.
 
+### Skill quality and continuous improvement
+
+A skill should package one cohesive workflow with a clear purpose, trigger, required inputs, verifiable steps, completion criteria and safe recovery. Keep the shared AGPE skill short, load role guidance only when a task needs it, and avoid duplicating instructions across assistant-specific entry points.
+
+| Lifecycle activity | Lightweight AGPE approach |
+|---|---|
+| Define and Design | State what the skill must accomplish, applicable platforms and success criteria in its existing SKILL.md. Add separate specifications or supporting files only if a concrete need emerges. |
+| Build | Use concise numbered steps, explicit decision boundaries and known failure handling. Keep deterministic work in authorized, tested host tools rather than unnecessary model turns. No automatic script execution or tool grants are implied. |
+| Evaluate | Use fixed-input reference cases, representative real tasks and human-reviewed cases as appropriate. Verify outcome and material tool/action behavior; do not require an arbitrary tool sequence when equivalent authorized methods satisfy the task. Test portability in clean project environments and grade any critical safety checks independently of aggregate quality scores. |
+| Deploy | Distribute the reviewed skill through version control using the applicable standard skill path. Verify availability on the target assistant when authorized. |
+| Operate | Use available usage, latency, tool errors, context/token consumption and cost per accepted task to identify waste or regressions. Report missing measurements honestly; propose changes or retirement only when supported by evidence. |
+
+For a consequential skill change, compare representative tasks with the current and proposed instructions under equivalent controlled conditions. Where useful, compare with and without optional skill guidance (ablation), while keeping all required project and host safeguards in force in both conditions. Judge outcomes and material behavior, repeat uncertain results, and avoid interpreting noise as an improvement.
+
+Record a material friction point (a papercut) using the existing Learning Agent: **skill/version, attempted action, expected result, actual observation, impact, suggested fix and validation method**. Triage the issue, make an authorized correction, run relevant regressions, then report the result. No automatic issue filing, self-modification or external telemetry is required.
+
+These recommendations adapt [Uber's skill-quality and evaluation experience](https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/) to a small project. Its evaluation mix and reported gains are examples from Uber, not AGPE release thresholds or measured results. A perfect score can justify checking whether the suite is discriminating enough, but is not automatically defective; a 70–90% score is not automatically acceptable. Use criteria appropriate to the task, and never waive safety or authorization requirements.
+
 ### References
 
 - IBM, [What is the agent development lifecycle (ADLC)?](https://www.ibm.com/think/topics/agent-development-lifecycle-adlc)
 - Salesforce, [Applied AI: Why Building AI Agents Requires a New Playbook](https://www.salesforce.com/in/news/stories/applied-ai-building-agents-playbook/)
 - Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
+- Uber Engineering, [How Uber Evals 1 Million Agent Skill Invocations a Month](https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/)
 
 These prompts are advisory instructions, not deterministic enforcement. To use them on another project, retain that project's actual authorizations, tool permissions, safety controls and data boundaries. AGPE's detailed engineering contracts and current implementation hold stay in [owner authorization](https://github.com/webmasters964/AGPE/blob/4722b5ffed8141a9870761f90a9ef35612d9f50f/planning/OWNER_AUTHORIZATION.md). No runtime, risk-deferral activation, or pilot work is authorized here.
