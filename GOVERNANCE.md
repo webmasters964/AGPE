@@ -7,7 +7,8 @@ Use the smallest workflow that protects the task.
 | Clear, authorized, low-risk task | Complete it and verify the result. No extra approval cycle. |
 | Several dependent steps | Make a brief plan; execute within the agreed scope. |
 | Missing evidence or unclear authority | Hold the affected action; ask one focused question. |
-| Change to scope, sensitive data, destructive or external effect | Request explicit human approval and obey tool/project restrictions. |
+| New scope or consequential action requiring approval | Hold the affected action; request explicit human approval only if the action is permitted by tool/project policy. |
+| Prohibited action | Block; do not request an exception unless the applicable policy has a legitimate permitted exception process. Never override a hard deny. |
 | Error or uncertain outcome | Stop the affected action, preserve evidence, explain the uncertainty and request direction if necessary. |
 
 ## Standard handoff
@@ -94,7 +95,7 @@ flowchart TD
 
 | Harness concern | Practical rule | Relevant AGPE roles |
 |---|---|---|
-| Tool permissions | Use narrow typed tools and explicit action/resource rules. Enforce least privilege outside the model; deny prohibited actions and hold when authorization cannot be established. | Governance, Risk, Executor |
+| Tool permissions | Use narrow typed tools and explicit action/resource rules. Enforce least privilege outside the model; deny prohibited actions and hold when authorization cannot be established. A recommendation from AGPE is advisory, not the host's actual permission decision. | Governance, Risk, Executor |
 | Files and workspace | Limit reads and edits to the approved scope. Protect secrets and repository internals, account for links/reparse points and concurrent changes, and preserve unrelated work. | Governance, Executor |
 | Code and commands | Resolve trusted tools, validate exact arguments and require applicable permission. Review changed tests, build scripts and configuration before approving their execution. A command allowlist alone is not isolation. | Executor, Critic, Human Controller |
 | Human oversight | Present the actual action, resource and consequences. Record the real decision; no silence-as-consent, indirect workaround or override of a prohibition. | Human Controller, Governance |

@@ -16,18 +16,19 @@ AGPE provides reusable Markdown instructions that help AI assistants understand 
 ```mermaid
 flowchart TD
     A[User request] --> B[Understand and plan]
-    B --> C{Within approved scope?}
-    C -->|Yes| E[Execute]
-    C -->|No or unclear| D[Request human decision]
-    D -->|Permitted approval| E
-    D -->|Declined or prohibited| H[Stop and report]
+    B --> C{Scope and policy decision}
+    C -->|Allowed| E[Execute]
+    C -->|Approval required| D[Request human decision]
+    C -->|Prohibited or unresolved| H[Stop and report]
+    D -->|Valid permitted approval| E
+    D -->|Declined or absent| H
     E --> F[Review and verify]
     F --> G[Deliver results and limitations]
 ```
 
-For a simple, low-risk task, one assistant can handle the entire workflow. Use research, critic and risk checks before consequential actions when warranted; use learning only when verified outcomes support a useful improvement. Use separate roles only when the complexity of the task warrants them. Human approval is required for consequential or out-of-scope actions, not for every routine step.
+For a simple, low-risk task, one assistant can handle the entire workflow. Use research, critic and risk checks before consequential actions when warranted; use learning only when verified outcomes support a useful improvement. Use separate roles only when the complexity of the task warrants them. Obtain the human decision required by the applicable policy for new scope or consequential actions. Do not repeat valid approvals for routine work, and never use approval to bypass a prohibition.
 
-For building or operating AI agents over time, see the [Agent Development Lifecycle (ADLC)](GOVERNANCE.md#agent-development-lifecycle-adlc-how-it-works). It complements the task workflow without adding approvals to routine work.
+For building or operating AI agents over time, see the [Agent Development Lifecycle (ADLC)](GOVERNANCE.md#agent-development-lifecycle-adlc-how-it-works). It complements the task workflow without adding approvals to routine work. For actual runtime boundaries, see the [agent harness guidance](GOVERNANCE.md#agent-harness-working-rules-design-build-and-evaluate).
 
 ## Agent functions
 
@@ -99,7 +100,7 @@ For the six agent-neutral assistants, open the AGPE checkout or copy its `.agent
 
 ## Claude Code quick start
 
-AGPE includes a native, manually invoked [Claude Code skill](.claude/skills/agpe/SKILL.md) that reuses the nine role files. Open the AGPE checkout in Claude Code, then type:
+AGPE includes a native, manually invoked [Claude Code entry point](.claude/skills/agpe/SKILL.md) that loads the shared skill and its optional role guidance. Open the AGPE checkout in Claude Code, then type:
 
 ```text
 /agpe Review the requested task and complete only authorized work.

@@ -14,6 +14,8 @@ Use the user's current task and explicitly granted scope.
 
 Read the active project's applicable instructions and honor its permissions and safety constraints. This skill can be used by itself. When the AGPE checkout is available, use its existing role documents as optional detail; from the original skill folder, the checkout root is `../../..`. For work on AGPE itself, follow its actual `AGENTS.md` and `GOVERNANCE.md`; hold affected work if required instructions are unavailable. This skill does not authorize AGPE implementation or override any project controls.
 
+For agent development (agent as product) or AI-assisted software development (agent as developer), use Define, Design, Build, Evaluate, Deploy and Operate only as relevant to the requested scope. The host harness, not this skill, enforces tool permissions, isolation and execution controls.
+
 If the task is missing or its scope is materially unclear, ask one focused question. Otherwise, use the smallest workflow that achieves the requested outcome.
 
 ## Select only needed roles
@@ -36,7 +38,7 @@ Use the guidance below directly. If more detail is needed and the AGPE checkout 
 
 1. Identify goal, allowed scope, constraints and acceptance criteria. Use the optional AGPE `prompts/task.md` when available and helpful.
 2. Plan briefly if needed; research, challenge and assess risk proportionately.
-3. Check actual permissions before action. Ask the human for the exact scope decision when necessary; optionally use AGPE `prompts/approval.md`. Stop if prohibited or required authorization is absent.
+3. Check actual permissions before action. Block prohibited actions without seeking a bypass. Ask the human for the exact scope decision only when the applicable policy requires approval for a permitted action; optionally use AGPE `prompts/approval.md`. Hold affected work when authorization is absent or uncertain.
 4. Execute only authorized work. Avoid unrelated changes and preserve existing controls.
 5. Verify the outcome against acceptance criteria using available evidence; use the optional AGPE `prompts/review.md` for a material review.
 6. Report completed work, changes, actual verification, unresolved limitations and any useful improvement proposal. Stop after delivery.

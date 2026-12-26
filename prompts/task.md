@@ -1,6 +1,6 @@
 # Task prompt
 
-Use AGENTS.md and the relevant agent instructions from AGPE.
+Follow the active project's applicable instructions and permissions. Use the AGPE skill or relevant role instructions when available.
 
 - **Goal:** [What I want to achieve]
 - **Deliverable:** [File, code change, analysis, or result]
