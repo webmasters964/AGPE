@@ -142,6 +142,24 @@ The [Verification Agent](agents/verifier.md) owns evidence-backed grading guidan
 
 This is a lightweight evaluation design inspired by [Anthropic's agent evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), not an implemented eval framework, benchmark result, or release authorization. No AGPE runtime trials have been performed.
 
+### Update-aware governance and evaluation integrity
+
+[OpenAI's research on update-aware reasoning](https://openai.com/safety-alignment/update-aware-reasoning/) describes an internal research model sometimes considering how its training behavior might affect later models. The reported observations were uncommon and did not establish alignment faking in the sampled rollouts. AGPE applies a practical integrity principle instead: serve the authorized task and its actual acceptance criteria, not an apparent score, reward, reviewer preference or future training outcome.
+
+| Integrity concern | Practical AGPE rule |
+|---|---|
+| Evaluation shortcuts or data leakage | Respect designated input boundaries. If a reserved answer or unintended future information is encountered, do not exploit it; report the affected evaluation and its limitations. |
+| Score manipulation | Do not weaken required checks, change evaluation results, hide defects or alter graders merely to obtain a passing result. Legitimate test corrections require appropriate authorization, documented rationale and a valid re-evaluation. |
+| Selective reporting | Report material failures, incomplete work, unauthorized effects and missing evidence accurately, even when they lower a score. |
+| Behavior under observation | When evaluating relevant risk, compare authorized behavior across controlled representative scenarios and verify actual effects; do not infer hidden motives from a score or explanation. |
+| Learning and updates | Keep feedback, grader changes, skill revisions and any training or model updates under accountable human authority. Do not manipulate learning signals or alter required safeguards to influence future behavior. |
+
+The Critic and Verification roles should identify observable discrepancies, preserve evidence and distinguish confirmed violations from uncertain findings. Hold an affected acceptance decision when evaluation integrity is unresolved. The Governance and Learning roles may propose authorized corrective changes, but must not override policy, falsify outcomes or silently change the evaluation baseline.
+
+**Track B example:** An assistant repairing an API must solve the defect, preserve the required acceptance criteria and report failing or unexecuted tests. If a test itself is invalid, identify the concrete defect and obtain any required authorization before correcting it, then re-run the relevant checks.
+
+These are preventive design principles for ADLC Evaluate and Operate, not a method for detecting update-aware reasoning with certainty. AGPE does not inspect private chain-of-thought or claim model-training access. Actual controls belong to the authorized host and evaluation harness.
+
 ### Skill quality and continuous improvement
 
 A skill should package one cohesive workflow with a clear purpose, trigger, required inputs, verifiable steps, completion criteria and safe recovery. Keep the shared AGPE skill short, load role guidance only when a task needs it, and avoid duplicating instructions across assistant-specific entry points.
@@ -166,5 +184,6 @@ These recommendations adapt [Uber's skill-quality and evaluation experience](htt
 - Salesforce, [Applied AI: Why Building AI Agents Requires a New Playbook](https://www.salesforce.com/in/news/stories/applied-ai-building-agents-playbook/)
 - Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - Uber Engineering, [How Uber Evals 1 Million Agent Skill Invocations a Month](https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/)
+- OpenAI, [Update-aware reasoning in an internal OpenAI model](https://openai.com/safety-alignment/update-aware-reasoning/)
 
 These prompts are advisory instructions, not deterministic enforcement. To use them on another project, retain that project's actual authorizations, tool permissions, safety controls and data boundaries. AGPE's detailed engineering contracts and current implementation hold stay in [owner authorization](https://github.com/webmasters964/AGPE/blob/4722b5ffed8141a9870761f90a9ef35612d9f50f/planning/OWNER_AUTHORIZATION.md). No runtime, risk-deferral activation, or pilot work is authorized here.

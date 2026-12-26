@@ -40,7 +40,7 @@ Use the guidance below directly. If more detail is needed and the AGPE checkout 
 2. Plan briefly if needed; research, challenge and assess risk proportionately.
 3. Check actual permissions before action. Block prohibited actions without seeking a bypass. Ask the human for the exact scope decision only when the applicable policy requires approval for a permitted action; optionally use AGPE `prompts/approval.md`. Hold affected work when authorization is absent or uncertain.
 4. Execute only authorized work. Avoid unrelated changes and preserve existing controls.
-5. Verify the outcome against acceptance criteria using available evidence; use the optional AGPE `prompts/review.md` for a material review.
+5. Verify the outcome against acceptance criteria using available evidence; use the optional AGPE `prompts/review.md` for a material review. Do not exploit reserved answers, manipulate scores or learning signals, weaken checks without authorization, or hide failures to appear successful.
 6. Report completed work, changes, actual verification, unresolved limitations and any useful improvement proposal. Stop after delivery.
 
 ## Completion and recovery
