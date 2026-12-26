@@ -28,7 +28,7 @@ flowchart TD
 
 For a simple, low-risk task, one assistant can handle the entire workflow. Use research, critic and risk checks before consequential actions when warranted; use learning only when verified outcomes support a useful improvement. Use separate roles only when the complexity of the task warrants them. Obtain the human decision required by the applicable policy for new scope or consequential actions. Do not repeat valid approvals for routine work, and never use approval to bypass a prohibition.
 
-For building or operating AI agents over time, see the [Agent Development Lifecycle (ADLC)](GOVERNANCE.md#agent-development-lifecycle-adlc-how-it-works). It complements the task workflow without adding approvals to routine work. For actual runtime boundaries, see the [agent harness guidance](GOVERNANCE.md#agent-harness-working-rules-design-build-and-evaluate).
+For building or operating AI agents, see the [Agent Development Lifecycle (ADLC)](GOVERNANCE.md#agent-development-lifecycle-adlc-how-it-works). It complements the task workflow without adding approvals to routine work. Use the [agent harness design guidance](GOVERNANCE.md#agent-harness-working-rules-design-build-and-evaluate) for runtime control requirements, the [agent evaluation guidance](GOVERNANCE.md#agent-evaluations-evals-evaluate-and-operate) for evidence-backed testing, and the [skill quality and improvement guidance](GOVERNANCE.md#skill-quality-and-continuous-improvement) for refining instructions from actual usage. These are documentation patterns, not implemented runtime controls.
 
 ## Agent functions
 
