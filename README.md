@@ -99,8 +99,6 @@ AGPE/
 
 AGPE is a documentation and prompt toolkit, not a running policy engine. Markdown instructions do not provide deterministic enforcement, authenticated approval, tool isolation, or independent acceptance. The safeguards of the host project and assistant remain necessary.
 
-AGPE implementation and runtime operations remain subject to the archived [governance model](https://github.com/webmasters964/AGPE/blob/4722b5ffed8141a9870761f90a9ef35612d9f50f/docs/GOVERNANCE_MODEL.md) and [owner authorization](https://github.com/webmasters964/AGPE/blob/4722b5ffed8141a9870761f90a9ef35612d9f50f/planning/OWNER_AUTHORIZATION.md). G02–G10 are not authorized, independent acceptance remains pending, and runtime qualification is NOT_RUN. The [historical baseline](https://github.com/webmasters964/AGPE/tree/4722b5ffed8141a9870761f90a9ef35612d9f50f) remains available in Git history.
-
 ## License
 
 [Apache License 2.0](LICENSE).
