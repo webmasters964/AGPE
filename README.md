@@ -27,6 +27,8 @@ flowchart TD
 
 For a simple, low-risk task, one assistant can handle the entire workflow. Use research, critic and risk checks before consequential actions when warranted; use learning only when verified outcomes support a useful improvement. Use separate roles only when the complexity of the task warrants them. Human approval is required for consequential or out-of-scope actions, not for every routine step.
 
+For building or operating AI agents over time, see the [Agent Development Lifecycle (ADLC)](GOVERNANCE.md#agent-development-lifecycle-adlc-how-it-works). It complements the task workflow without adding approvals to routine work.
+
 ## Agent functions
 
 | Agent | Function |
