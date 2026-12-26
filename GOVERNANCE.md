@@ -25,6 +25,19 @@ ADLC is an end-to-end way to build, test, deploy and govern AI agents. AGPE appl
 
 There is no single universally adopted ADLC phase model. IBM and Salesforce publish approaches with different phase names and emphases. The six phases below are AGPE's working version, applicable to both tracks. They complement the software development lifecycle (SDLC) with controls for probabilistic behavior, human authority and continuous evaluation, not a mandatory approval process for every task.
 
+### Two ADLC tracks: practical examples
+
+| ADLC phase | Track A — Agent as product (support-ticket triage agent) | Track B — Agent as developer (Claude Code improving an API endpoint) |
+|---|---|---|
+| Define | Classify incoming tickets accurately; escalate uncertain or sensitive cases. | Improve error handling for one API endpoint without breaking its contract. |
+| Design | Specify classification rules, permitted ticket access and escalation conditions. | Identify affected files, existing tests, allowed edits and acceptance criteria. |
+| Build | Assemble the classification prompt, model, ticket retrieval and approved routing tools. | Allow the coding agent to edit only the selected endpoint and relevant tests. |
+| Evaluate | Test representative tickets repeatedly where outputs vary; verify routing and escalation behavior against expected results. | Run applicable unit and integration tests; inspect the diff for regressions and unauthorized changes. |
+| Deploy | Release the agent to a constrained environment with approved permissions and rollback. | Review and release the software change only through the project's authorized merge/deployment process. |
+| Operate | Monitor classification accuracy, incorrect routing and unhandled cases; turn observed failures into regression tests. | Monitor endpoint errors after release; feed regressions into a new scoped development task. |
+
+In Track A, ADLC governs the AI agent's behavior as the deliverable. In Track B, it governs how an AI assistant develops and verifies the software deliverable. These are illustrative examples, not evidence of an implemented or executed AGPE system.
+
 ### Why a normal SDLC is not enough
 
 | Traditional software | AI agent | What ADLC does about it |
