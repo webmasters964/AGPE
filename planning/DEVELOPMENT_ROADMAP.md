@@ -56,3 +56,18 @@ Stop at the consolidated PR; owner verification and merge are separate decisions
 
 ## IR01-R02 targeted handoff
 The original IR01-R01 acceptance with limitations and exact merge freeze remain historical. The authorized targeted candidate addresses four residual groups from the non-independent author re-review; it does not start another inventory cycle or stage. Review [targeted traceability](../docs/REQUIREMENT_TRACEABILITY.md#ir01-r02-targeted-remediation-traceability), explicitly preserve empirical deferrals, and await separate owner disposition of the PR and eligible independent reviewer. G02–G10 NOT_AUTHORIZED; runtime NOT_RUN. No implementation or automatic merge.
+
+## IR03-P02 proposal-only conditional pilot path
+
+The owner has authorized a proposal PR only. The [proposed amendment](OWNER_AUTHORIZATION.md#ir03-p02-proposed-conditional-owner-led-g02-pilot-pathway) is not operative even upon documentary merge; no existing gate transitions are changed. Proposed separate A (documentary disposition/merge), B (explicit temporary OR01 independent documentary acceptance deferral), C (explicit bounded evaluator-only pilot task authorization) decisions would be required. Missing, expired, revoked, ambiguous or unverified decision means HOLD. The prior PR #10 freeze remains active until any separately accepted revised freeze; preserve earlier historical freezes and Issue #9.
+
+| Step | Proposed transition if subsequently authorized | Stop / boundary |
+|---|---|---|
+| IR03-P02 | Prepare proposal for owner consideration | No merge authorization, activation or coding |
+| A | Exact approved documentary amendment merge | Proposal inert; independent acceptance pending |
+| B | Owner accepts OR01 temporal deferral only with finite scope/expiration | No pilot work without C |
+| C | Restricted G02 isolated synthetic evaluator-only pilot authorization | No network, actual permits/effects, external credentials/spend, service, integration or G03+ work |
+| Pilot exit/stop/expiry | Scoped evidence handoff and owner pilot disposition | Hold for independent semantic acceptance; no full G02 acceptance |
+| Independent acceptance plus separate owner authorization | Future gate-specific decisions | Empirical and implementation gates remain mandatory |
+
+All stages G02–G10 remain NOT_AUTHORIZED, runtime NOT_RUN, independent review PENDING_ASSIGNMENT. No safety control or runtime reviewer requirement changes; no automatic progression, waiver of empirical proof or extra review cycle.

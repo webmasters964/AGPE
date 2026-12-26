@@ -54,3 +54,20 @@ Review the explicit leaf/profile binding roles, expected-progress cases, denied 
 
 ## IR01-R01 handoff boundaries
 The candidate [traceability](../docs/REQUIREMENT_TRACEABILITY.md#ir01-r01-remediation-traceability) specifies required future proof obligations: phase-correct ledger, guard-write serialization and generation, dependency graph, authoritative manifest, paired outcome oracles/gap witnesses, digest-profile interop, immutable logical owner. No code, install or test execution now. Follow the [three separate exit checkpoints](DEVELOPMENT_ROADMAP.md#ir01-r01-documentary-versus-empirical-exit); concrete implementation/empirical qualification requires separately scoped authorization. Preserve G02–G10 not authorized; independent acceptance pending.
+
+## IR03-P02 restricted G02 pilot proposal interface (inert)
+
+The [owner pathway proposal](OWNER_AUTHORIZATION.md#ir03-p02-proposed-conditional-owner-led-g02-pilot-pathway) proposes a later, finite, isolated evaluator-only pilot following separate documentary amendment disposition, bounded OR01 deferral activation and explicit work order. It does not authorize a pilot, alter G02-P01 normative contracts, select/install dependencies, run tests, perform repository effects or release any stage. G02-P01 external reconciled plan remains planning only; future work order must rebind the exact approved amended baseline. The current eight planned work packages are not all authorized implementation.
+
+| G02 package | Proposed pilot portion only if later explicitly authorized | Excluded / later gate |
+|---|---|---|
+| G02-01 | Pure scoped identity/scope decision checks on synthetic identity and resource facts | Actual auth service, real tenant access, credential storage |
+| G02-02 | Deterministic P01–P10 decision/skip/reason vectors, including P06 IF04 | Runtime policy service, grants or execution |
+| G02-03 | Deterministic risk attributes and deny/hold classification from synthetic context | Actual adapter capability/provider qualification |
+| G02-04 | Canonical schema/profile validation and immutable input binding using pinned CV01–CV19 | Actual registry, activation, durable fencing/CAS/replay |
+| G02-05 | P04 dependency and P07 budget eligibility with controlled facts, IF01/IF03 phase semantics | Actual ledger, transactions, reservations and settlement |
+| G02-06 | P08/P09 eligibility and exact synthetic terminal/unknown facts; IF02 lifetime issue contract boundary | Approval UI/service, permit/grant issuance, actual claim/intent or outbox |
+| G02-07 | Prebound evaluator-only/negative test mappings, exact expected vectors, results and limitations | Test execution now; real OP04-H history, OP05 settlement, OP06/OP07 observation, independent evidence, full integrated fixture PASS |
+| G02-08 | B/C authorizations, bounded task envelope, evidence handoff and stop | Full G02 acceptance, new gates, deployment or next task without separate authorization |
+
+No real issuance/claim/transaction is in pilot scope even if test vector contains these labels. Candidate outputs would remain isolated and non-independent. Freeze expected outcomes before any future authorized execution; failed/incomplete evidence stops, no auto-repair or scope expansion. Independent acceptance plus separate owner disposition required before full G02 acceptance or G03–G10 progression. Mandatory later empirical/operational prerequisites unchanged. No implementation/test activity is authorized by IR03-P02.
